@@ -1,29 +1,13 @@
 # Lessons learned
-
-> OUTLINE: notes under each prompt are raw material from the record (DEVIATIONS IDs). TODO: write in your own words.
-
+During this project we were able to learn a lot about system administration as well as vulnerability managment. We we able to set oput with a plan and make changes as things came along. 
 ## 1. What went well, and why (name actual decisions that paid off)
-- Ledger keyed per host/CVE/package with SLA clock from `policy.yml` -> metrics consistent across all cycles.
-- Canary + soak + health gates: TODO example where a gate stopped a bad change (demo health-gate failure; any real one?).
-- Snapshot before every change + tested rollback (rollback tests, demo 2026-12-09).
-- Baseline backups saved us after the Nov 11 host crash (D26-D28): rebuilt from Cycle 0 backups.
-- `wait_findings_current.py` + `reconcile.py`: no rescan counted before inventory was current; 0 false positives.
-- Removing unused software (lxd snaps, ImageMagick) instead of chasing ESM-only fixes: 575 rows in Cycle 4.
-- TODO: pick 3-4 and say WHY each paid off.
+We learned multiple things when things went right. We always took snapshots when of machines before we made any changes. This was really helpful when things went wrong, which they always do, because we were able to just revert the machines to previous settings. Another thing that went right was our decision to remove unused software. We had a lot of software on the machines that we weren't using. Each of these packages brought an increased vulnerability to our environment. Instead of finding specific fixes every time we came across a vuln for unused packages we just removed them. Another thing we did right was all of the backups that we had made. Ryan's server crashed on November 11th and we lost all of the machines. We were able to get everything back online and working in short order though because we had backups of all of the machines. Overall good planning really helped us in this project, without a firm plan we would have lost everything. 
 
 ## 2. What failed or took significantly longer than planned (be honest)
-- Host SSD failure 2026-11-11: lab down a week, snapshots lost (D26-D27).
-- Exceptions approved after P1 deadlines; breaches stay on record (D56: 172 web01 P1 on 2026-11-29).
-- Wazuh feed updates changed scope right before windows (D54, D59); Cycle 3 ran two days late.
-- Daily SLA watch flagged problems but only wrote a file; nobody was notified.
-- Kernel CVEs with no fix dominated the numbers; kernel rename resets the clock (D25, D44).
-- Tooling bugs: D47 metrics order, D57 exception renewal not saved, demo script would have installed a kernel.
-- TODO: anything from your side (coordination, time, Windows coverage gaps).
+The biggest setback that we had was the crash of Ryan's server. We didn't find out about it for a week this put us a week behind our plan as well as requiring us to move everything over to another server blade. This tok time and energy that we didn't have.  Because of this Cycle 3 ran two days late. Although neither of these issues stopped us from being able to do these projects it made us have to rework our plans around what we could do. 
 
 ## 3. What you would do differently if starting over (at least one concrete change)
-- TODO choose: alerts that page a person (not a file); exception process started before the SLA runs out;
-  pin the scanner feed / snapshot findings at scope approval; smaller fleet image with less unused software;
-  backups off the host from day one.
+If we were starting over and could do one thing differently it would be to check the health of your hardware before starting anything. If we had checked the SSDs we would have found that they were already close to a failure point. We could have replaced them or put everything on a different blade. Becuase we didn't do this we lost about a weeks worth of work as well as having to redo multiple steps. 
 
 ## 4. One recommendation for a student taking this course next year
-- TODO (one, specific).
+If we could recommend one thing to a student who is taking this course next year it would be to try and use each of th assignment as learning experiences not just grades. Too often we as students are too focused on just getting an assignment done for a grade and not focused on the learning from the experience. I think that this would be a valuable skill for any person going into this class next year. 

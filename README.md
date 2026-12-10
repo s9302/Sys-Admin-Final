@@ -5,6 +5,7 @@ Spencer Smith & Ryan Rushton. Isolated lab on Proxmox VE (`proxmox`, 10.2.126.19
 > OUTLINE: headings and facts are filled in; `TODO` marks prose to write.
 
 ## What this project is
+For out project we designed a five week vulnerability management program. 
 - TODO (3-4 sentences): a five-week vulnerability management program for a small outdated fleet (2 Ubuntu 22.04, 1 Windows
   Server 2022): authenticated scanning with Wazuh, risk-based prioritization (CVSS x criticality x exposure + EPSS, KEV forces P1),
   SLAs and exceptions, Ansible patching with a canary, health gates and rollback, and metrics across 4 cycles + 4 emergency changes.
