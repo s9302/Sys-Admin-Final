@@ -1,0 +1,66 @@
+# lab-gw01: firewall (nftables), NTP server (chrony), DNS forwarder (dnsmasq), routing sysctl.
+# Source of truth: build/cloud-init/lab-gw01/ (same files cloud-init uses on a rebuild).
+# Always run with --check --diff first and keep the output in evidence/.
+- name: Configure lab-gw01
+  hosts: lab-gw01
+  become: true
+  vars:
+    gw_src: "{{ playbook_dir }}/../build/cloud-init/lab-gw01"
+  tasks:
+    - name: Install chrony (NTP server for the lab)
+      ansible.builtin.apt:
+        name: chrony
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: chrony - serve time to 10.60.0.0/24
+      ansible.builtin.copy:
+        src: "{{ gw_src }}/chrony-c6-lab.conf"
+        dest: /etc/chrony/conf.d/c6-lab.conf
+        mode: "0644"
+      notify: Restart chrony
+
+    - name: dnsmasq - lab DNS forwarder
+      ansible.builtin.copy:
+        src: "{{ gw_src }}/dnsmasq-c6-lab.conf"
+        dest: /etc/dnsmasq.d/c6-lab.conf
+        mode: "0644"
+      notify: Restart dnsmasq
+
+    - name: sysctl - IPv4 forwarding
+      ansible.builtin.copy:
+        src: "{{ gw_src }}/99-c6-router.conf"
+        dest: /etc/sysctl.d/99-c6-router.conf
+        mode: "0644"
+      notify: Apply sysctl
+
+    - name: nftables ruleset (validated with nft -c before install)
+      ansible.builtin.copy:
+        src: "{{ gw_src }}/nftables.conf"
+        dest: /etc/nftables.conf
+        mode: "0755"
+        backup: true
+        validate: nft -c -f %s
+      notify: Load nftables
+
+    - name: Services enabled
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop: [nftables, dnsmasq, chrony]
+      ignore_errors: "{{ ansible_check_mode }}"   # chrony unit does not exist yet in a dry run
+
+  handlers:
+    - name: Restart chrony
+      ansible.builtin.systemd_service: {name: chrony, state: restarted}
+      ignore_errors: "{{ ansible_check_mode }}"
+    - name: Restart dnsmasq
+      ansible.builtin.systemd_service: {name: dnsmasq, state: restarted}
+    - name: Apply sysctl
+      ansible.builtin.command: sysctl --system
+      changed_when: true
+    - name: Load nftables     # atomic: the file starts with "flush ruleset"
+      ansible.builtin.command: nft -f /etc/nftables.conf
+      changed_when: true

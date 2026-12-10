@@ -1,0 +1,119 @@
+# Emergency change (policy windows.emergency): remove the unused lxd snap, its base core20 and the snapd snap from
+# one host. The deb snapd stays. A VM snapshot must exist first (pve-snapshot.yml). Writes a run record shaped like
+# patch-run-*.json so update_ledger.py --patch-run can use it.
+#   ansible-playbook playbooks/emergency-snap-remove.yml -e target=lnx-web01 -e cycle=2-e1 -e snapshot=pre-emerg-snaps1
+- name: Emergency snap removal
+  hosts: "{{ target | default('no_target_given') }}"
+  gather_facts: false
+  become: true
+  serial: 1
+  vars:
+    snaps_to_remove: [lxd, core20, snapd]
+    evidence_dir: "{{ playbook_dir }}/../evidence/cycle{{ cycle }}"
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that: [cycle is defined, snapshot is defined]
+      run_once: true
+
+    - name: Run start time
+      ansible.builtin.set_fact:
+        run_started: "{{ lookup('pipe', 'date -u +%Y-%m-%dT%H:%M:%SZ') }}"
+        run_id: "{{ lookup('pipe', 'date -u +%Y%m%dT%H%M%SZ') }}"
+      run_once: true
+      delegate_to: localhost
+      become: false
+
+    - name: Health before
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: before }
+
+    - name: Stop on a failed health check before
+      ansible.builtin.fail:
+        msg: "health before failed: {{ health.checks | rejectattr('ok') | map(attribute='check') | list }}"
+      when: not health.ok
+
+    - name: Keep health before
+      ansible.builtin.set_fact: { health_before: "{{ health }}" }
+
+    - name: lxd must be unused (no instances, daemon not active)
+      ansible.builtin.shell: |
+        set -e
+        test "$(systemctl is-active snap.lxd.daemon 2>/dev/null || true)" != active
+        ! ls -A /var/snap/lxd/common/lxd/containers 2>/dev/null | grep -q .
+      changed_when: false
+
+    - name: snap list before
+      ansible.builtin.command: snap list
+      register: snap_before
+      changed_when: false
+
+    - name: Remove snaps in order (no data snapshot; the VM snapshot is the backup)
+      ansible.builtin.command: snap remove --purge {{ item }}
+      loop: "{{ snaps_to_remove }}"
+      when: snap_before.stdout is search('(?m)^' ~ item ~ '\\s')
+      register: snap_rm
+
+    - name: snap list after
+      ansible.builtin.command: snap list
+      register: snap_after
+      changed_when: false
+      failed_when: false
+
+    - name: Verify the snaps are gone and deb snapd still works
+      ansible.builtin.shell: |
+        set -e
+        for s in {{ snaps_to_remove | join(' ') }}; do ! snap list "$s" >/dev/null 2>&1; done
+        dpkg-query -W -f='${Status} ${Version}\n' snapd | grep -q '^install ok installed'
+        systemctl is-active snapd.socket
+      changed_when: false
+      register: verify
+
+    - name: Health after
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: after }
+
+    - name: Stop on a failed health check after
+      ansible.builtin.fail:
+        msg: "health after failed: {{ health.checks | rejectattr('ok') | map(attribute='check') | list }}"
+      when: not health.ok
+
+    - name: Evidence - snap lists and health
+      ansible.builtin.copy:
+        dest: "{{ evidence_dir }}/{{ inventory_hostname }}-snaps-emerg-{{ run_id }}.txt"
+        mode: "0664"
+        content: |
+          before:
+          {{ snap_before.stdout }}
+
+          after:
+          {{ snap_after.stdout }}{{ snap_after.stderr }}
+
+          removed: {{ snap_rm.results | selectattr('changed', 'defined') | selectattr('changed') | map(attribute='item') | list }}
+          health before ok={{ health_before.ok }}, after ok={{ health.ok }}
+      delegate_to: localhost
+      become: false
+
+    - name: Run record (patch-run shape, for update_ledger.py)
+      ansible.builtin.copy:
+        dest: "{{ evidence_dir }}/patch-run-emerg-{{ run_id }}.json"
+        mode: "0664"
+        content: "{{ rec | to_nice_json }}\n"
+      vars:
+        rec:
+          run_id: "{{ run_id }}"
+          cycle: "{{ cycle }}"
+          playbook: playbooks/emergency-snap-remove.yml
+          scope: "snap-remove {{ snaps_to_remove | join(',') }}"
+          snapshot: "{{ snapshot }}"
+          started: "{{ run_started }}"
+          finished: "{{ lookup('pipe', 'date -u +%Y-%m-%dT%H:%M:%SZ') }}"
+          status: completed
+          hosts: ["{{ inventory_hostname }}"]
+          patch_hosts: ["{{ inventory_hostname }}"]
+          soak_minutes: 0
+          alert_check: false
+          findings_csv: ""
+          test_hook: ""
+      delegate_to: localhost
+      become: false

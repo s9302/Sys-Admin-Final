@@ -1,0 +1,14 @@
+cycle 0: open 33,845.0, remediated 0.0, withdrawn 0.0, overdue 0.0, exceptions 0.0, risk 288,536.9
+cycle 1: open 12,161.0, remediated 28,686.0, withdrawn 0.0, MTTR h 6.5, within SLA % 100.0, overdue 0.0, exceptions 0.0, risk 96,839.9
+cycle 2-pre: open 10,872.0, remediated 0.0, withdrawn 2,164.0, overdue 9,199.0, exceptions 8.0, risk 93,473.9
+cycle 2: open 6,397.0, remediated 9,523.0, withdrawn 0.0, MTTR h 404.4, within SLA % 13.0, overdue 915.0, exceptions 8.0, risk 43,009.0
+cycle 2-e1: open 4,197.0, remediated 35.0, withdrawn 656.0, MTTR h 482.5, within SLA % 0.0, overdue 884.0, exceptions 1,549.0, risk 21,547.2
+cycle 2-w8: open 5,196.0, remediated 0.0, withdrawn 0.0, overdue 884.0, exceptions 1,549.0, risk 29,130.2
+cycle 2-e2: open 4,950.0, remediated 203.0, withdrawn 0.0, MTTR h 1.0, within SLA % 100.0, overdue 884.0, exceptions 1,592.0, risk 26,026.4
+cycle 3-pre: open 5,758.0, remediated 0.0, withdrawn 32.0, overdue 1,222.0, exceptions 1,580.0, risk 32,096.6
+cycle 3-e1: open 5,208.0, remediated 559.0, withdrawn 0.0, MTTR h 336.9, within SLA % 40.8, overdue 1,063.0, exceptions 1,580.0, risk 28,088.1
+cycle 3: open 3,800.0, remediated 1,412.0, withdrawn 0.0, MTTR h 512.4, within SLA % 26.2, overdue 94.0, exceptions 1,576.0, risk 19,188.9
+cycle 4-pre: open 761.0, remediated 0.0, withdrawn 4.0, overdue 48.0, exceptions 4,948.0, risk 4,928.5
+cycle 4: open 57.0, remediated 704.0, withdrawn 0.0, MTTR h 202.5, within SLA % 94.6, overdue 10.0, exceptions 4,948.0, risk 507.9
+cycle final: open 57.0, remediated 0.0, withdrawn 0.0, overdue 10.0, exceptions 4,948.0, risk 507.9
+-> /opt/c6/evidence/metrics/metrics.csv, metrics.xlsx + 7 charts

@@ -1,0 +1,5692 @@
+{
+    "host": "lnx-app01",
+    "platform": "linux",
+    "wazuh_syscollector_last_scan": "2026-12-01T06:22:37Z",
+    "collected_at": "2026-12-01T06:23:59Z",
+    "method": "ssh svc-ansible, ansible package_facts (dpkg)",
+    "kernel_running": "5.15.0-204-generic",
+    "reboot_required": false,
+    "reboot_required_pkgs": [],
+    "packages": [
+        {
+            "name": "adduser",
+            "version": "3.118ubuntu5",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "apparmor",
+            "version": "3.0.4-2ubuntu2.5",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "apport",
+            "version": "2.20.11-0ubuntu82.10",
+            "arch": "all",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "apport-symptoms",
+            "version": "0.24",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "apt",
+            "version": "2.4.15ubuntu0.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "apt-utils",
+            "version": "2.4.15ubuntu0.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "attr",
+            "version": "1:2.5.1-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "base-files",
+            "version": "12ubuntu4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "base-passwd",
+            "version": "3.5.52build1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "bash",
+            "version": "5.1-6ubuntu1.1",
+            "arch": "amd64",
+            "category": "shells",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "bash-completion",
+            "version": "1:2.11-5ubuntu1",
+            "arch": "all",
+            "category": "shells",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "bc",
+            "version": "1.07.1-3build1",
+            "arch": "amd64",
+            "category": "math",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "bcache-tools",
+            "version": "1.0.8-4ubuntu3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "bind9-dnsutils",
+            "version": "1:9.18.39-0ubuntu0.22.04.8",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "bind9-host",
+            "version": "1:9.18.39-0ubuntu0.22.04.8",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "bind9-libs",
+            "version": "1:9.18.39-0ubuntu0.22.04.8",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "binutils",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "binutils-common",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "binutils-x86-64-linux-gnu",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "bolt",
+            "version": "0.9.2-1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "bsdextrautils",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "bsdutils",
+            "version": "1:2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "btrfs-progs",
+            "version": "5.16.2-1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "busybox-initramfs",
+            "version": "1:1.30.1-7ubuntu3.1",
+            "arch": "amd64",
+            "category": "shells",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "busybox-static",
+            "version": "1:1.30.1-7ubuntu3.1",
+            "arch": "amd64",
+            "category": "shells",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "byobu",
+            "version": "5.133-1",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ca-certificates",
+            "version": "20261130ubuntu0.22.04.1",
+            "arch": "all",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "cloud-guest-utils",
+            "version": "0.32-22-g45fe84a5-0ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "cloud-init",
+            "version": "26.1-0ubuntu1~22.04.1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "cloud-initramfs-copymods",
+            "version": "0.47ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "cloud-initramfs-dyn-netconf",
+            "version": "0.47ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "command-not-found",
+            "version": "22.04.0",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "console-setup",
+            "version": "1.205ubuntu3",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "console-setup-linux",
+            "version": "1.205ubuntu3",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "coreutils",
+            "version": "8.32-4.1ubuntu1.4",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "cpio",
+            "version": "2.13+dfsg-7ubuntu0.2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "cron",
+            "version": "3.0pl1-137ubuntu3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "cryptsetup",
+            "version": "2:2.4.3-1ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "cryptsetup-bin",
+            "version": "2:2.4.3-1ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "cryptsetup-initramfs",
+            "version": "2:2.4.3-1ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "curl",
+            "version": "7.81.0-1ubuntu1.30",
+            "arch": "amd64",
+            "category": "web",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "dash",
+            "version": "0.5.11+git20210903+057cd650a4ed-3build1",
+            "arch": "amd64",
+            "category": "shells",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dbus",
+            "version": "1.12.20-2ubuntu4.1",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "dbus-user-session",
+            "version": "1.12.20-2ubuntu4.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "debconf",
+            "version": "1.5.79ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "debconf-i18n",
+            "version": "1.5.79ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "debianutils",
+            "version": "5.5-1ubuntu2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "diffutils",
+            "version": "1:3.8-0ubuntu2.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "dirmngr",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "distro-info",
+            "version": "1.1build1",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "distro-info-data",
+            "version": "0.52",
+            "arch": "all",
+            "category": "devel",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dmeventd",
+            "version": "2:1.02.175-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dmidecode",
+            "version": "3.3-3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dmsetup",
+            "version": "2:1.02.175-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dosfstools",
+            "version": "4.2-1build3",
+            "arch": "amd64",
+            "category": "otherosfs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "dpkg",
+            "version": "1.21.1ubuntu2.6",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "e2fsprogs",
+            "version": "1.46.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "eatmydata",
+            "version": "130-2build1",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ed",
+            "version": "1.18-1",
+            "arch": "amd64",
+            "category": "editors",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "efibootmgr",
+            "version": "17-1ubuntu2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "eject",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ethtool",
+            "version": "1:5.16-1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fdisk",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "file",
+            "version": "1:5.41-3ubuntu0.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "finalrd",
+            "version": "9build1",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "findutils",
+            "version": "4.8.0-1ubuntu3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fontconfig-config",
+            "version": "2.13.1-4.2ubuntu5",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fonts-ubuntu-console",
+            "version": "0.83-6ubuntu1",
+            "arch": "all",
+            "category": "fonts",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fonts-urw-base35",
+            "version": "20200910-1",
+            "arch": "all",
+            "category": "fonts",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "friendly-recovery",
+            "version": "0.2.42",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ftp",
+            "version": "20210827-4build1",
+            "arch": "all",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fuse3",
+            "version": "3.10.5-1build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fwupd",
+            "version": "1.7.5-3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "fwupd-signed",
+            "version": "1.51.1~22.04.1+1.4-0ubuntu0.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "galera-4",
+            "version": "26.4.9-1build1",
+            "arch": "amd64",
+            "category": "universe/libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "gawk",
+            "version": "1:5.1.0-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "interpreters",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gcc-12-base",
+            "version": "12.3.0-1ubuntu1~22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gdisk",
+            "version": "1.0.8-4build1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "gettext-base",
+            "version": "0.21-4ubuntu4",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ghostscript",
+            "version": "9.55.0~dfsg1-0ubuntu5.15",
+            "arch": "amd64",
+            "category": "text",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gir1.2-glib-2.0",
+            "version": "1.72.0-1",
+            "arch": "amd64",
+            "category": "introspection",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "gir1.2-packagekitglib-1.0",
+            "version": "1.2.5-2ubuntu3.1",
+            "arch": "amd64",
+            "category": "introspection",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "git",
+            "version": "1:2.34.1-1ubuntu1.18",
+            "arch": "amd64",
+            "category": "vcs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "git-man",
+            "version": "1:2.34.1-1ubuntu1.18",
+            "arch": "all",
+            "category": "doc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gnupg",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "all",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gnupg-l10n",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "all",
+            "category": "localization",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gnupg-utils",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpg",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpg-agent",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpg-wks-client",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpg-wks-server",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpgconf",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpgsm",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "gpgv",
+            "version": "2.2.27-3ubuntu2.5",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "grep",
+            "version": "3.7-1build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "groff-base",
+            "version": "1.22.4-8build1",
+            "arch": "amd64",
+            "category": "text",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "grub-common",
+            "version": "2.06-2ubuntu7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "grub-efi-amd64-bin",
+            "version": "2.06-2ubuntu14.8",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "grub-efi-amd64-signed",
+            "version": "1.187.12+2.06-2ubuntu14.8",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "grub-gfxpayload-lists",
+            "version": "0.7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "grub-pc",
+            "version": "2.06-2ubuntu7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "grub-pc-bin",
+            "version": "2.06-2ubuntu7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "grub2-common",
+            "version": "2.06-2ubuntu7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "gzip",
+            "version": "1.10-4ubuntu4.2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "hdparm",
+            "version": "9.60+ds-1build3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "hicolor-icon-theme",
+            "version": "0.17-2",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "hostname",
+            "version": "3.23ubuntu2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "htop",
+            "version": "3.0.5-7build2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ibverbs-providers",
+            "version": "39.0-1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "imagemagick",
+            "version": "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "oldlibs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "imagemagick-6-common",
+            "version": "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5",
+            "arch": "all",
+            "category": "graphics",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "imagemagick-6.q16",
+            "version": "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "graphics",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "info",
+            "version": "6.8-4build1",
+            "arch": "amd64",
+            "category": "doc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "init",
+            "version": "1.62",
+            "arch": "amd64",
+            "category": "metapackages",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "init-system-helpers",
+            "version": "1.62",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "initramfs-tools",
+            "version": "0.140ubuntu13",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "initramfs-tools-bin",
+            "version": "0.140ubuntu13",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "initramfs-tools-core",
+            "version": "0.140ubuntu13",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "install-info",
+            "version": "6.8-4build1",
+            "arch": "amd64",
+            "category": "doc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "iproute2",
+            "version": "5.15.0-1ubuntu2",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "iptables",
+            "version": "1.8.7-1ubuntu5",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "iputils-ping",
+            "version": "3:20211215-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "iputils-tracepath",
+            "version": "3:20211215-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "irqbalance",
+            "version": "1.8.0-1build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "isc-dhcp-client",
+            "version": "4.4.1-2.3ubuntu2.4",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "isc-dhcp-common",
+            "version": "4.4.1-2.3ubuntu2.4",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "iso-codes",
+            "version": "4.9.0-1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "kbd",
+            "version": "2.3.0-3ubuntu4",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "keyboard-configuration",
+            "version": "1.205ubuntu3",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "klibc-utils",
+            "version": "2.0.10-4ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "kmod",
+            "version": "29-1ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "kpartx",
+            "version": "0.8.8-1ubuntu1.22.04.4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "landscape-common",
+            "version": "19.12-0ubuntu13",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "less",
+            "version": "590-1ubuntu0.22.04.3",
+            "arch": "amd64",
+            "category": "text",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libacl1",
+            "version": "2.3.1-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libaio1",
+            "version": "0.3.112-13build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libaom3",
+            "version": "3.3.0-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libapparmor1",
+            "version": "3.0.4-2ubuntu2.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libappstream4",
+            "version": "0.15.2-2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libapt-pkg6.0",
+            "version": "2.4.15ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libarchive13",
+            "version": "3.6.0-1ubuntu1.9",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libargon2-1",
+            "version": "0~20171227-0.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libassuan0",
+            "version": "2.5.5-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libatasmart4",
+            "version": "0.19-5build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libatm1",
+            "version": "1:2.5.1-4build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libattr1",
+            "version": "1:2.5.1-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libaudit-common",
+            "version": "1:3.0.7-1build1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libaudit1",
+            "version": "1:3.0.7-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libavahi-client3",
+            "version": "0.8-5ubuntu5.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libavahi-common-data",
+            "version": "0.8-5ubuntu5.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libavahi-common3",
+            "version": "0.8-5ubuntu5.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libbinutils",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblkid1",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-crypto2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-fs2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-loop2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-part-err2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-part2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-swap2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev-utils2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libblockdev2",
+            "version": "2.26-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libboost-iostreams1.74.0",
+            "version": "1.74.0-14ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libboost-thread1.74.0",
+            "version": "1.74.0-14ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libbpf0",
+            "version": "1:0.5.0-1ubuntu22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libbrotli1",
+            "version": "1.0.9-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libbsd0",
+            "version": "0.11.5-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libbz2-1.0",
+            "version": "1.0.8-5ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libc-bin",
+            "version": "2.35-0ubuntu3.18",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libc6",
+            "version": "2.35-0ubuntu3.18",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcap-ng0",
+            "version": "0.7.9-2.2build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libcap2",
+            "version": "1:2.44-1ubuntu0.22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcap2-bin",
+            "version": "1:2.44-1ubuntu0.22.04.3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcbor0.8",
+            "version": "0.8.0-2ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libcephfs2",
+            "version": "17.2.9-0ubuntu0.22.04.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcgi-fast-perl",
+            "version": "1:2.15-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libcgi-pm-perl",
+            "version": "4.54-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libclone-perl",
+            "version": "0.45-1build3",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libcom-err2",
+            "version": "1.46.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libconfig-inifiles-perl",
+            "version": "3.000003-1ubuntu0.1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcrypt1",
+            "version": "1:4.4.27-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libcryptsetup12",
+            "version": "2:2.4.3-1ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libctf-nobfd0",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libctf0",
+            "version": "2.38-4ubuntu2.14",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcups2",
+            "version": "2.4.1op1-1ubuntu4.21",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcurl3-gnutls",
+            "version": "7.81.0-1ubuntu1.30",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libcurl4",
+            "version": "7.81.0-1ubuntu1.30",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libdav1d5",
+            "version": "0.9.2-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libdaxctl1",
+            "version": "72.1-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdb5.3",
+            "version": "5.3.28+dfsg1-0.8ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdbd-mysql-perl",
+            "version": "4.050-5",
+            "arch": "amd64",
+            "category": "universe/perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdbi-perl",
+            "version": "1.643-3ubuntu0.4",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libdbus-1-3",
+            "version": "1.12.20-2ubuntu4.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libde265-0",
+            "version": "1.0.8-1ubuntu0.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libdebconfclient0",
+            "version": "0.261ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdeflate0",
+            "version": "1.10-2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdevmapper-event1.02.1",
+            "version": "2:1.02.175-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdevmapper1.02.1",
+            "version": "2:1.02.175-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdns-export1110",
+            "version": "1:9.11.19+dfsg-2.1ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdrm-common",
+            "version": "2.4.110-1ubuntu1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdrm2",
+            "version": "2.4.110-1ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libdw1",
+            "version": "0.186-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libeatmydata1",
+            "version": "130-2build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libedit2",
+            "version": "3.1-20210910-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libefiboot1",
+            "version": "37-6ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libefivar1",
+            "version": "37-6ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libelf1",
+            "version": "0.186-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libencode-locale-perl",
+            "version": "1.05-1.1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liberror-perl",
+            "version": "0.17029-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libestr0",
+            "version": "0.1.10-2.1build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libevent-core-2.1-7",
+            "version": "2.1.12-stable-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libexpat1",
+            "version": "2.4.7-1ubuntu0.10",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libext2fs2",
+            "version": "1.46.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libfastjson4",
+            "version": "0.99.9-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfcgi-bin",
+            "version": "2.4.2-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libfcgi-perl",
+            "version": "0.82+ds-1build1",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfcgi0ldbl",
+            "version": "2.4.2-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libfdisk1",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libffi8",
+            "version": "3.4.2-4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfftw3-double3",
+            "version": "3.3.8-2ubuntu8",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfido2-1",
+            "version": "1.10.0-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libflashrom1",
+            "version": "1.2-5build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfontconfig1",
+            "version": "2.13.1-4.2ubuntu5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfreetype6",
+            "version": "2.11.1+dfsg-1ubuntu0.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libfribidi0",
+            "version": "1.0.8-2ubuntu3.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libftdi1-2",
+            "version": "1.5-5build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfuse3-3",
+            "version": "3.10.5-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfwupd2",
+            "version": "1.7.5-3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libfwupdplugin5",
+            "version": "1.7.5-3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgcab-1.0-0",
+            "version": "1.4-3build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgcc-s1",
+            "version": "12.3.0-1ubuntu1~22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgcrypt20",
+            "version": "1.9.4-3ubuntu3.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgdbm-compat4",
+            "version": "1.23-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgdbm6",
+            "version": "1.23-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgfapi0",
+            "version": "10.1-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgfrpc0",
+            "version": "10.1-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgfxdr0",
+            "version": "10.1-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgirepository-1.0-1",
+            "version": "1.72.0-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libglib2.0-0",
+            "version": "2.72.4-0ubuntu2.10",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libglib2.0-bin",
+            "version": "2.72.4-0ubuntu2.10",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libglib2.0-data",
+            "version": "2.72.4-0ubuntu2.10",
+            "arch": "all",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libglusterfs0",
+            "version": "10.1-1ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgmp10",
+            "version": "2:6.2.1+dfsg-3ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgnutls30",
+            "version": "3.7.3-4ubuntu1.9",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgomp1",
+            "version": "12.3.0-1ubuntu1~22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgpg-error0",
+            "version": "1.43-3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgpgme11",
+            "version": "1.16.0-1.2ubuntu4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgpm2",
+            "version": "1.20.7-10build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgs9",
+            "version": "9.55.0~dfsg1-0ubuntu5.15",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgs9-common",
+            "version": "9.55.0~dfsg1-0ubuntu5.15",
+            "arch": "all",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgssapi-krb5-2",
+            "version": "1.19.2-2ubuntu0.12",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgstreamer1.0-0",
+            "version": "1.20.3-0ubuntu1.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libgudev-1.0-0",
+            "version": "1:237-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libgusb2",
+            "version": "0.3.10-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libheif1",
+            "version": "1.12.0-2build1",
+            "arch": "amd64",
+            "category": "universe/libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libhogweed6",
+            "version": "3.7.3-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libhtml-parser-perl",
+            "version": "3.76-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libhtml-tagset-perl",
+            "version": "3.20-4",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libhtml-template-perl",
+            "version": "2.97-1.1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libhttp-date-perl",
+            "version": "6.05-1ubuntu0.1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libhttp-message-perl",
+            "version": "6.36-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libibverbs1",
+            "version": "39.0-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libicu70",
+            "version": "70.1-2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libidn12",
+            "version": "1.38-4ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libidn2-0",
+            "version": "2.3.2-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libijs-0.35",
+            "version": "0.35-15build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libinih1",
+            "version": "53-1ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libintl-perl",
+            "version": "1.26-3build2",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libintl-xs-perl",
+            "version": "1.26-3build2",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libio-html-perl",
+            "version": "1.004-2",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libip4tc2",
+            "version": "1.8.7-1ubuntu5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libip6tc2",
+            "version": "1.8.7-1ubuntu5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libisc-export1105",
+            "version": "1:9.11.19+dfsg-2.1ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libisns0",
+            "version": "0.101-0ubuntu2.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libjansson4",
+            "version": "2.13.1-1.1build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libjbig0",
+            "version": "2.1-3.1ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libjbig2dec0",
+            "version": "0.19-3ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libjcat1",
+            "version": "0.1.9-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libjpeg-turbo8",
+            "version": "2.1.2-0ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libjpeg8",
+            "version": "8c-2ubuntu10",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libjson-c5",
+            "version": "0.15-3~ubuntu1.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libjson-glib-1.0-0",
+            "version": "1.6.6-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libjson-glib-1.0-common",
+            "version": "1.6.6-1build1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libk5crypto3",
+            "version": "1.19.2-2ubuntu0.12",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libkeyutils1",
+            "version": "1.6.1-2ubuntu3",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libklibc",
+            "version": "2.0.10-4ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libkmod2",
+            "version": "29-1ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libkrb5-3",
+            "version": "1.19.2-2ubuntu0.12",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libkrb5support0",
+            "version": "1.19.2-2ubuntu0.12",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libksba8",
+            "version": "1.6.0-2ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "liblcms2-2",
+            "version": "2.12~rc1-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libldap-2.5-0",
+            "version": "2.5.20+dfsg-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libldap-common",
+            "version": "2.5.20+dfsg-0ubuntu0.22.04.1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libldb2",
+            "version": "2:2.4.4-0ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "liblmdb0",
+            "version": "0.9.24-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblocale-gettext-perl",
+            "version": "1.07-4build3",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblqr-1-0",
+            "version": "0.4.2-2.1",
+            "arch": "amd64",
+            "category": "universe/libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libltdl7",
+            "version": "2.4.6-15build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblvm2cmd2.03",
+            "version": "2.03.11-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblwp-mediatypes-perl",
+            "version": "6.04-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblz4-1",
+            "version": "1.9.3-2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liblzma5",
+            "version": "5.2.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "liblzo2-2",
+            "version": "2.10-2build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmagic-mgc",
+            "version": "1:5.41-3ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmagic1",
+            "version": "1:5.41-3ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmagickcore-6.q16-6",
+            "version": "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmagickwand-6.q16-6",
+            "version": "8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmariadb3",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmaxminddb0",
+            "version": "1.5.2-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmbim-glib4",
+            "version": "1.26.2-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmbim-proxy",
+            "version": "1.26.2-1build1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmd0",
+            "version": "1.0.4-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmm-glib0",
+            "version": "1.18.6-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmnl0",
+            "version": "1.0.4-3build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmodule-find-perl",
+            "version": "0.15-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmodule-scandeps-perl",
+            "version": "1.31-1ubuntu0.1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmount1",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmpdec3",
+            "version": "2.5.1-2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmpfr6",
+            "version": "4.1.0-3build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libmspack0",
+            "version": "0.10.1-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libmysqlclient21",
+            "version": "8.0.46-0ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libncurses6",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libncursesw6",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libndctl6",
+            "version": "72.1-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnetfilter-conntrack3",
+            "version": "1.0.9-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnetplan0",
+            "version": "0.107.1-3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libnettle8",
+            "version": "3.7.3-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnewt0.52",
+            "version": "0.52.21-5ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnfnetlink0",
+            "version": "1.0.1-3build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnftables1",
+            "version": "1.0.2-1ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnftnl11",
+            "version": "1.2.1-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnghttp2-14",
+            "version": "1.43.0-1ubuntu0.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libnl-3-200",
+            "version": "3.5.0-0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnl-genl-3-200",
+            "version": "3.5.0-0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnl-route-3-200",
+            "version": "3.5.0-0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnpth0",
+            "version": "1.6-3build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnsl2",
+            "version": "1.3.0-2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libnspr4",
+            "version": "2:4.35-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libnss-systemd",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libnss3",
+            "version": "2:3.98-0ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libntfs-3g89",
+            "version": "1:2021.8.22-3ubuntu1.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libnuma1",
+            "version": "2.0.14-3ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libopeniscsiusr",
+            "version": "2.1.5-1ubuntu1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libopenjp2-7",
+            "version": "2.4.0-6ubuntu0.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libp11-kit0",
+            "version": "0.24.0-6ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpackagekit-glib2-18",
+            "version": "1.2.5-2ubuntu3.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam-cap",
+            "version": "1:2.44-1ubuntu0.22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam-modules",
+            "version": "1.4.0-11ubuntu2.8",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam-modules-bin",
+            "version": "1.4.0-11ubuntu2.8",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam-runtime",
+            "version": "1.4.0-11ubuntu2.8",
+            "arch": "all",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam-systemd",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpam0g",
+            "version": "1.4.0-11ubuntu2.8",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpaper1",
+            "version": "1.1.28build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libparted-fs-resize0",
+            "version": "3.4-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libparted2",
+            "version": "3.4-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpcap0.8",
+            "version": "1.10.1-4ubuntu1.22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpci3",
+            "version": "1:3.7.0-6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpcre2-8-0",
+            "version": "10.39-3ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpcre3",
+            "version": "2:8.39-13ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libperl5.34",
+            "version": "5.34.0-3ubuntu1.10",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpipeline1",
+            "version": "1.5.5-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libplymouth5",
+            "version": "0.9.5+git20211018-1ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpmem1",
+            "version": "1.11.1-3build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpng16-16",
+            "version": "1.6.37-3ubuntu0.7",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpolkit-agent-1-0",
+            "version": "0.105-33ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpolkit-gobject-1-0",
+            "version": "0.105-33ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpopt0",
+            "version": "1.18-3build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libproc-processtable-perl",
+            "version": "0.634-1build1",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libprocps8",
+            "version": "2:3.3.17-6ubuntu2.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpsl5",
+            "version": "0.21.0-1.2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpython3-stdlib",
+            "version": "3.10.4-0ubuntu2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libpython3.10",
+            "version": "3.10.12-1~22.04.18",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpython3.10-minimal",
+            "version": "3.10.12-1~22.04.18",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libpython3.10-stdlib",
+            "version": "3.10.12-1~22.04.18",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libqmi-glib5",
+            "version": "1.30.4-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libqmi-proxy",
+            "version": "1.30.4-1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "librados2",
+            "version": "17.2.9-0ubuntu0.22.04.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "librdmacm1",
+            "version": "39.0-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libreadline8",
+            "version": "8.1.2-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "librtmp1",
+            "version": "2.4+20151223.gitfa8646d.1-2build4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsasl2-2",
+            "version": "2.1.27+dfsg2-3ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsasl2-modules",
+            "version": "2.1.27+dfsg2-3ubuntu1",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsasl2-modules-db",
+            "version": "2.1.27+dfsg2-3ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libseccomp2",
+            "version": "2.5.3-2ubuntu2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libselinux1",
+            "version": "3.3-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsemanage-common",
+            "version": "3.3-1build2",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsemanage2",
+            "version": "3.3-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsepol2",
+            "version": "3.3-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsgutils2-2",
+            "version": "1.46-1ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libsigsegv2",
+            "version": "2.13-1ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libslang2",
+            "version": "2.3.2-5build4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsmartcols1",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libsmbios-c2",
+            "version": "2.4.3-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsnappy1v5",
+            "version": "1.1.8-1build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsodium23",
+            "version": "1.0.18-1ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libsort-naturally-perl",
+            "version": "1.03-2",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsqlite3-0",
+            "version": "3.37.2-2ubuntu0.8",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libss2",
+            "version": "1.46.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libssh-4",
+            "version": "0.9.6-2ubuntu0.22.04.9",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libssl3",
+            "version": "3.0.2-0ubuntu1.30",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libstdc++6",
+            "version": "12.3.0-1ubuntu1~22.04.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libstemmer0d",
+            "version": "2.2.0-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libsystemd0",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtalloc2",
+            "version": "2.3.3-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtasn1-6",
+            "version": "4.18.0-4ubuntu0.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtcl8.6",
+            "version": "8.6.12+dfsg-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtdb1",
+            "version": "1.4.5-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libterm-readkey-perl",
+            "version": "2.38-1build4",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtevent0",
+            "version": "0.11.0-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtext-charwidth-perl",
+            "version": "0.04-10build3",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtext-iconv-perl",
+            "version": "1.7-7build3",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtext-wrapi18n-perl",
+            "version": "0.06-9",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtiff5",
+            "version": "4.3.0-6ubuntu0.14",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtimedate-perl",
+            "version": "2.3300-2",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libtinfo6",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtirpc-common",
+            "version": "1.3.2-2ubuntu0.1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtirpc3",
+            "version": "1.3.2-2ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-esys-3.0.2-0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-mu0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-sys1",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-tcti-cmd0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-tcti-device0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-tcti-mssim0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libtss2-tcti-swtpm0",
+            "version": "3.2.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libuchardet0",
+            "version": "0.0.7-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libudev1",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libudisks2-0",
+            "version": "2.9.4-1ubuntu2.3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libunistring2",
+            "version": "1.0-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libunwind8",
+            "version": "1.3.2-2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liburcu8",
+            "version": "0.13.1-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liburi-perl",
+            "version": "5.10-1",
+            "arch": "all",
+            "category": "perl",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "liburing2",
+            "version": "2.1-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libusb-1.0-0",
+            "version": "2:1.0.25-1ubuntu1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libutempter0",
+            "version": "1.2.1-2build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libuuid1",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libuv1",
+            "version": "1.43.0-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libvolume-key1",
+            "version": "0.3.12-3.1build3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libwbclient0",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libwebp7",
+            "version": "1.2.2-2ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libwebpdemux2",
+            "version": "1.2.2-2ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libwebpmux3",
+            "version": "1.2.2-2ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libwrap0",
+            "version": "7.6.q-31build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libx11-6",
+            "version": "2:1.7.5-1ubuntu0.4",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libx11-data",
+            "version": "2:1.7.5-1ubuntu0.4",
+            "arch": "all",
+            "category": "x11",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libx265-199",
+            "version": "3.5-2",
+            "arch": "amd64",
+            "category": "universe/libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxau6",
+            "version": "1:1.0.9-1build5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxcb1",
+            "version": "1.14-3ubuntu3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxdmcp6",
+            "version": "1:1.1.3-0ubuntu5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxext6",
+            "version": "2:1.3.4-1build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxml2",
+            "version": "2.9.13+dfsg-1ubuntu0.14",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libxmlb2",
+            "version": "0.3.6-2build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxmlsec1",
+            "version": "1.2.33-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxmlsec1-openssl",
+            "version": "1.2.33-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxmuu1",
+            "version": "2:1.1.3-3",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxslt1.1",
+            "version": "1.1.34-4ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "libxtables12",
+            "version": "1.8.7-1ubuntu5",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libxxhash0",
+            "version": "0.8.1-1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libyaml-0-2",
+            "version": "0.2.2-1build2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "libzstd1",
+            "version": "1.4.8+dfsg-3build1",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "linux-base",
+            "version": "4.5ubuntu9",
+            "arch": "all",
+            "category": "kernel",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "linux-headers-5.15.0-204",
+            "version": "5.15.0-204.214",
+            "arch": "all",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-headers-5.15.0-204-generic",
+            "version": "5.15.0-204.214",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-headers-generic",
+            "version": "5.15.0.204.176",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-headers-virtual",
+            "version": "5.15.0.204.176",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-image-5.15.0-204-generic",
+            "version": "5.15.0-204.214",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-image-virtual",
+            "version": "5.15.0.204.176",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-modules-5.15.0-204-generic",
+            "version": "5.15.0-204.214",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "linux-virtual",
+            "version": "5.15.0.204.176",
+            "arch": "amd64",
+            "category": "kernel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "locales",
+            "version": "2.35-0ubuntu3.18",
+            "arch": "all",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "login",
+            "version": "1:4.8.1-2ubuntu2.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "logrotate",
+            "version": "3.19.0-1ubuntu1.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "logsave",
+            "version": "1.46.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "lsb-base",
+            "version": "11.1.0ubuntu4",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "lsb-release",
+            "version": "11.1.0ubuntu4",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "lshw",
+            "version": "02.19.git.2021.06.19.996aaad9c7-2build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "lsof",
+            "version": "4.93.2+dfsg-1.1build2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "lvm2",
+            "version": "2.03.11-2.1ubuntu4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "lxd-agent-loader",
+            "version": "0.5",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "man-db",
+            "version": "2.10.2-1",
+            "arch": "amd64",
+            "category": "doc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "manpages",
+            "version": "5.10-1ubuntu1",
+            "arch": "all",
+            "category": "doc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-client-10.6",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-client-core-10.6",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-common",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "all",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-server",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "all",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-server-10.6",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mariadb-server-core-10.6",
+            "version": "1:10.6.23-0ubuntu0.22.04.1",
+            "arch": "amd64",
+            "category": "database",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mawk",
+            "version": "1.3.4.20200120-3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "mdadm",
+            "version": "4.2-0ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "media-types",
+            "version": "7.0.0",
+            "arch": "all",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "modemmanager",
+            "version": "1.18.6-1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "mokutil",
+            "version": "0.4.0-1ubuntu2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "motd-news-config",
+            "version": "12ubuntu4",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "mount",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mtr-tiny",
+            "version": "0.95-1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "multipath-tools",
+            "version": "0.8.8-1ubuntu1.22.04.4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "mysql-common",
+            "version": "5.8+1.0.8",
+            "arch": "all",
+            "category": "database",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "nano",
+            "version": "6.2-1ubuntu0.3",
+            "arch": "amd64",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ncurses-base",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "all",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ncurses-bin",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ncurses-term",
+            "version": "6.3-2ubuntu0.3",
+            "arch": "all",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "needrestart",
+            "version": "3.5-5ubuntu2.6",
+            "arch": "all",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "netbase",
+            "version": "6.3",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "netcat-openbsd",
+            "version": "1.218-4ubuntu1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "netplan-generator",
+            "version": "0.107.1-3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "netplan.io",
+            "version": "0.107.1-3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "networkd-dispatcher",
+            "version": "2.1-2ubuntu0.22.04.2",
+            "arch": "all",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "nftables",
+            "version": "1.0.2-1ubuntu2",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ntfs-3g",
+            "version": "1:2021.8.22-3ubuntu1.4",
+            "arch": "amd64",
+            "category": "otherosfs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "open-iscsi",
+            "version": "2.1.5-1ubuntu1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "open-vm-tools",
+            "version": "2:12.3.5-3~ubuntu0.22.04.4",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "openssh-client",
+            "version": "1:8.9p1-3ubuntu0.18",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "openssh-server",
+            "version": "1:8.9p1-3ubuntu0.18",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "openssh-sftp-server",
+            "version": "1:8.9p1-3ubuntu0.18",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "openssl",
+            "version": "3.0.2-0ubuntu1.30",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "os-prober",
+            "version": "1.79ubuntu2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "overlayroot",
+            "version": "0.47ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "packagekit",
+            "version": "1.2.5-2ubuntu3.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "packagekit-tools",
+            "version": "1.2.5-2ubuntu3.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "parted",
+            "version": "3.4-2build1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "passwd",
+            "version": "1:4.8.1-2ubuntu2.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "pastebinit",
+            "version": "1.5.1-1ubuntu1",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "patch",
+            "version": "2.7.6-7build2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "pci.ids",
+            "version": "0.0~2022.01.22-1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "pciutils",
+            "version": "1:3.7.0-6",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "perl",
+            "version": "5.34.0-3ubuntu1.10",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "perl-base",
+            "version": "5.34.0-3ubuntu1.10",
+            "arch": "amd64",
+            "category": "perl",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "perl-modules-5.34",
+            "version": "5.34.0-3ubuntu1.10",
+            "arch": "all",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "pinentry-curses",
+            "version": "1.1.1-1build2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "pkexec",
+            "version": "0.105-33ubuntu0.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "plymouth",
+            "version": "0.9.5+git20211018-1ubuntu3",
+            "arch": "amd64",
+            "category": "x11",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "plymouth-theme-ubuntu-text",
+            "version": "0.9.5+git20211018-1ubuntu3",
+            "arch": "amd64",
+            "category": "x11",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "policykit-1",
+            "version": "0.105-33ubuntu0.2",
+            "arch": "amd64",
+            "category": "oldlibs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "polkitd",
+            "version": "0.105-33ubuntu0.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "pollinate",
+            "version": "4.33-3ubuntu2",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "poppler-data",
+            "version": "0.4.11-1",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "powermgmt-base",
+            "version": "1.36",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "procps",
+            "version": "2:3.3.17-6ubuntu2.1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "psmisc",
+            "version": "23.4-2build3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "publicsuffix",
+            "version": "20211207.1025-1",
+            "arch": "all",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python-apt-common",
+            "version": "2.4.0ubuntu4.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python-babel-localedata",
+            "version": "2.8.0+dfsg.1-7",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3",
+            "version": "3.10.4-0ubuntu2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-apport",
+            "version": "2.20.11-0ubuntu82.10",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-apt",
+            "version": "2.4.0ubuntu4.1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-attr",
+            "version": "21.2.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-automat",
+            "version": "20.2.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-babel",
+            "version": "2.8.0+dfsg.1-7",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-bcrypt",
+            "version": "3.2.0-1build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-blinker",
+            "version": "1.4+dfsg1-0.4",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-certifi",
+            "version": "2020.6.20-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-cffi-backend",
+            "version": "1.15.0-1build2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-chardet",
+            "version": "4.0.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-click",
+            "version": "8.0.3-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-colorama",
+            "version": "0.4.4-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-commandnotfound",
+            "version": "22.04.0",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-configobj",
+            "version": "5.0.6-5ubuntu0.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-constantly",
+            "version": "15.1.0-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-cryptography",
+            "version": "3.4.8-1ubuntu2.4",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-dbus",
+            "version": "1.2.18-3build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-debconf",
+            "version": "1.5.79ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-debian",
+            "version": "0.1.43ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-distro",
+            "version": "1.7.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-distro-info",
+            "version": "1.1build1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-distupgrade",
+            "version": "1:22.04.10",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-distutils",
+            "version": "3.10.4-0ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-dnspython",
+            "version": "2.1.0-1ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-gdbm",
+            "version": "3.10.4-0ubuntu1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-gi",
+            "version": "3.42.0-3build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-gpg",
+            "version": "1.16.0-1.2ubuntu4",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-hamcrest",
+            "version": "2.0.2-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-httplib2",
+            "version": "0.20.2-2ubuntu0.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-hyperlink",
+            "version": "21.0.0-3",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-idna",
+            "version": "3.3-1ubuntu0.2",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-importlib-metadata",
+            "version": "4.6.4-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-incremental",
+            "version": "21.3.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-jeepney",
+            "version": "0.7.1-3",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-jinja2",
+            "version": "3.0.3-1ubuntu0.4",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-json-pointer",
+            "version": "2.0-0ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-jsonpatch",
+            "version": "1.32-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-jsonschema",
+            "version": "3.2.0-0ubuntu2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-jwt",
+            "version": "2.3.0-1ubuntu0.8",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-keyring",
+            "version": "23.5.0-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-launchpadlib",
+            "version": "1.10.16-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-lazr.restfulclient",
+            "version": "0.14.4-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-lazr.uri",
+            "version": "1.0.6-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-ldb",
+            "version": "2:2.4.4-0ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-lib2to3",
+            "version": "3.10.4-0ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-magic",
+            "version": "2:0.4.24-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-markdown",
+            "version": "3.3.6-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-markupsafe",
+            "version": "2.0.1-2build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-minimal",
+            "version": "3.10.4-0ubuntu2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-more-itertools",
+            "version": "8.10.0-2",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-netifaces",
+            "version": "0.11.0-1build2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-netplan",
+            "version": "0.107.1-3ubuntu0.22.04.5",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-newt",
+            "version": "0.52.21-5ubuntu2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-oauthlib",
+            "version": "3.2.0-1ubuntu0.2",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-openssl",
+            "version": "21.0.0-1ubuntu0.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-packaging",
+            "version": "21.3-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pexpect",
+            "version": "4.8.0-2ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pkg-resources",
+            "version": "59.6.0-1.2ubuntu0.22.04.3",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-problem-report",
+            "version": "2.20.11-0ubuntu82.10",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-ptyprocess",
+            "version": "0.7.0-3",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pyasn1",
+            "version": "0.4.8-1ubuntu0.4",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pyasn1-modules",
+            "version": "0.2.1-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pygments",
+            "version": "2.11.2+dfsg-2ubuntu0.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pyparsing",
+            "version": "2.4.7-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-pyrsistent",
+            "version": "0.18.1-1build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-requests",
+            "version": "2.25.1+dfsg-2ubuntu0.4",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-requests-toolbelt",
+            "version": "0.9.1-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-samba",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-secretstorage",
+            "version": "3.3.1-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-serial",
+            "version": "3.5-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-service-identity",
+            "version": "18.1.0-6",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-setuptools",
+            "version": "59.6.0-1.2ubuntu0.22.04.3",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-six",
+            "version": "1.16.0-3ubuntu1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-software-properties",
+            "version": "0.99.22",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-systemd",
+            "version": "234-3ubuntu2",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-talloc",
+            "version": "2.3.3-2build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-tdb",
+            "version": "1.4.5-2build1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-twisted",
+            "version": "22.1.0-2ubuntu2.8",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-tz",
+            "version": "2022.1-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-update-manager",
+            "version": "1:22.04.9",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-urllib3",
+            "version": "1.26.5-1~exp1ubuntu0.8",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-wadllib",
+            "version": "1.3.6-1",
+            "arch": "all",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-yaml",
+            "version": "5.4.1-1ubuntu1",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3-zipp",
+            "version": "1.0.0-3ubuntu0.1",
+            "arch": "all",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3-zope.interface",
+            "version": "5.4.0-1build1",
+            "arch": "amd64",
+            "category": "zope",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "python3.10",
+            "version": "3.10.12-1~22.04.18",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "python3.10-minimal",
+            "version": "3.10.12-1~22.04.18",
+            "arch": "amd64",
+            "category": "python",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "qemu-guest-agent",
+            "version": "1:6.2+dfsg-2ubuntu6.31",
+            "arch": "amd64",
+            "category": "otherosfs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "readline-common",
+            "version": "8.1.2-1",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "rsync",
+            "version": "3.2.7-0ubuntu0.22.04.7",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "rsyslog",
+            "version": "8.2112.0-2ubuntu2.5",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "run-one",
+            "version": "1.17-0ubuntu1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "samba",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "samba-common",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "all",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "samba-common-bin",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "samba-dsdb-modules",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "samba-libs",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "samba-vfs-modules",
+            "version": "2:4.15.13+dfsg-0ubuntu1.13",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "sbsigntool",
+            "version": "0.9.4-2ubuntu2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "screen",
+            "version": "4.9.0-1ubuntu0.1",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "secureboot-db",
+            "version": "1.8",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "sed",
+            "version": "4.8-1ubuntu2.1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "sensible-utils",
+            "version": "0.0.17",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "sg3-utils",
+            "version": "1.46-1ubuntu0.22.04.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "sg3-utils-udev",
+            "version": "1.46-1ubuntu0.22.04.2",
+            "arch": "all",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "shared-mime-info",
+            "version": "2.1-2",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "shim-signed",
+            "version": "1.51.4+15.8-0ubuntu1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "snapd",
+            "version": "2.78+ubuntu22.04",
+            "arch": "amd64",
+            "category": "devel",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "socat",
+            "version": "1.7.4.1-3ubuntu4",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "software-properties-common",
+            "version": "0.99.22",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "sosreport",
+            "version": "4.11.2-0ubuntu0~22.04.2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "squashfs-tools",
+            "version": "1:4.5-3build1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ssh-import-id",
+            "version": "5.11-0ubuntu1",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "strace",
+            "version": "5.16-0ubuntu3",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "sudo",
+            "version": "1.9.9-1ubuntu2.7",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "systemd",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "systemd-hwe-hwdb",
+            "version": "249.11.6",
+            "arch": "all",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "systemd-sysv",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "systemd-timesyncd",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "sysvinit-utils",
+            "version": "3.01-1ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tar",
+            "version": "1.34+dfsg-1ubuntu0.1.22.04.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "tcl",
+            "version": "8.6.11+1build2",
+            "arch": "amd64",
+            "category": "interpreters",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tcl8.6",
+            "version": "8.6.12+dfsg-1build1",
+            "arch": "amd64",
+            "category": "interpreters",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tcpdump",
+            "version": "4.99.1-3build2",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tdb-tools",
+            "version": "1.4.5-2build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "telnet",
+            "version": "0.17-44build1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "thin-provisioning-tools",
+            "version": "0.9.0-2ubuntu1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "time",
+            "version": "1.9-0.1build2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tmux",
+            "version": "3.2a-4ubuntu0.3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "tnftp",
+            "version": "20210827-4build1",
+            "arch": "amd64",
+            "category": "net",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tpm-udev",
+            "version": "0.6",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "tzdata",
+            "version": "2022a-0ubuntu1",
+            "arch": "all",
+            "category": "libs",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-advantage-tools",
+            "version": "38ubuntu0~22.04",
+            "arch": "all",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-keyring",
+            "version": "2021.03.26",
+            "arch": "all",
+            "category": "misc",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-minimal",
+            "version": "1.481",
+            "arch": "amd64",
+            "category": "metapackages",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-pro-client",
+            "version": "38ubuntu0~22.04",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-pro-client-l10n",
+            "version": "38ubuntu0~22.04",
+            "arch": "amd64",
+            "category": "misc",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-release-upgrader-core",
+            "version": "1:22.04.10",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-server",
+            "version": "1.481",
+            "arch": "amd64",
+            "category": "metapackages",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ubuntu-standard",
+            "version": "1.481",
+            "arch": "amd64",
+            "category": "metapackages",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "ucf",
+            "version": "3.0043",
+            "arch": "all",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "udev",
+            "version": "249.11-0ubuntu3.23",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "udisks2",
+            "version": "2.9.4-1ubuntu2.3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "ufw",
+            "version": "0.36.1-4build1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "update-manager-core",
+            "version": "1:22.04.9",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "update-notifier-common",
+            "version": "3.192.54",
+            "arch": "all",
+            "category": "gnome",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "usb-modeswitch",
+            "version": "2.6.1-3ubuntu2",
+            "arch": "amd64",
+            "category": "comm",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "usb-modeswitch-data",
+            "version": "20191128-4",
+            "arch": "all",
+            "category": "comm",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "usb.ids",
+            "version": "2022.04.02-1",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "usbutils",
+            "version": "1:014-1build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "usrmerge",
+            "version": "25ubuntu2",
+            "arch": "all",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "util-linux",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "uuid-runtime",
+            "version": "2.37.2-4ubuntu3.6",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "vim",
+            "version": "2:8.2.3995-1ubuntu2.36",
+            "arch": "amd64",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "vim-common",
+            "version": "2:8.2.3995-1ubuntu2.36",
+            "arch": "all",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "vim-runtime",
+            "version": "2:8.2.3995-1ubuntu2.36",
+            "arch": "all",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "vim-tiny",
+            "version": "2:8.2.3995-1ubuntu2.36",
+            "arch": "amd64",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "wazuh-agent",
+            "version": "4.14.9-1",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "wget",
+            "version": "1.21.2-2ubuntu1.5",
+            "arch": "amd64",
+            "category": "web",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "whiptail",
+            "version": "0.52.21-5ubuntu2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "xauth",
+            "version": "1:1.1-1build2",
+            "arch": "amd64",
+            "category": "x11",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "xdg-user-dirs",
+            "version": "0.17-2ubuntu4",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "xfsprogs",
+            "version": "5.13.0-1ubuntu2",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "xkb-data",
+            "version": "2.33-1",
+            "arch": "all",
+            "category": "x11",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "xxd",
+            "version": "2:8.2.3995-1ubuntu2.36",
+            "arch": "amd64",
+            "category": "editors",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "xz-utils",
+            "version": "5.2.5-2ubuntu1.2",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "zerofree",
+            "version": "1.1.1-1build3",
+            "arch": "amd64",
+            "category": "admin",
+            "origin": "Ubuntu",
+            "source": "apt"
+        },
+        {
+            "name": "zlib1g",
+            "version": "1:1.2.11.dfsg-2ubuntu9.2",
+            "arch": "amd64",
+            "category": "libs",
+            "origin": "",
+            "source": "apt"
+        },
+        {
+            "name": "zstd",
+            "version": "1.4.8+dfsg-3build1",
+            "arch": "amd64",
+            "category": "utils",
+            "origin": "Ubuntu",
+            "source": "apt"
+        }
+    ]
+}

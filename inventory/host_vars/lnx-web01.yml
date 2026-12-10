@@ -1,0 +1,4 @@
+c6_packages: [apache2, php, libapache2-mod-php]
+c6_hold: [apache2, apache2-bin, apache2-data, apache2-utils, php, php-common, php8.1, php8.1-cli, php8.1-common,
+          php8.1-opcache, php8.1-readline, libapache2-mod-php, libapache2-mod-php8.1]
+wazuh_agent_id: "010"   # Wazuh agent ID on VM 140 (Phase 7 alert check)

@@ -1,0 +1,1 @@
+host,agent_id,cve,package,package_type,installed_version,fixed_version,cvss_score,cvss_version,severity,first_detected,status,source,export_time,reference

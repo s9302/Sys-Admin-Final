@@ -1,0 +1,2 @@
+# WinRM HTTPS cert of win-dc01 (self-signed in c6-firstlogon.ps1, SAN IP 10.60.0.31), pinned on first contact
+ansible_winrm_ca_trust_path: "{{ inventory_dir }}/files/win-dc01-winrm.pem"

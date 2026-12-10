@@ -1,0 +1,260 @@
+{
+    "alert_check": true,
+    "cycle": "4-e1",
+    "findings_csv": "evidence/cycle4-e1/pre/findings-e1.csv",
+    "finished": "2026-12-09T19:18:14Z",
+    "hosts": {
+        "lnx-app01": {
+            "added": [],
+            "alert_check": {
+                "error": "",
+                "output": "{\n \"agent\": \"011\",\n \"min_level\": 10,\n \"since\": \"2026-12-09T19:01:48Z\",\n \"until\": \"now\",\n \"shards\": 120,\n \"alerts\": 0,\n \"first\": []\n}",
+                "rc": 0,
+                "result": "pass: no alerts"
+            },
+            "apt_targets": [
+                "libexpat1",
+                "libldb2",
+                "python3-ldb"
+            ],
+            "canary": true,
+            "findings_in_scope": 3,
+            "finished": "2026-12-09T19:17:01Z",
+            "health": [
+                {
+                    "at": "2026-12-09T19:01:48Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                },
+                {
+                    "at": "2026-12-09T19:16:52Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-soak",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "libexpat1",
+                "libldb2",
+                "python3-ldb"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 3,
+            "soak": {
+                "end": "2026-12-09T19:16:52Z",
+                "minutes": 15,
+                "start": "2026-12-09T19:01:48Z"
+            },
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-09T19:01:02Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "2.4.7-1ubuntu0.10",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.13"
+                },
+                {
+                    "from": "2:2.4.4-0ubuntu0.22.04.2",
+                    "package": "libldb2",
+                    "to": "2:2.4.4-0ubuntu0.22.04.3"
+                },
+                {
+                    "from": "2:2.4.4-0ubuntu0.22.04.2",
+                    "package": "python3-ldb",
+                    "to": "2:2.4.4-0ubuntu0.22.04.3"
+                }
+            ]
+        },
+        "lnx-web01": {
+            "added": [],
+            "apt_targets": [
+                "libexpat1"
+            ],
+            "canary": false,
+            "findings_in_scope": 1,
+            "finished": "2026-12-09T19:18:06Z",
+            "health": [
+                {
+                    "at": "2026-12-09T19:17:58Z",
+                    "checks": [
+                        {
+                            "check": "service apache2",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "GET http://10.2.126.60/ = 200 with expected page",
+                            "detail": "status 200 OK (249 bytes)",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "libapache2-mod-php",
+                "libapache2-mod-php8.1",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "php",
+                "php-common",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "libexpat1"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 1,
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-09T19:17:02Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "2.4.7-1ubuntu0.10",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.13"
+                }
+            ]
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01",
+        "lnx-web01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261209T190052Z",
+    "scope": "all",
+    "snapshot": "pre-patch-cycle4-e1",
+    "soak_minutes": 15,
+    "started": "2026-12-09T19:00:54Z",
+    "status": "completed",
+    "test_hook": ""
+}

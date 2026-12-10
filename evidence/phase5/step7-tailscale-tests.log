@@ -1,0 +1,99 @@
+## Client state
+1.104.2
+node ansible-ctl01 100.105.254.76 tags ['tag:c6-lab'] online True
+"RouteAll": false
+"ExitNodeID": ""
+"CorpDNS": false
+"RunSSH": false
+"ShieldsUp": false
+"AdvertiseRoutes": null
+tailscale route table 52:
+  100.64.69.1 dev tailscale0 
+  100.67.214.26 dev tailscale0 
+  100.84.10.101 dev tailscale0 
+  100.90.59.113 dev tailscale0 
+  100.95.244.57 dev tailscale0 
+  100.100.100.100 dev tailscale0 
+  100.101.37.90 dev tailscale0 
+  100.102.229.42 dev tailscale0 
+  100.103.26.119 dev tailscale0 
+  100.105.83.67 dev tailscale0 
+  100.109.253.51 dev tailscale0 
+  100.126.138.110 dev tailscale0 
+  100.127.236.88 dev tailscale0 
+  route to 10.2.126.19: 10.2.126.19 via 10.60.0.1 dev eth0 src 10.60.0.11 uid 1000 
+  route to 10.2.126.24: 10.2.126.24 via 10.60.0.1 dev eth0 src 10.60.0.11 uid 1000 
+  route to 10.2.126.1: 10.2.126.1 via 10.60.0.1 dev eth0 src 10.60.0.11 uid 1000 
+  route to 192.168.1.1: 192.168.1.1 via 10.60.0.1 dev eth0 src 10.60.0.11 uid 1000 
+
+## DNS
+resolv.conf nameservers: 127.0.0.53
+  Global:
+  Link 2 (eth0): 10.60.0.1
+  Link 3 (tailscale0):
+PASS expect=OK               got=OK        default resolver resolves ubuntu.com (185.125.190.20)
+PASS expect=OK               got=OK        lab-gw01 resolves win-dc01.c6.lab (10.60.0.31)
+  info: MagicDNS 100.100.100.100 answer: none
+
+## Outbound over the tailnet (all should be blocked by the receivers' packet filters)
+PASS expect=FILTERED CLOSED  got=FILTERED  localhost 100.103.26.119 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  localhost 100.103.26.119 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  localhost 100.103.26.119 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  localhost 100.103.26.119 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   localhost 100.103.26.119 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  claude 100.64.69.1 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  claude 100.64.69.1 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  claude 100.64.69.1 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  claude 100.64.69.1 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   claude 100.64.69.1 icmp
+SKIP proxmox 100.127.236.88 (offline)
+PASS expect=FILTERED CLOSED  got=FILTERED  vaultwarden 100.67.214.26 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  vaultwarden 100.67.214.26 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  vaultwarden 100.67.214.26 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  vaultwarden 100.67.214.26 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   vaultwarden 100.67.214.26 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  jellyfin 100.105.83.67 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  jellyfin 100.105.83.67 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  jellyfin 100.105.83.67 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  jellyfin 100.105.83.67 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   jellyfin 100.105.83.67 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  Titan 100.126.138.110 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  Titan 100.126.138.110 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  Titan 100.126.138.110 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  Titan 100.126.138.110 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   Titan 100.126.138.110 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  nas 100.90.59.113 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  nas 100.90.59.113 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  nas 100.90.59.113 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  nas 100.90.59.113 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   nas 100.90.59.113 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  nextcloud 100.109.253.51 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  nextcloud 100.109.253.51 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  nextcloud 100.109.253.51 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  nextcloud 100.109.253.51 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   nextcloud 100.109.253.51 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  rustinpeace 100.101.37.90 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  rustinpeace 100.101.37.90 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  rustinpeace 100.101.37.90 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  rustinpeace 100.101.37.90 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   rustinpeace 100.101.37.90 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  proxmox 100.84.10.101 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  proxmox 100.84.10.101 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  proxmox 100.84.10.101 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  proxmox 100.84.10.101 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   proxmox 100.84.10.101 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  pihole 100.95.244.57 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  pihole 100.95.244.57 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  pihole 100.95.244.57 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  pihole 100.95.244.57 tcp/8006
+FAIL expect=NOREPLY          got=REPLY     pihole 100.95.244.57 icmp
+PASS expect=FILTERED CLOSED  got=FILTERED  Spencer’s_MacBook_Air 100.102.229.42 tcp/22
+PASS expect=FILTERED CLOSED  got=FILTERED  Spencer’s_MacBook_Air 100.102.229.42 tcp/80
+PASS expect=FILTERED CLOSED  got=FILTERED  Spencer’s_MacBook_Air 100.102.229.42 tcp/443
+PASS expect=FILTERED CLOSED  got=FILTERED  Spencer’s_MacBook_Air 100.102.229.42 tcp/8006
+PASS expect=NOREPLY          got=NOREPLY   Spencer’s_MacBook_Air 100.102.229.42 icmp
+  note: Pi-hole 100.95.244.57 53 is the temporary DNS grant
+  info: pihole tcp/53 = OPEN
+
+## Home LAN via tailnet subnet routes (accept-routes off: these go via eth0/lab-gw01, not tailscale0)
+(home LAN route checks were run separately: 10.2.126.19, .1, .24 all dev eth0)

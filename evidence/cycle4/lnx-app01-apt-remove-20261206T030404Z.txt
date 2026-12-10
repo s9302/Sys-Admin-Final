@@ -1,0 +1,83 @@
+simulated:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libdaxctl1 libndctl6 libpmem1
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  hicolor-icon-theme* imagemagick* imagemagick-6-common* imagemagick-6.q16*
+  libfftw3-double3* libheif1* liblqr-1-0* libltdl7* libmagickcore-6.q16-6*
+  libmagickwand-6.q16-6* libx265-199*
+0 upgraded, 0 newly installed, 11 to remove and 0 not upgraded.
+Purg imagemagick [8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5]
+Purg imagemagick-6.q16 [8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5]
+Purg hicolor-icon-theme [0.17-2]
+Purg libmagickwand-6.q16-6 [8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5]
+Purg libmagickcore-6.q16-6 [8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5]
+Purg imagemagick-6-common [8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5]
+Purg libfftw3-double3 [3.3.8-2ubuntu8]
+Purg libheif1 [1.12.0-2build1]
+Purg liblqr-1-0 [0.4.2-2.1]
+Purg libltdl7 [2.4.6-15build2]
+Purg libx265-199 [3.5-2]
+
+purge:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libdaxctl1 libndctl6 libpmem1
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  hicolor-icon-theme* imagemagick* imagemagick-6-common* imagemagick-6.q16*
+  libfftw3-double3* libheif1* liblqr-1-0* libltdl7* libmagickcore-6.q16-6*
+  libmagickwand-6.q16-6* libx265-199*
+0 upgraded, 0 newly installed, 11 to remove and 0 not upgraded.
+After this operation, 29.5 MB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 69949 files and directories currently installed.)
+Removing imagemagick (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Removing imagemagick-6.q16 (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Removing hicolor-icon-theme (0.17-2) ...
+Removing libmagickwand-6.q16-6:amd64 (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Removing libmagickcore-6.q16-6:amd64 (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Removing imagemagick-6-common (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Removing libfftw3-double3:amd64 (3.3.8-2ubuntu8) ...
+Removing libheif1:amd64 (1.12.0-2build1) ...
+Removing liblqr-1-0:amd64 (0.4.2-2.1) ...
+Removing libltdl7:amd64 (2.4.6-15build2) ...
+Removing libx265-199:amd64 (3.5-2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 69230 files and directories currently installed.)
+Purging configuration files for imagemagick-6-common (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+Purging configuration files for imagemagick (8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5) ...
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart mariadb.service
+ systemctl restart nmbd.service
+ systemctl restart packagekit.service
+ systemctl restart smbd.service
+ systemctl restart ssh.service
+ systemctl restart systemd-journald.service
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart systemd-networkd.service
+ systemctl restart systemd-resolved.service
+ systemctl restart systemd-timesyncd.service
+ systemctl restart systemd-udevd.service
+ systemctl restart udisks2.service
+
+Service restarts being deferred:
+ systemctl restart systemd-logind.service
+ systemctl restart user@1001.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+removed: ['imagemagick', 'imagemagick-6.q16', 'hicolor-icon-theme', 'libmagickwand-6.q16-6', 'libmagickcore-6.q16-6', 'imagemagick-6-common', 'libfftw3-double3', 'libheif1', 'liblqr-1-0', 'libltdl7', 'libx265-199']
+health before ok=True, after ok=True

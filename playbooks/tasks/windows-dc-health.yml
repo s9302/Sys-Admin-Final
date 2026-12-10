@@ -1,0 +1,58 @@
+# DC health checks for win-dc01 (W6). Included by patch-windows.yml, rollback-windows.yml and the rollback test.
+# Sets dc_health = {check: {ok: bool, detail: str}, ...} and dc_health_ok. Never fails the play by itself:
+# the caller decides (patch-windows.yml stops the run, the rollback test records the result).
+- name: DC health - services, dcdiag, DNS, share, Wazuh
+  ansible.windows.win_powershell:
+    script: |
+      $ErrorActionPreference = 'Continue'
+      $r = [ordered]@{}
+      foreach ($s in 'NTDS', 'DNS', 'Netlogon', 'Kdc', 'W32Time', 'WazuhSvc') {
+        $svc = Get-Service -Name $s -ErrorAction SilentlyContinue
+        $r["service_$s"] = @{ ok = [bool]($svc -and $svc.Status -eq 'Running'); detail = "$($svc.Status)" }
+      }
+      foreach ($t in @(@('services', '/test:services'), @('advertising', '/test:advertising'), @('dns', '/test:dns', '/dnsbasic'))) {
+        $out = & dcdiag.exe $t[1..($t.Count - 1)] 2>&1 | Out-String
+        $passed = [regex]::Matches($out, 'passed test (\S+)').Count
+        $failed = [regex]::Matches($out, 'failed test (\S+)') | ForEach-Object { $_.Groups[1].Value }
+        $r["dcdiag_$($t[0])"] = @{ ok = ($passed -gt 0 -and -not $failed); detail = "passed $passed; failed: $($failed -join ',')" }
+      }
+      try {
+        $a = Resolve-DnsName lnx-web01.c6.lab -Type A -DnsOnly -ErrorAction Stop | Where-Object IPAddress | Select-Object -First 1
+        $r['dns_lnx-web01'] = @{ ok = ($a.IPAddress -eq '10.60.0.22'); detail = "$($a.IPAddress)" }
+      } catch { $r['dns_lnx-web01'] = @{ ok = $false; detail = "$_" } }
+      $r['time_sync'] = @{ ok = ((w32tm /query /status | Out-String) -match 'Source:\s*(10\.60\.0\.1|lab-gw01)'); detail = ((w32tm /query /source) -join ' ').Trim() }
+      $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+      $r['os_build'] = @{ ok = $true; detail = "$($cv.CurrentBuild).$($cv.UBR)" }
+      $r | ConvertTo-Json -Depth 4 -Compress
+  register: dc_health_raw
+  changed_when: false
+  check_mode: false
+
+# The share check runs as C6\svc-ansible with an interactive (runas) logon: a WinRM network logon cannot use
+# its credentials for SMB, not even back to the same host.
+- name: DC health - \\win-dc01\Dept reachable as C6\svc-ansible
+  ansible.windows.win_powershell:
+    script: |
+      try { $n = (Get-ChildItem '\\win-dc01\Dept' -ErrorAction Stop | Measure-Object).Count; @{ ok = $true; detail = "listed, $n entries" } | ConvertTo-Json -Compress }
+      catch { @{ ok = $false; detail = "$_" } | ConvertTo-Json -Compress }
+  become: true
+  become_method: ansible.builtin.runas
+  become_user: svc-ansible@c6.lab
+  vars:
+    ansible_become_password: "{{ vault_win_svc_ansible_password }}"
+  register: dc_share_raw
+  changed_when: false
+  check_mode: false
+
+- name: DC health - result
+  ansible.builtin.set_fact:
+    dc_health: "{{ (dc_health_raw.output[0] | from_json) | combine({'share_Dept': dc_share_raw.output[0] | from_json}) }}"
+
+- name: DC health - verdict
+  ansible.builtin.set_fact:
+    dc_health_ok: "{{ dc_health | dict2items | map(attribute='value.ok') | select('equalto', false) | list | length == 0 }}"
+    dc_health_failed: "{{ dc_health | dict2items | rejectattr('value.ok') | map(attribute='key') | list }}"
+
+- name: DC health - report
+  ansible.builtin.debug:
+    msg: "{{ 'HEALTHY' if dc_health_ok else 'UNHEALTHY: ' ~ (dc_health_failed | join(', ')) }} | build {{ dc_health.os_build.detail }}"

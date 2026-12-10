@@ -1,0 +1,4 @@
+hostname,vmid,ip,os_build,role,owner,criticality,exposure,patch_group,patch_wave,ansible_group
+lnx-app01,621,10.60.0.21,"Ubuntu 22.04 LTS (GA image 20220420), kernel 5.15.0-25-generic",MariaDB + Samba,Ryan Rushton,Low,Internal,canary,1,linux_fleet
+lnx-web01,622,10.60.0.22,"Ubuntu 22.04 LTS (GA image 20220420), kernel 5.15.0-25-generic","Apache + PHP web server, published through lab-gw01 DNAT 10.2.126.60:80 (443 not served, docs/DEVIATIONS.md D20)",Spencer Smith,High,Exposed,wave2,2,linux_fleet
+win-dc01,631,10.60.0.31,"Windows Server 2022 Standard Evaluation, build 20348.587","AD DS + DNS (c6.lab), file share, outdated 3rd-party apps",Ryan Rushton,High,Internal,wave3,3,windows_fleet

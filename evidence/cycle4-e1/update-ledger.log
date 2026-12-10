@@ -1,0 +1,1 @@
+cycle 4-e1 rescan 2026-12-09T19:20:08Z: new=0 still_open=1352 remediated=4 withdrawn=0 reopened=0 exception_open=4948; ledger rows 50282, open 1352 -> /opt/c6/data/ledger.csv, snapshot evidence/ledger/ledger-cycle4-e1.csv

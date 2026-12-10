@@ -1,0 +1,10 @@
+# WinRM over HTTPS (5986) with NTLM + message encryption. Cert is pinned per host (host_vars/<host>.yml).
+# Bootstrap (before C6\svc-ansible exists): -e c6_win_bootstrap=true uses the local/domain Administrator.
+ansible_connection: winrm
+ansible_port: 5986
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: validate
+ansible_user: "{{ 'Administrator' if (c6_win_bootstrap | default(false) | bool) else 'svc-ansible@c6.lab' }}"
+ansible_password: "{{ vault_win_admin_password if (c6_win_bootstrap | default(false) | bool) else vault_win_svc_ansible_password }}"
+wazuh_agent_msi: wazuh-agent-4.14.9-1.msi
+wazuh_agent_version: "4.14.9-1"

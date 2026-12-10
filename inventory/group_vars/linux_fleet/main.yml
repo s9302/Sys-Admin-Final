@@ -1,0 +1,24 @@
+# Deliberately OUTDATED Ubuntu 22.04 fleet. Holds keep the baseline frozen until the patch program unholds them.
+c6_hold_common:
+  - openssh-server
+  - openssh-client
+  - openssh-sftp-server
+  - sudo
+  - wazuh-agent
+  - linux-image-5.15.0-25-generic
+  - linux-modules-5.15.0-25-generic
+  - linux-virtual
+  - linux-image-virtual
+  - linux-headers-virtual
+  - linux-headers-generic
+wazuh_agent_deb: /opt/c6-artifacts/wazuh/wazuh-agent_4.14.9-1_amd64.deb
+wazuh_agent_version: "4.14.9-1"
+
+# ---------- Phase 7 patching: health checks (playbooks/tasks/linux-health.yml) ----------
+c6_health_services:
+  lnx-app01: [ssh, mariadb, smbd, wazuh-agent]
+  lnx-web01: [apache2, wazuh-agent]
+c6_expected_asset_rows: 5            # rows in c6lab.assets (fleet-linux-baseline.yml)
+# Fetched from ansible-ctl01 through lab-gw01's WAN address (hairpin DNAT, Phase 7): tests the published path.
+c6_web_check_url: http://10.2.126.60/
+c6_web_expect: ["C6 lab &ndash; lnx-web01", "Host: lnx-web01"]

@@ -1,0 +1,25 @@
+EXC-002 evidence: no-fix kernel CVEs on linux-image-5.15.0-204-generic
+Collected 2026-11-24T01:33-01:40Z (Mon 2026-11-23 18:33-18:40 MST) by Claude for Spencer Smith. Read-only.
+
+1. No newer kernel exists (checked from VM 101 against archive.ubuntu.com, 2026-11-24T01:33Z)
+   jammy-updates  main amd64 linux-image-generic 5.15.0.204.176, newest ABI linux-image-5.15.0-204-generic
+   jammy-security main amd64 linux-image-generic 5.15.0.204.176, newest ABI linux-image-5.15.0-204-generic
+   Both hosts run 5.15.0-204-generic (uname -r). Wazuh lists no fixed_version for any of the 1,692 rows.
+
+2. Exposure (ansible -b, both hosts, 2026-11-24T01:34Z)
+   lnx-web01 listening: *:80 (apache2), 0.0.0.0:22 / [::]:22, 127.0.0.53:53
+             From outside the lab only tcp/80 reaches it (lab-gw01 DNAT, 601.fw; lab-gw01 suite 30/30 on 2026-11-20).
+   lnx-app01 listening: 139/445 (smbd, Samba userspace, pid 935), 22, 127.0.0.1:3306, 127.0.0.53:53. Internal only.
+   Login-capable accounts: c6admin, svc-ansible (both hosts). Group sudo: c6admin.
+   sshd: passwordauthentication no, pubkeyauthentication yes, permitrootlogin without-password.
+   sysctl: kernel.unprivileged_bpf_disabled=2, kptr_restrict=1, dmesg_restrict=1, unprivileged_userns_clone=1 (NOT restricted).
+
+3. Attack surface of the top-EPSS rows
+   ksmbd (CVE-2025-22037, EPSS 0.69): module not installed on either host (modinfo: Module ksmbd not found;
+          lsmod 0). SMB on app01 is Samba smbd, not the kernel server.
+   Bluetooth (e.g. CVE-2020-15802) and Wi-Fi (e.g. CVE-2020-26146): no bluetooth/cfg80211 modules loaded,
+          no /sys/class/bluetooth or /sys/class/ieee80211 (VMs have no such hardware).
+   0 of 1,692 rows are on CISA KEV (feeds 2026-11-22). 26 rows have EPSS >= 0.01, 2 have EPSS >= 0.1.
+
+4. Side note (not related): both hosts show systemd "degraded" only because fwupd-refresh.service fails
+   (no internet egress from the lab). All other units ok.

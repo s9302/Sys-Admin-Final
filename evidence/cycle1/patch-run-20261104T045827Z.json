@@ -1,0 +1,2825 @@
+{
+    "alert_check": true,
+    "cycle": "1",
+    "findings_csv": "evidence/cycle0/findings-ranked.csv",
+    "finished": "2026-11-04T06:13:36Z",
+    "hosts": {
+        "lnx-app01": {
+            "added": [
+                "linux-headers-5.15.0-202",
+                "linux-headers-5.15.0-202-generic",
+                "linux-image-5.15.0-202-generic",
+                "linux-modules-5.15.0-202-generic",
+                "ubuntu-pro-client",
+                "ubuntu-pro-client-l10n"
+            ],
+            "alert_check": {
+                "error": "",
+                "output": "{\n \"agent\": \"011\",\n \"min_level\": 10,\n \"since\": \"2026-11-04T05:04:25Z\",\n \"until\": \"now\",\n \"shards\": 36,\n \"alerts\": 0,\n \"first\": []\n}",
+                "rc": 0,
+                "result": "pass: no alerts"
+            },
+            "apt_targets": [
+                "bind9-dnsutils",
+                "bind9-host",
+                "bind9-libs",
+                "busybox-initramfs",
+                "busybox-static",
+                "curl",
+                "dpkg",
+                "git",
+                "git-man",
+                "grub-efi-amd64-bin",
+                "grub-efi-amd64-signed",
+                "klibc-utils",
+                "libarchive13",
+                "libbrotli1",
+                "libc-bin",
+                "libc6",
+                "libcephfs2",
+                "libconfig-inifiles-perl",
+                "libcups2",
+                "libcurl3-gnutls",
+                "libcurl4",
+                "libdbi-perl",
+                "libevent-core-2.1-7",
+                "libexpat1",
+                "libfcgi-bin",
+                "libfcgi0ldbl",
+                "libfreetype6",
+                "libglib2.0-0",
+                "libglib2.0-bin",
+                "libglib2.0-data",
+                "libgssapi-krb5-2",
+                "libgstreamer1.0-0",
+                "libjson-c5",
+                "libk5crypto3",
+                "libklibc",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libksba8",
+                "libldap-2.5-0",
+                "libldap-common",
+                "libmariadb3",
+                "libncurses6",
+                "libncursesw6",
+                "libnghttp2-14",
+                "libnss3",
+                "libpam-modules",
+                "libpam-modules-bin",
+                "libpam-runtime",
+                "libpam0g",
+                "libpcre2-8-0",
+                "libperl5.34",
+                "libpython3.10",
+                "libpython3.10-minimal",
+                "libpython3.10-stdlib",
+                "librados2",
+                "libsqlite3-0",
+                "libssl3",
+                "libtasn1-6",
+                "libtinfo6",
+                "libwbclient0",
+                "libxml2",
+                "libxslt1.1",
+                "locales",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "ncurses-base",
+                "ncurses-bin",
+                "ncurses-term",
+                "needrestart",
+                "open-vm-tools",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "openssl",
+                "perl",
+                "perl-base",
+                "perl-modules-5.34",
+                "python3-jwt",
+                "python3-pkg-resources",
+                "python3-samba",
+                "python3-setuptools",
+                "python3-twisted",
+                "python3.10",
+                "python3.10-minimal",
+                "qemu-guest-agent",
+                "rsync",
+                "rsyslog",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-dsdb-modules",
+                "samba-libs",
+                "samba-vfs-modules",
+                "shim-signed",
+                "snapd",
+                "sudo",
+                "ubuntu-advantage-tools",
+                "vim",
+                "vim-common",
+                "vim-runtime",
+                "vim-tiny",
+                "wget",
+                "xxd",
+                "zlib1g",
+                "linux-virtual",
+                "linux-image-virtual",
+                "linux-headers-virtual",
+                "linux-headers-generic"
+            ],
+            "canary": true,
+            "findings_in_scope": 686,
+            "finished": "2026-11-04T06:04:40Z",
+            "health": [
+                {
+                    "at": "2026-11-04T05:04:25Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                },
+                {
+                    "at": "2026-11-04T06:04:29Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-soak",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-202-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-202-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-202-generic",
+            "kernel_before": "5.15.0-25-generic",
+            "old_kernel_purged": [
+                "purged: linux-headers-5.15.0-25 linux-headers-5.15.0-25-generic linux-image-5.15.0-25-generic linux-modules-5.15.0-25-generic"
+            ],
+            "packages_in_scope": [
+                "bind9-dnsutils",
+                "bind9-host",
+                "bind9-libs",
+                "busybox-initramfs",
+                "busybox-static",
+                "curl",
+                "dpkg",
+                "git",
+                "git-man",
+                "grub-efi-amd64-bin",
+                "grub-efi-amd64-signed",
+                "klibc-utils",
+                "libarchive13",
+                "libbrotli1",
+                "libc-bin",
+                "libc6",
+                "libcephfs2",
+                "libconfig-inifiles-perl",
+                "libcups2",
+                "libcurl3-gnutls",
+                "libcurl4",
+                "libdbi-perl",
+                "libevent-core-2.1-7",
+                "libexpat1",
+                "libfcgi-bin",
+                "libfcgi0ldbl",
+                "libfreetype6",
+                "libglib2.0-0",
+                "libglib2.0-bin",
+                "libglib2.0-data",
+                "libgssapi-krb5-2",
+                "libgstreamer1.0-0",
+                "libjson-c5",
+                "libk5crypto3",
+                "libklibc",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libksba8",
+                "libldap-2.5-0",
+                "libldap-common",
+                "libmariadb3",
+                "libncurses6",
+                "libncursesw6",
+                "libnghttp2-14",
+                "libnss3",
+                "libpam-modules",
+                "libpam-modules-bin",
+                "libpam-runtime",
+                "libpam0g",
+                "libpcre2-8-0",
+                "libperl5.34",
+                "libpython3.10",
+                "libpython3.10-minimal",
+                "libpython3.10-stdlib",
+                "librados2",
+                "libsqlite3-0",
+                "libssl3",
+                "libtasn1-6",
+                "libtinfo6",
+                "libwbclient0",
+                "libxml2",
+                "libxslt1.1",
+                "linux-image-5.15.0-25-generic",
+                "locales",
+                "lxd",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "ncurses-base",
+                "ncurses-bin",
+                "ncurses-term",
+                "needrestart",
+                "open-vm-tools",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "openssl",
+                "perl",
+                "perl-base",
+                "perl-modules-5.34",
+                "python3-jwt",
+                "python3-pkg-resources",
+                "python3-samba",
+                "python3-setuptools",
+                "python3-twisted",
+                "python3.10",
+                "python3.10-minimal",
+                "qemu-guest-agent",
+                "rsync",
+                "rsyslog",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-dsdb-modules",
+                "samba-libs",
+                "samba-vfs-modules",
+                "shim-signed",
+                "snapd",
+                "sudo",
+                "ubuntu-advantage-tools",
+                "vim",
+                "vim-common",
+                "vim-runtime",
+                "vim-tiny",
+                "wget",
+                "xxd",
+                "zlib1g"
+            ],
+            "rebooted": true,
+            "removed": [
+                "linux-headers-5.15.0-25",
+                "linux-headers-5.15.0-25-generic",
+                "linux-image-5.15.0-25-generic",
+                "linux-modules-5.15.0-25-generic"
+            ],
+            "simulated_changes": 122,
+            "soak": {
+                "end": "2026-11-04T06:04:29Z",
+                "minutes": 60,
+                "start": "2026-11-04T05:04:25Z"
+            },
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-11-04T04:58:38Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-dnsutils",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-host",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-libs",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "1:1.30.1-7ubuntu3",
+                    "package": "busybox-initramfs",
+                    "to": "1:1.30.1-7ubuntu3.1"
+                },
+                {
+                    "from": "1:1.30.1-7ubuntu3",
+                    "package": "busybox-static",
+                    "to": "1:1.30.1-7ubuntu3.1"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "curl",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "1.21.1ubuntu2",
+                    "package": "dpkg",
+                    "to": "1.21.1ubuntu2.6"
+                },
+                {
+                    "from": "1.44+1.2-3",
+                    "package": "fwupd-signed",
+                    "to": "1.51.1~22.04.1+1.4-0ubuntu0.1"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1",
+                    "package": "git",
+                    "to": "1:2.34.1-1ubuntu1.18"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1",
+                    "package": "git-man",
+                    "to": "1:2.34.1-1ubuntu1.18"
+                },
+                {
+                    "from": "2.06-2ubuntu7",
+                    "package": "grub-efi-amd64-bin",
+                    "to": "2.06-2ubuntu14.8"
+                },
+                {
+                    "from": "1.180+2.06-2ubuntu7",
+                    "package": "grub-efi-amd64-signed",
+                    "to": "1.187.12+2.06-2ubuntu14.8"
+                },
+                {
+                    "from": "2.0.10-4",
+                    "package": "klibc-utils",
+                    "to": "2.0.10-4ubuntu0.2"
+                },
+                {
+                    "from": "3.6.0-1ubuntu1",
+                    "package": "libarchive13",
+                    "to": "3.6.0-1ubuntu1.9"
+                },
+                {
+                    "from": "1.0.9-2build6",
+                    "package": "libbrotli1",
+                    "to": "1.0.9-2ubuntu0.1"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "libc-bin",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "libc6",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "17.1.0-0ubuntu3",
+                    "package": "libcephfs2",
+                    "to": "17.2.9-0ubuntu0.22.04.4"
+                },
+                {
+                    "from": "3.000003-1",
+                    "package": "libconfig-inifiles-perl",
+                    "to": "3.000003-1ubuntu0.1"
+                },
+                {
+                    "from": "2.4.1op1-1ubuntu4",
+                    "package": "libcups2",
+                    "to": "2.4.1op1-1ubuntu4.21"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "libcurl3-gnutls",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "libcurl4",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "1.643-3build3",
+                    "package": "libdbi-perl",
+                    "to": "1.643-3ubuntu0.4"
+                },
+                {
+                    "from": "2.1.12-stable-1build3",
+                    "package": "libevent-core-2.1-7",
+                    "to": "2.1.12-stable-1ubuntu0.2"
+                },
+                {
+                    "from": "2.4.7-1",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.9"
+                },
+                {
+                    "from": "2.4.2-2build2",
+                    "package": "libfcgi-bin",
+                    "to": "2.4.2-2ubuntu0.1"
+                },
+                {
+                    "from": "2.4.2-2build2",
+                    "package": "libfcgi0ldbl",
+                    "to": "2.4.2-2ubuntu0.1"
+                },
+                {
+                    "from": "2.11.1+dfsg-1build1",
+                    "package": "libfreetype6",
+                    "to": "2.11.1+dfsg-1ubuntu0.4"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-0",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-bin",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-data",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libgssapi-krb5-2",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.20.1-1",
+                    "package": "libgstreamer1.0-0",
+                    "to": "1.20.3-0ubuntu1.1"
+                },
+                {
+                    "from": "0.15-2build4",
+                    "package": "libjson-c5",
+                    "to": "0.15-3~ubuntu1.22.04.2"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libk5crypto3",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "2.0.10-4",
+                    "package": "libklibc",
+                    "to": "2.0.10-4ubuntu0.2"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libkrb5-3",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libkrb5support0",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.6.0-2build1",
+                    "package": "libksba8",
+                    "to": "1.6.0-2ubuntu0.2"
+                },
+                {
+                    "from": "2.5.11+dfsg-1~exp1ubuntu3",
+                    "package": "libldap-2.5-0",
+                    "to": "2.5.20+dfsg-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "2.5.11+dfsg-1~exp1ubuntu3",
+                    "package": "libldap-common",
+                    "to": "2.5.20+dfsg-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "2:2.4.2-0ubuntu1",
+                    "package": "libldb2",
+                    "to": "2:2.4.4-0ubuntu0.22.04.2"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "libmariadb3",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libncurses6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libncursesw6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "1.43.0-1build3",
+                    "package": "libnghttp2-14",
+                    "to": "1.43.0-1ubuntu0.4"
+                },
+                {
+                    "from": "2:4.32-3build1",
+                    "package": "libnspr4",
+                    "to": "2:4.35-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "2:3.68.2-0ubuntu1",
+                    "package": "libnss3",
+                    "to": "2:3.98-0ubuntu0.22.04.5"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-modules",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-modules-bin",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-runtime",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam0g",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "10.39-3build1",
+                    "package": "libpcre2-8-0",
+                    "to": "10.39-3ubuntu0.2"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "libperl5.34",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10-minimal",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10-stdlib",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "17.1.0-0ubuntu3",
+                    "package": "librados2",
+                    "to": "17.2.9-0ubuntu0.22.04.4"
+                },
+                {
+                    "from": "3.37.2-2",
+                    "package": "libsqlite3-0",
+                    "to": "3.37.2-2ubuntu0.8"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1",
+                    "package": "libssl3",
+                    "to": "3.0.2-0ubuntu1.30"
+                },
+                {
+                    "from": "4.18.0-4build1",
+                    "package": "libtasn1-6",
+                    "to": "4.18.0-4ubuntu0.2"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libtinfo6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "libwbclient0",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2.9.13+dfsg-1build1",
+                    "package": "libxml2",
+                    "to": "2.9.13+dfsg-1ubuntu0.14"
+                },
+                {
+                    "from": "1.1.34-4build2",
+                    "package": "libxslt1.1",
+                    "to": "1.1.34-4ubuntu0.22.04.5"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-headers-generic",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-headers-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-image-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "locales",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-client-10.6",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-client-core-10.6",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-common",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-server",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-server-10.6",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:10.6.7-2ubuntu1",
+                    "package": "mariadb-server-core-10.6",
+                    "to": "1:10.6.23-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-base",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-bin",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-term",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "3.5-5ubuntu2",
+                    "package": "needrestart",
+                    "to": "3.5-5ubuntu2.5"
+                },
+                {
+                    "from": "2:11.3.5-1ubuntu4",
+                    "package": "open-vm-tools",
+                    "to": "2:12.3.5-3~ubuntu0.22.04.4"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-client",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-server",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-sftp-server",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1",
+                    "package": "openssl",
+                    "to": "3.0.2-0ubuntu1.30"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl-base",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl-modules-5.34",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "2.3.0-1",
+                    "package": "python3-jwt",
+                    "to": "2.3.0-1ubuntu0.6"
+                },
+                {
+                    "from": "2:2.4.2-0ubuntu1",
+                    "package": "python3-ldb",
+                    "to": "2:2.4.4-0ubuntu0.22.04.2"
+                },
+                {
+                    "from": "59.6.0-1.2",
+                    "package": "python3-pkg-resources",
+                    "to": "59.6.0-1.2ubuntu0.22.04.3"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "python3-samba",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "59.6.0-1.2",
+                    "package": "python3-setuptools",
+                    "to": "59.6.0-1.2ubuntu0.22.04.3"
+                },
+                {
+                    "from": "22.1.0-2ubuntu2",
+                    "package": "python3-twisted",
+                    "to": "22.1.0-2ubuntu2.7"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "python3.10",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "python3.10-minimal",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "1:6.2+dfsg-2ubuntu6",
+                    "package": "qemu-guest-agent",
+                    "to": "1:6.2+dfsg-2ubuntu6.31"
+                },
+                {
+                    "from": "3.2.3-8ubuntu3",
+                    "package": "rsync",
+                    "to": "3.2.7-0ubuntu0.22.04.7"
+                },
+                {
+                    "from": "8.2112.0-2ubuntu2",
+                    "package": "rsyslog",
+                    "to": "8.2112.0-2ubuntu2.5"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba-common",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba-common-bin",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba-dsdb-modules",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba-libs",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "2:4.15.5~dfsg-0ubuntu5",
+                    "package": "samba-vfs-modules",
+                    "to": "2:4.15.13+dfsg-0ubuntu1.13"
+                },
+                {
+                    "from": "1.51+15.4-0ubuntu9",
+                    "package": "shim-signed",
+                    "to": "1.51.4+15.8-0ubuntu1"
+                },
+                {
+                    "from": "2.55.3+22.04",
+                    "package": "snapd",
+                    "to": "2.77.1+ubuntu22.04.1"
+                },
+                {
+                    "from": "1.9.9-1ubuntu2",
+                    "package": "sudo",
+                    "to": "1.9.9-1ubuntu2.7"
+                },
+                {
+                    "from": "27.7~22.04.1",
+                    "package": "ubuntu-advantage-tools",
+                    "to": "38ubuntu0~22.04"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-common",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-runtime",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-tiny",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "1.21.2-2ubuntu1",
+                    "package": "wget",
+                    "to": "1.21.2-2ubuntu1.5"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "xxd",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "1:1.2.11.dfsg-2ubuntu9",
+                    "package": "zlib1g",
+                    "to": "1:1.2.11.dfsg-2ubuntu9.2"
+                }
+            ]
+        },
+        "lnx-web01": {
+            "added": [
+                "linux-headers-5.15.0-202",
+                "linux-headers-5.15.0-202-generic",
+                "linux-image-5.15.0-202-generic",
+                "linux-modules-5.15.0-202-generic",
+                "netplan-generator",
+                "python3-magic",
+                "python3-netplan",
+                "python3-packaging",
+                "systemd-hwe-hwdb",
+                "ubuntu-pro-client",
+                "ubuntu-pro-client-l10n"
+            ],
+            "apt_targets": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "apport",
+                "bash",
+                "bind9-dnsutils",
+                "bind9-host",
+                "bind9-libs",
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "bsdextrautils",
+                "bsdutils",
+                "busybox-initramfs",
+                "busybox-static",
+                "ca-certificates",
+                "cloud-init",
+                "cpio",
+                "curl",
+                "dbus",
+                "dbus-user-session",
+                "diffutils",
+                "dirmngr",
+                "dpkg",
+                "e2fsprogs",
+                "eject",
+                "fdisk",
+                "file",
+                "gawk",
+                "gcc-12-base",
+                "gir1.2-packagekitglib-1.0",
+                "git",
+                "git-man",
+                "gnupg",
+                "gnupg-l10n",
+                "gnupg-utils",
+                "gpg",
+                "gpg-agent",
+                "gpg-wks-client",
+                "gpg-wks-server",
+                "gpgconf",
+                "gpgsm",
+                "gpgv",
+                "grub-efi-amd64-bin",
+                "grub-efi-amd64-signed",
+                "gzip",
+                "iputils-ping",
+                "iputils-tracepath",
+                "isc-dhcp-client",
+                "isc-dhcp-common",
+                "klibc-utils",
+                "kpartx",
+                "less",
+                "libapache2-mod-php8.1",
+                "libapr1",
+                "libaprutil1",
+                "libaprutil1-dbd-sqlite3",
+                "libaprutil1-ldap",
+                "libarchive13",
+                "libattr1",
+                "libbinutils",
+                "libblkid1",
+                "libblockdev-crypto2",
+                "libblockdev-fs2",
+                "libblockdev-loop2",
+                "libblockdev-part-err2",
+                "libblockdev-part2",
+                "libblockdev-swap2",
+                "libblockdev-utils2",
+                "libblockdev2",
+                "libbpf0",
+                "libbrotli1",
+                "libc-bin",
+                "libc6",
+                "libcap2",
+                "libcap2-bin",
+                "libcom-err2",
+                "libctf-nobfd0",
+                "libctf0",
+                "libcurl3-gnutls",
+                "libcurl4",
+                "libdbus-1-3",
+                "libdw1",
+                "libelf1",
+                "libevent-core-2.1-7",
+                "libexpat1",
+                "libext2fs2",
+                "libfdisk1",
+                "libfreetype6",
+                "libfribidi0",
+                "libgcc-s1",
+                "libgcrypt20",
+                "libglib2.0-0",
+                "libglib2.0-bin",
+                "libglib2.0-data",
+                "libgnutls30",
+                "libgssapi-krb5-2",
+                "libgstreamer1.0-0",
+                "libisns0",
+                "libjson-c5",
+                "libk5crypto3",
+                "libklibc",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libksba8",
+                "libldap-2.5-0",
+                "libldap-common",
+                "libmagic-mgc",
+                "libmagic1",
+                "libmodule-scandeps-perl",
+                "libmount1",
+                "libncurses6",
+                "libncursesw6",
+                "libnetplan0",
+                "libnghttp2-14",
+                "libnss-systemd",
+                "libnss3",
+                "libntfs-3g89",
+                "libp11-kit0",
+                "libpackagekit-glib2-18",
+                "libpam-cap",
+                "libpam-modules",
+                "libpam-modules-bin",
+                "libpam-runtime",
+                "libpam-systemd",
+                "libpam0g",
+                "libpcap0.8",
+                "libpcre2-8-0",
+                "libpcre3",
+                "libperl5.34",
+                "libpng16-16",
+                "libpolkit-agent-1-0",
+                "libpolkit-gobject-1-0",
+                "libpython3.10",
+                "libpython3.10-minimal",
+                "libpython3.10-stdlib",
+                "libsgutils2-2",
+                "libsmartcols1",
+                "libsqlite3-0",
+                "libss2",
+                "libssh-4",
+                "libssl3",
+                "libstdc++6",
+                "libsystemd0",
+                "libtasn1-6",
+                "libtinfo6",
+                "libtirpc-common",
+                "libtirpc3",
+                "libtss2-esys-3.0.2-0",
+                "libtss2-mu0",
+                "libtss2-sys1",
+                "libtss2-tcti-cmd0",
+                "libtss2-tcti-device0",
+                "libtss2-tcti-mssim0",
+                "libtss2-tcti-swtpm0",
+                "libudev1",
+                "libudisks2-0",
+                "libuuid1",
+                "libuv1",
+                "libx11-6",
+                "libx11-data",
+                "libxml2",
+                "libxslt1.1",
+                "locales",
+                "login",
+                "logrotate",
+                "logsave",
+                "mailcap",
+                "mount",
+                "multipath-tools",
+                "nano",
+                "ncurses-base",
+                "ncurses-bin",
+                "ncurses-term",
+                "needrestart",
+                "netplan.io",
+                "networkd-dispatcher",
+                "ntfs-3g",
+                "open-vm-tools",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "openssl",
+                "packagekit",
+                "packagekit-tools",
+                "passwd",
+                "perl",
+                "perl-base",
+                "perl-modules-5.34",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "pkexec",
+                "policykit-1",
+                "polkitd",
+                "python-apt-common",
+                "python3-apport",
+                "python3-apt",
+                "python3-configobj",
+                "python3-cryptography",
+                "python3-httplib2",
+                "python3-idna",
+                "python3-jinja2",
+                "python3-jwt",
+                "python3-oauthlib",
+                "python3-openssl",
+                "python3-pkg-resources",
+                "python3-problem-report",
+                "python3-pyasn1",
+                "python3-requests",
+                "python3-setuptools",
+                "python3-twisted",
+                "python3-urllib3",
+                "python3-zipp",
+                "python3.10",
+                "python3.10-minimal",
+                "qemu-guest-agent",
+                "rsync",
+                "rsyslog",
+                "screen",
+                "sg3-utils",
+                "sg3-utils-udev",
+                "shim-signed",
+                "snapd",
+                "sosreport",
+                "sudo",
+                "systemd",
+                "systemd-sysv",
+                "systemd-timesyncd",
+                "tar",
+                "tmux",
+                "ubuntu-advantage-tools",
+                "udev",
+                "udisks2",
+                "util-linux",
+                "uuid-runtime",
+                "vim",
+                "vim-common",
+                "vim-runtime",
+                "vim-tiny",
+                "wget",
+                "xxd",
+                "zlib1g",
+                "linux-virtual",
+                "linux-image-virtual",
+                "linux-headers-virtual",
+                "linux-headers-generic"
+            ],
+            "canary": false,
+            "findings_in_scope": 11451,
+            "finished": "2026-11-04T06:13:35Z",
+            "health": [
+                {
+                    "at": "2026-11-04T06:13:26Z",
+                    "checks": [
+                        {
+                            "check": "service apache2",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "GET http://10.2.126.60/ = 200 with expected page",
+                            "detail": "status 200 OK (249 bytes)",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "libapache2-mod-php",
+                "libapache2-mod-php8.1",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-202-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-202-generic",
+                "linux-virtual",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "php",
+                "php-common",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-202-generic",
+            "kernel_before": "5.15.0-25-generic",
+            "old_kernel_purged": [
+                "purged: linux-headers-5.15.0-25 linux-headers-5.15.0-25-generic linux-image-5.15.0-25-generic linux-modules-5.15.0-25-generic"
+            ],
+            "packages_in_scope": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "apport",
+                "bash",
+                "bind9-dnsutils",
+                "bind9-host",
+                "bind9-libs",
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "bsdextrautils",
+                "bsdutils",
+                "busybox-initramfs",
+                "busybox-static",
+                "ca-certificates",
+                "cloud-init",
+                "cpio",
+                "curl",
+                "dbus",
+                "dbus-user-session",
+                "diffutils",
+                "dirmngr",
+                "dpkg",
+                "e2fsprogs",
+                "eject",
+                "fdisk",
+                "file",
+                "gawk",
+                "gcc-12-base",
+                "gir1.2-packagekitglib-1.0",
+                "git",
+                "git-man",
+                "gnupg",
+                "gnupg-l10n",
+                "gnupg-utils",
+                "gpg",
+                "gpg-agent",
+                "gpg-wks-client",
+                "gpg-wks-server",
+                "gpgconf",
+                "gpgsm",
+                "gpgv",
+                "grub-efi-amd64-bin",
+                "grub-efi-amd64-signed",
+                "gzip",
+                "iputils-ping",
+                "iputils-tracepath",
+                "isc-dhcp-client",
+                "isc-dhcp-common",
+                "klibc-utils",
+                "kpartx",
+                "less",
+                "libapache2-mod-php8.1",
+                "libapr1",
+                "libaprutil1",
+                "libaprutil1-dbd-sqlite3",
+                "libaprutil1-ldap",
+                "libarchive13",
+                "libattr1",
+                "libbinutils",
+                "libblkid1",
+                "libblockdev-crypto2",
+                "libblockdev-fs2",
+                "libblockdev-loop2",
+                "libblockdev-part-err2",
+                "libblockdev-part2",
+                "libblockdev-swap2",
+                "libblockdev-utils2",
+                "libblockdev2",
+                "libbpf0",
+                "libbrotli1",
+                "libc-bin",
+                "libc6",
+                "libcap2",
+                "libcap2-bin",
+                "libcom-err2",
+                "libctf-nobfd0",
+                "libctf0",
+                "libcurl3-gnutls",
+                "libcurl4",
+                "libdbus-1-3",
+                "libdw1",
+                "libelf1",
+                "libevent-core-2.1-7",
+                "libexpat1",
+                "libext2fs2",
+                "libfdisk1",
+                "libfreetype6",
+                "libfribidi0",
+                "libgcc-s1",
+                "libgcrypt20",
+                "libglib2.0-0",
+                "libglib2.0-bin",
+                "libglib2.0-data",
+                "libgnutls30",
+                "libgssapi-krb5-2",
+                "libgstreamer1.0-0",
+                "libisns0",
+                "libjson-c5",
+                "libk5crypto3",
+                "libklibc",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libksba8",
+                "libldap-2.5-0",
+                "libldap-common",
+                "libmagic-mgc",
+                "libmagic1",
+                "libmodule-scandeps-perl",
+                "libmount1",
+                "libncurses6",
+                "libncursesw6",
+                "libnetplan0",
+                "libnghttp2-14",
+                "libnss-systemd",
+                "libnss3",
+                "libntfs-3g89",
+                "libp11-kit0",
+                "libpackagekit-glib2-18",
+                "libpam-cap",
+                "libpam-modules",
+                "libpam-modules-bin",
+                "libpam-runtime",
+                "libpam-systemd",
+                "libpam0g",
+                "libpcap0.8",
+                "libpcre2-8-0",
+                "libpcre3",
+                "libperl5.34",
+                "libpng16-16",
+                "libpolkit-agent-1-0",
+                "libpolkit-gobject-1-0",
+                "libpython3.10",
+                "libpython3.10-minimal",
+                "libpython3.10-stdlib",
+                "libsgutils2-2",
+                "libsmartcols1",
+                "libsqlite3-0",
+                "libss2",
+                "libssh-4",
+                "libssl3",
+                "libstdc++6",
+                "libsystemd0",
+                "libtasn1-6",
+                "libtinfo6",
+                "libtirpc-common",
+                "libtirpc3",
+                "libtss2-esys-3.0.2-0",
+                "libtss2-mu0",
+                "libtss2-sys1",
+                "libtss2-tcti-cmd0",
+                "libtss2-tcti-device0",
+                "libtss2-tcti-mssim0",
+                "libtss2-tcti-swtpm0",
+                "libudev1",
+                "libudisks2-0",
+                "libuuid1",
+                "libuv1",
+                "libx11-6",
+                "libx11-data",
+                "libxml2",
+                "libxslt1.1",
+                "linux-image-5.15.0-25-generic",
+                "locales",
+                "login",
+                "logrotate",
+                "logsave",
+                "lxd",
+                "mailcap",
+                "mount",
+                "multipath-tools",
+                "nano",
+                "ncurses-base",
+                "ncurses-bin",
+                "ncurses-term",
+                "needrestart",
+                "netplan.io",
+                "networkd-dispatcher",
+                "ntfs-3g",
+                "open-vm-tools",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "openssl",
+                "packagekit",
+                "packagekit-tools",
+                "passwd",
+                "perl",
+                "perl-base",
+                "perl-modules-5.34",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "pkexec",
+                "policykit-1",
+                "polkitd",
+                "python-apt-common",
+                "python3-apport",
+                "python3-apt",
+                "python3-configobj",
+                "python3-cryptography",
+                "python3-httplib2",
+                "python3-idna",
+                "python3-jinja2",
+                "python3-jwt",
+                "python3-oauthlib",
+                "python3-openssl",
+                "python3-pkg-resources",
+                "python3-problem-report",
+                "python3-pyasn1",
+                "python3-requests",
+                "python3-setuptools",
+                "python3-twisted",
+                "python3-urllib3",
+                "python3-zipp",
+                "python3.10",
+                "python3.10-minimal",
+                "qemu-guest-agent",
+                "rsync",
+                "rsyslog",
+                "screen",
+                "sg3-utils",
+                "sg3-utils-udev",
+                "shim-signed",
+                "snapd",
+                "sosreport",
+                "sudo",
+                "systemd",
+                "systemd-sysv",
+                "systemd-timesyncd",
+                "tar",
+                "tmux",
+                "ubuntu-advantage-tools",
+                "udev",
+                "udisks2",
+                "util-linux",
+                "uuid-runtime",
+                "vim",
+                "vim-common",
+                "vim-runtime",
+                "vim-tiny",
+                "wget",
+                "xxd",
+                "zlib1g"
+            ],
+            "rebooted": true,
+            "removed": [
+                "linux-headers-5.15.0-25",
+                "linux-headers-5.15.0-25-generic",
+                "linux-image-5.15.0-25-generic",
+                "linux-modules-5.15.0-25-generic"
+            ],
+            "simulated_changes": 263,
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-11-04T06:04:41Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "2.4.52-1ubuntu4",
+                    "package": "apache2",
+                    "to": "2.4.52-1ubuntu4.25"
+                },
+                {
+                    "from": "2.4.52-1ubuntu4",
+                    "package": "apache2-bin",
+                    "to": "2.4.52-1ubuntu4.25"
+                },
+                {
+                    "from": "2.4.52-1ubuntu4",
+                    "package": "apache2-data",
+                    "to": "2.4.52-1ubuntu4.25"
+                },
+                {
+                    "from": "2.4.52-1ubuntu4",
+                    "package": "apache2-utils",
+                    "to": "2.4.52-1ubuntu4.25"
+                },
+                {
+                    "from": "2.20.11-0ubuntu82",
+                    "package": "apport",
+                    "to": "2.20.11-0ubuntu82.10"
+                },
+                {
+                    "from": "5.1-6ubuntu1",
+                    "package": "bash",
+                    "to": "5.1-6ubuntu1.1"
+                },
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-dnsutils",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-host",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "1:9.18.1-1ubuntu1",
+                    "package": "bind9-libs",
+                    "to": "1:9.18.39-0ubuntu0.22.04.8"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils-common",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils-x86-64-linux-gnu",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "bsdextrautils",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "1:2.37.2-4ubuntu3",
+                    "package": "bsdutils",
+                    "to": "1:2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "1:1.30.1-7ubuntu3",
+                    "package": "busybox-initramfs",
+                    "to": "1:1.30.1-7ubuntu3.1"
+                },
+                {
+                    "from": "1:1.30.1-7ubuntu3",
+                    "package": "busybox-static",
+                    "to": "1:1.30.1-7ubuntu3.1"
+                },
+                {
+                    "from": "20211016",
+                    "package": "ca-certificates",
+                    "to": "20260816ubuntu0.22.04.1"
+                },
+                {
+                    "from": "22.1-14-g2e17a0d6-0ubuntu1~22.04.5",
+                    "package": "cloud-init",
+                    "to": "26.1-0ubuntu1~22.04.1"
+                },
+                {
+                    "from": "2.13+dfsg-7",
+                    "package": "cpio",
+                    "to": "2.13+dfsg-7ubuntu0.2"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "curl",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "1.12.20-2ubuntu4",
+                    "package": "dbus",
+                    "to": "1.12.20-2ubuntu4.1"
+                },
+                {
+                    "from": "1.12.20-2ubuntu4",
+                    "package": "dbus-user-session",
+                    "to": "1.12.20-2ubuntu4.1"
+                },
+                {
+                    "from": "1:3.8-0ubuntu2",
+                    "package": "diffutils",
+                    "to": "1:3.8-0ubuntu2.1"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "dirmngr",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "1.21.1ubuntu2",
+                    "package": "dpkg",
+                    "to": "1.21.1ubuntu2.6"
+                },
+                {
+                    "from": "1.46.5-2ubuntu1",
+                    "package": "e2fsprogs",
+                    "to": "1.46.5-2ubuntu1.2"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "eject",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "fdisk",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "1:5.41-3",
+                    "package": "file",
+                    "to": "1:5.41-3ubuntu0.1"
+                },
+                {
+                    "from": "1.44+1.2-3",
+                    "package": "fwupd-signed",
+                    "to": "1.51.1~22.04.1+1.4-0ubuntu0.1"
+                },
+                {
+                    "from": "1:5.1.0-1build3",
+                    "package": "gawk",
+                    "to": "1:5.1.0-1ubuntu0.2"
+                },
+                {
+                    "from": "12-20220319-1ubuntu1",
+                    "package": "gcc-12-base",
+                    "to": "12.3.0-1ubuntu1~22.04.3"
+                },
+                {
+                    "from": "1.2.5-2ubuntu2",
+                    "package": "gir1.2-packagekitglib-1.0",
+                    "to": "1.2.5-2ubuntu3.1"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1",
+                    "package": "git",
+                    "to": "1:2.34.1-1ubuntu1.18"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1",
+                    "package": "git-man",
+                    "to": "1:2.34.1-1ubuntu1.18"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gnupg",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gnupg-l10n",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gnupg-utils",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpg",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpg-agent",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpg-wks-client",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpg-wks-server",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpgconf",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpgsm",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.2.27-3ubuntu2",
+                    "package": "gpgv",
+                    "to": "2.2.27-3ubuntu2.5"
+                },
+                {
+                    "from": "2.06-2ubuntu7",
+                    "package": "grub-efi-amd64-bin",
+                    "to": "2.06-2ubuntu14.8"
+                },
+                {
+                    "from": "1.180+2.06-2ubuntu7",
+                    "package": "grub-efi-amd64-signed",
+                    "to": "1.187.12+2.06-2ubuntu14.8"
+                },
+                {
+                    "from": "1.10-4ubuntu4",
+                    "package": "gzip",
+                    "to": "1.10-4ubuntu4.2"
+                },
+                {
+                    "from": "3:20211215-1",
+                    "package": "iputils-ping",
+                    "to": "3:20211215-1ubuntu0.1"
+                },
+                {
+                    "from": "3:20211215-1",
+                    "package": "iputils-tracepath",
+                    "to": "3:20211215-1ubuntu0.1"
+                },
+                {
+                    "from": "4.4.1-2.3ubuntu2",
+                    "package": "isc-dhcp-client",
+                    "to": "4.4.1-2.3ubuntu2.4"
+                },
+                {
+                    "from": "4.4.1-2.3ubuntu2",
+                    "package": "isc-dhcp-common",
+                    "to": "4.4.1-2.3ubuntu2.4"
+                },
+                {
+                    "from": "2.0.10-4",
+                    "package": "klibc-utils",
+                    "to": "2.0.10-4ubuntu0.2"
+                },
+                {
+                    "from": "0.8.8-1ubuntu1",
+                    "package": "kpartx",
+                    "to": "0.8.8-1ubuntu1.22.04.4"
+                },
+                {
+                    "from": "590-1build1",
+                    "package": "less",
+                    "to": "590-1ubuntu0.22.04.3"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "libapache2-mod-php8.1",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "1.7.0-8build1",
+                    "package": "libapr1",
+                    "to": "1.7.0-8ubuntu0.22.04.2"
+                },
+                {
+                    "from": "1.6.1-5ubuntu4",
+                    "package": "libaprutil1",
+                    "to": "1.6.1-5ubuntu4.22.04.3"
+                },
+                {
+                    "from": "1.6.1-5ubuntu4",
+                    "package": "libaprutil1-dbd-sqlite3",
+                    "to": "1.6.1-5ubuntu4.22.04.3"
+                },
+                {
+                    "from": "1.6.1-5ubuntu4",
+                    "package": "libaprutil1-ldap",
+                    "to": "1.6.1-5ubuntu4.22.04.3"
+                },
+                {
+                    "from": "3.6.0-1ubuntu1",
+                    "package": "libarchive13",
+                    "to": "3.6.0-1ubuntu1.9"
+                },
+                {
+                    "from": "1:2.5.1-1build1",
+                    "package": "libattr1",
+                    "to": "1:2.5.1-1ubuntu0.1"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libbinutils",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "libblkid1",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-crypto2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-fs2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-loop2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-part-err2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-part2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-swap2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev-utils2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "2.26-1",
+                    "package": "libblockdev2",
+                    "to": "2.26-1ubuntu0.1"
+                },
+                {
+                    "from": "1:0.5.0-1",
+                    "package": "libbpf0",
+                    "to": "1:0.5.0-1ubuntu22.04.1"
+                },
+                {
+                    "from": "1.0.9-2build6",
+                    "package": "libbrotli1",
+                    "to": "1.0.9-2ubuntu0.1"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "libc-bin",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "libc6",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "1:2.44-1build3",
+                    "package": "libcap2",
+                    "to": "1:2.44-1ubuntu0.22.04.3"
+                },
+                {
+                    "from": "1:2.44-1build3",
+                    "package": "libcap2-bin",
+                    "to": "1:2.44-1ubuntu0.22.04.3"
+                },
+                {
+                    "from": "1.46.5-2ubuntu1",
+                    "package": "libcom-err2",
+                    "to": "1.46.5-2ubuntu1.2"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libctf-nobfd0",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libctf0",
+                    "to": "2.38-4ubuntu2.12"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "libcurl3-gnutls",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "7.81.0-1",
+                    "package": "libcurl4",
+                    "to": "7.81.0-1ubuntu1.30"
+                },
+                {
+                    "from": "1.12.20-2ubuntu4",
+                    "package": "libdbus-1-3",
+                    "to": "1.12.20-2ubuntu4.1"
+                },
+                {
+                    "from": "0.186-1build1",
+                    "package": "libdw1",
+                    "to": "0.186-1ubuntu0.1"
+                },
+                {
+                    "from": "0.186-1build1",
+                    "package": "libelf1",
+                    "to": "0.186-1ubuntu0.1"
+                },
+                {
+                    "from": "2.1.12-stable-1build3",
+                    "package": "libevent-core-2.1-7",
+                    "to": "2.1.12-stable-1ubuntu0.2"
+                },
+                {
+                    "from": "2.4.7-1",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.9"
+                },
+                {
+                    "from": "1.46.5-2ubuntu1",
+                    "package": "libext2fs2",
+                    "to": "1.46.5-2ubuntu1.2"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "libfdisk1",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "2.11.1+dfsg-1build1",
+                    "package": "libfreetype6",
+                    "to": "2.11.1+dfsg-1ubuntu0.4"
+                },
+                {
+                    "from": "1.0.8-2ubuntu3",
+                    "package": "libfribidi0",
+                    "to": "1.0.8-2ubuntu3.1"
+                },
+                {
+                    "from": "12-20220319-1ubuntu1",
+                    "package": "libgcc-s1",
+                    "to": "12.3.0-1ubuntu1~22.04.3"
+                },
+                {
+                    "from": "1.9.4-3ubuntu3",
+                    "package": "libgcrypt20",
+                    "to": "1.9.4-3ubuntu3.3"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-0",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-bin",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "2.72.1-1",
+                    "package": "libglib2.0-data",
+                    "to": "2.72.4-0ubuntu2.10"
+                },
+                {
+                    "from": "3.7.3-4ubuntu1",
+                    "package": "libgnutls30",
+                    "to": "3.7.3-4ubuntu1.9"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libgssapi-krb5-2",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.20.1-1",
+                    "package": "libgstreamer1.0-0",
+                    "to": "1.20.3-0ubuntu1.1"
+                },
+                {
+                    "from": "0.101-0ubuntu2",
+                    "package": "libisns0",
+                    "to": "0.101-0ubuntu2.1"
+                },
+                {
+                    "from": "0.15-2build4",
+                    "package": "libjson-c5",
+                    "to": "0.15-3~ubuntu1.22.04.2"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libk5crypto3",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "2.0.10-4",
+                    "package": "libklibc",
+                    "to": "2.0.10-4ubuntu0.2"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libkrb5-3",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.19.2-2",
+                    "package": "libkrb5support0",
+                    "to": "1.19.2-2ubuntu0.10"
+                },
+                {
+                    "from": "1.6.0-2build1",
+                    "package": "libksba8",
+                    "to": "1.6.0-2ubuntu0.2"
+                },
+                {
+                    "from": "2.5.11+dfsg-1~exp1ubuntu3",
+                    "package": "libldap-2.5-0",
+                    "to": "2.5.20+dfsg-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "2.5.11+dfsg-1~exp1ubuntu3",
+                    "package": "libldap-common",
+                    "to": "2.5.20+dfsg-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "1:5.41-3",
+                    "package": "libmagic-mgc",
+                    "to": "1:5.41-3ubuntu0.1"
+                },
+                {
+                    "from": "1:5.41-3",
+                    "package": "libmagic1",
+                    "to": "1:5.41-3ubuntu0.1"
+                },
+                {
+                    "from": "1.31-1",
+                    "package": "libmodule-scandeps-perl",
+                    "to": "1.31-1ubuntu0.1"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "libmount1",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libncurses6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libncursesw6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "0.104-0ubuntu2",
+                    "package": "libnetplan0",
+                    "to": "0.107.1-3ubuntu0.22.04.5"
+                },
+                {
+                    "from": "1.43.0-1build3",
+                    "package": "libnghttp2-14",
+                    "to": "1.43.0-1ubuntu0.4"
+                },
+                {
+                    "from": "2:4.32-3build1",
+                    "package": "libnspr4",
+                    "to": "2:4.35-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "libnss-systemd",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "2:3.68.2-0ubuntu1",
+                    "package": "libnss3",
+                    "to": "2:3.98-0ubuntu0.22.04.5"
+                },
+                {
+                    "from": "1:2021.8.22-3ubuntu1",
+                    "package": "libntfs-3g89",
+                    "to": "1:2021.8.22-3ubuntu1.4"
+                },
+                {
+                    "from": "0.24.0-6build1",
+                    "package": "libp11-kit0",
+                    "to": "0.24.0-6ubuntu0.1"
+                },
+                {
+                    "from": "1.2.5-2ubuntu2",
+                    "package": "libpackagekit-glib2-18",
+                    "to": "1.2.5-2ubuntu3.1"
+                },
+                {
+                    "from": "1:2.44-1build3",
+                    "package": "libpam-cap",
+                    "to": "1:2.44-1ubuntu0.22.04.3"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-modules",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-modules-bin",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam-runtime",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "libpam-systemd",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "1.4.0-11ubuntu2",
+                    "package": "libpam0g",
+                    "to": "1.4.0-11ubuntu2.8"
+                },
+                {
+                    "from": "1.10.1-4build1",
+                    "package": "libpcap0.8",
+                    "to": "1.10.1-4ubuntu1.22.04.2"
+                },
+                {
+                    "from": "10.39-3build1",
+                    "package": "libpcre2-8-0",
+                    "to": "10.39-3ubuntu0.2"
+                },
+                {
+                    "from": "2:8.39-13build5",
+                    "package": "libpcre3",
+                    "to": "2:8.39-13ubuntu0.22.04.1"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "libperl5.34",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "1.6.37-3build5",
+                    "package": "libpng16-16",
+                    "to": "1.6.37-3ubuntu0.7"
+                },
+                {
+                    "from": "0.105-33",
+                    "package": "libpolkit-agent-1-0",
+                    "to": "0.105-33ubuntu0.2"
+                },
+                {
+                    "from": "0.105-33",
+                    "package": "libpolkit-gobject-1-0",
+                    "to": "0.105-33ubuntu0.2"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10-minimal",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "libpython3.10-stdlib",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "1.46-1build1",
+                    "package": "libsgutils2-2",
+                    "to": "1.46-1ubuntu0.22.04.2"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "libsmartcols1",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "3.37.2-2",
+                    "package": "libsqlite3-0",
+                    "to": "3.37.2-2ubuntu0.8"
+                },
+                {
+                    "from": "1.46.5-2ubuntu1",
+                    "package": "libss2",
+                    "to": "1.46.5-2ubuntu1.2"
+                },
+                {
+                    "from": "0.9.6-2build1",
+                    "package": "libssh-4",
+                    "to": "0.9.6-2ubuntu0.22.04.8"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1",
+                    "package": "libssl3",
+                    "to": "3.0.2-0ubuntu1.30"
+                },
+                {
+                    "from": "12-20220319-1ubuntu1",
+                    "package": "libstdc++6",
+                    "to": "12.3.0-1ubuntu1~22.04.3"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "libsystemd0",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "4.18.0-4build1",
+                    "package": "libtasn1-6",
+                    "to": "4.18.0-4ubuntu0.2"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "libtinfo6",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "1.3.2-2build1",
+                    "package": "libtirpc-common",
+                    "to": "1.3.2-2ubuntu0.1"
+                },
+                {
+                    "from": "1.3.2-2build1",
+                    "package": "libtirpc3",
+                    "to": "1.3.2-2ubuntu0.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-esys-3.0.2-0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-mu0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-sys1",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-tcti-cmd0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-tcti-device0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-tcti-mssim0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "3.2.0-1ubuntu1",
+                    "package": "libtss2-tcti-swtpm0",
+                    "to": "3.2.0-1ubuntu1.1"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "libudev1",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "2.9.4-1ubuntu2",
+                    "package": "libudisks2-0",
+                    "to": "2.9.4-1ubuntu2.3"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "libuuid1",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "1.43.0-1",
+                    "package": "libuv1",
+                    "to": "1.43.0-1ubuntu0.1"
+                },
+                {
+                    "from": "2:1.7.5-1",
+                    "package": "libx11-6",
+                    "to": "2:1.7.5-1ubuntu0.4"
+                },
+                {
+                    "from": "2:1.7.5-1",
+                    "package": "libx11-data",
+                    "to": "2:1.7.5-1ubuntu0.4"
+                },
+                {
+                    "from": "2.9.13+dfsg-1build1",
+                    "package": "libxml2",
+                    "to": "2.9.13+dfsg-1ubuntu0.14"
+                },
+                {
+                    "from": "1.1.34-4build2",
+                    "package": "libxslt1.1",
+                    "to": "1.1.34-4ubuntu0.22.04.5"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-headers-generic",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-headers-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-image-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "5.15.0.25.27",
+                    "package": "linux-virtual",
+                    "to": "5.15.0.202.174"
+                },
+                {
+                    "from": "2.35-0ubuntu3",
+                    "package": "locales",
+                    "to": "2.35-0ubuntu3.15"
+                },
+                {
+                    "from": "1:4.8.1-2ubuntu2",
+                    "package": "login",
+                    "to": "1:4.8.1-2ubuntu2.2"
+                },
+                {
+                    "from": "3.19.0-1ubuntu1",
+                    "package": "logrotate",
+                    "to": "3.19.0-1ubuntu1.1"
+                },
+                {
+                    "from": "1.46.5-2ubuntu1",
+                    "package": "logsave",
+                    "to": "1.46.5-2ubuntu1.2"
+                },
+                {
+                    "from": "3.70+nmu1ubuntu1",
+                    "package": "mailcap",
+                    "to": "3.70+nmu1ubuntu1.22.04.1"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "mount",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "0.8.8-1ubuntu1",
+                    "package": "multipath-tools",
+                    "to": "0.8.8-1ubuntu1.22.04.4"
+                },
+                {
+                    "from": "6.2-1",
+                    "package": "nano",
+                    "to": "6.2-1ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-base",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-bin",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "6.3-2",
+                    "package": "ncurses-term",
+                    "to": "6.3-2ubuntu0.3"
+                },
+                {
+                    "from": "3.5-5ubuntu2",
+                    "package": "needrestart",
+                    "to": "3.5-5ubuntu2.5"
+                },
+                {
+                    "from": "0.104-0ubuntu2",
+                    "package": "netplan.io",
+                    "to": "0.107.1-3ubuntu0.22.04.5"
+                },
+                {
+                    "from": "2.1-2",
+                    "package": "networkd-dispatcher",
+                    "to": "2.1-2ubuntu0.22.04.2"
+                },
+                {
+                    "from": "1:2021.8.22-3ubuntu1",
+                    "package": "ntfs-3g",
+                    "to": "1:2021.8.22-3ubuntu1.4"
+                },
+                {
+                    "from": "2:11.3.5-1ubuntu4",
+                    "package": "open-vm-tools",
+                    "to": "2:12.3.5-3~ubuntu0.22.04.4"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-client",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-server",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "1:8.9p1-3",
+                    "package": "openssh-sftp-server",
+                    "to": "1:8.9p1-3ubuntu0.18"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1",
+                    "package": "openssl",
+                    "to": "3.0.2-0ubuntu1.30"
+                },
+                {
+                    "from": "1.2.5-2ubuntu2",
+                    "package": "packagekit",
+                    "to": "1.2.5-2ubuntu3.1"
+                },
+                {
+                    "from": "1.2.5-2ubuntu2",
+                    "package": "packagekit-tools",
+                    "to": "1.2.5-2ubuntu3.1"
+                },
+                {
+                    "from": "1:4.8.1-2ubuntu2",
+                    "package": "passwd",
+                    "to": "1:4.8.1-2ubuntu2.2"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl-base",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "5.34.0-3ubuntu1",
+                    "package": "perl-modules-5.34",
+                    "to": "5.34.0-3ubuntu1.9"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "php8.1",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "php8.1-cli",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "php8.1-common",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "php8.1-opcache",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2",
+                    "package": "php8.1-readline",
+                    "to": "8.1.2-1ubuntu2.28"
+                },
+                {
+                    "from": "0.105-33",
+                    "package": "pkexec",
+                    "to": "0.105-33ubuntu0.2"
+                },
+                {
+                    "from": "0.105-33",
+                    "package": "policykit-1",
+                    "to": "0.105-33ubuntu0.2"
+                },
+                {
+                    "from": "0.105-33",
+                    "package": "polkitd",
+                    "to": "0.105-33ubuntu0.2"
+                },
+                {
+                    "from": "2.3.0ubuntu2",
+                    "package": "python-apt-common",
+                    "to": "2.4.0ubuntu4.1"
+                },
+                {
+                    "from": "2.20.11-0ubuntu82",
+                    "package": "python3-apport",
+                    "to": "2.20.11-0ubuntu82.10"
+                },
+                {
+                    "from": "2.3.0ubuntu2",
+                    "package": "python3-apt",
+                    "to": "2.4.0ubuntu4.1"
+                },
+                {
+                    "from": "5.0.6-5",
+                    "package": "python3-configobj",
+                    "to": "5.0.6-5ubuntu0.1"
+                },
+                {
+                    "from": "3.4.8-1ubuntu2",
+                    "package": "python3-cryptography",
+                    "to": "3.4.8-1ubuntu2.4"
+                },
+                {
+                    "from": "0.20.2-2",
+                    "package": "python3-httplib2",
+                    "to": "0.20.2-2ubuntu0.1"
+                },
+                {
+                    "from": "3.3-1",
+                    "package": "python3-idna",
+                    "to": "3.3-1ubuntu0.2"
+                },
+                {
+                    "from": "3.0.3-1",
+                    "package": "python3-jinja2",
+                    "to": "3.0.3-1ubuntu0.4"
+                },
+                {
+                    "from": "2.3.0-1",
+                    "package": "python3-jwt",
+                    "to": "2.3.0-1ubuntu0.6"
+                },
+                {
+                    "from": "3.2.0-1",
+                    "package": "python3-oauthlib",
+                    "to": "3.2.0-1ubuntu0.1"
+                },
+                {
+                    "from": "21.0.0-1",
+                    "package": "python3-openssl",
+                    "to": "21.0.0-1ubuntu0.1"
+                },
+                {
+                    "from": "59.6.0-1.2",
+                    "package": "python3-pkg-resources",
+                    "to": "59.6.0-1.2ubuntu0.22.04.3"
+                },
+                {
+                    "from": "2.20.11-0ubuntu82",
+                    "package": "python3-problem-report",
+                    "to": "2.20.11-0ubuntu82.10"
+                },
+                {
+                    "from": "0.4.8-1",
+                    "package": "python3-pyasn1",
+                    "to": "0.4.8-1ubuntu0.3"
+                },
+                {
+                    "from": "2.25.1+dfsg-2",
+                    "package": "python3-requests",
+                    "to": "2.25.1+dfsg-2ubuntu0.4"
+                },
+                {
+                    "from": "59.6.0-1.2",
+                    "package": "python3-setuptools",
+                    "to": "59.6.0-1.2ubuntu0.22.04.3"
+                },
+                {
+                    "from": "22.1.0-2ubuntu2",
+                    "package": "python3-twisted",
+                    "to": "22.1.0-2ubuntu2.7"
+                },
+                {
+                    "from": "1.26.5-1~exp1",
+                    "package": "python3-urllib3",
+                    "to": "1.26.5-1~exp1ubuntu0.8"
+                },
+                {
+                    "from": "1.0.0-3",
+                    "package": "python3-zipp",
+                    "to": "1.0.0-3ubuntu0.1"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "python3.10",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "3.10.4-3",
+                    "package": "python3.10-minimal",
+                    "to": "3.10.12-1~22.04.18"
+                },
+                {
+                    "from": "1:6.2+dfsg-2ubuntu6",
+                    "package": "qemu-guest-agent",
+                    "to": "1:6.2+dfsg-2ubuntu6.31"
+                },
+                {
+                    "from": "3.2.3-8ubuntu3",
+                    "package": "rsync",
+                    "to": "3.2.7-0ubuntu0.22.04.7"
+                },
+                {
+                    "from": "8.2112.0-2ubuntu2",
+                    "package": "rsyslog",
+                    "to": "8.2112.0-2ubuntu2.5"
+                },
+                {
+                    "from": "4.9.0-1",
+                    "package": "screen",
+                    "to": "4.9.0-1ubuntu0.1"
+                },
+                {
+                    "from": "1.46-1build1",
+                    "package": "sg3-utils",
+                    "to": "1.46-1ubuntu0.22.04.2"
+                },
+                {
+                    "from": "1.46-1build1",
+                    "package": "sg3-utils-udev",
+                    "to": "1.46-1ubuntu0.22.04.2"
+                },
+                {
+                    "from": "1.51+15.4-0ubuntu9",
+                    "package": "shim-signed",
+                    "to": "1.51.4+15.8-0ubuntu1"
+                },
+                {
+                    "from": "2.55.3+22.04",
+                    "package": "snapd",
+                    "to": "2.77.1+ubuntu22.04.1"
+                },
+                {
+                    "from": "4.3-1ubuntu2",
+                    "package": "sosreport",
+                    "to": "4.11.2-0ubuntu0~22.04.1"
+                },
+                {
+                    "from": "1.9.9-1ubuntu2",
+                    "package": "sudo",
+                    "to": "1.9.9-1ubuntu2.7"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "systemd",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "systemd-sysv",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "systemd-timesyncd",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "1.34+dfsg-1build3",
+                    "package": "tar",
+                    "to": "1.34+dfsg-1ubuntu0.1.22.04.6"
+                },
+                {
+                    "from": "3.2a-4build1",
+                    "package": "tmux",
+                    "to": "3.2a-4ubuntu0.3"
+                },
+                {
+                    "from": "27.7~22.04.1",
+                    "package": "ubuntu-advantage-tools",
+                    "to": "38ubuntu0~22.04"
+                },
+                {
+                    "from": "249.11-0ubuntu3",
+                    "package": "udev",
+                    "to": "249.11-0ubuntu3.23"
+                },
+                {
+                    "from": "2.9.4-1ubuntu2",
+                    "package": "udisks2",
+                    "to": "2.9.4-1ubuntu2.3"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "util-linux",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "2.37.2-4ubuntu3",
+                    "package": "uuid-runtime",
+                    "to": "2.37.2-4ubuntu3.6"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-common",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-runtime",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "vim-tiny",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "1.21.2-2ubuntu1",
+                    "package": "wget",
+                    "to": "1.21.2-2ubuntu1.5"
+                },
+                {
+                    "from": "2:8.2.3995-1ubuntu2",
+                    "package": "xxd",
+                    "to": "2:8.2.3995-1ubuntu2.36"
+                },
+                {
+                    "from": "1:1.2.11.dfsg-2ubuntu9",
+                    "package": "zlib1g",
+                    "to": "1:1.2.11.dfsg-2ubuntu9.2"
+                }
+            ]
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01",
+        "lnx-web01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261104T045827Z",
+    "scope": "p1p2",
+    "snapshot": "pre-patch-cycle1",
+    "soak_minutes": 60,
+    "started": "2026-11-04T04:58:30Z",
+    "status": "completed",
+    "test_hook": ""
+}

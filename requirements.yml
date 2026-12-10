@@ -1,0 +1,10 @@
+# Pinned to the versions installed on ansible-ctl01 on 2026-10-24 (ansible-core 2.21.5).
+# Install: sudo ansible-galaxy collection install -p /usr/share/ansible/collections -r requirements.yml
+collections:
+  - {name: ansible.posix,          version: "2.2.2"}
+  - {name: ansible.windows,        version: "3.9.1"}
+  - {name: community.windows,      version: "3.3.0"}
+  - {name: community.general,      version: "13.5.0"}
+  - {name: community.proxmox,      version: "2.1.0"}   # proxmox_snap etc. (moved out of community.general)
+  - {name: chocolatey.chocolatey,  version: "1.6.0"}
+  - {name: microsoft.ad,           version: "1.12.1"}

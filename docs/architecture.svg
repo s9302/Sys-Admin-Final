@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200" viewBox="0 0 1700 1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="ar-1b8a3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b8a3a"/></marker><marker id="ar-1f5fbf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ar-7a3db8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a3db8"/></marker><marker id="ar-d9730d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9730d"/></marker><marker id="ar-c62828" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="ar-00838f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker><marker id="ar-888888" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker></defs>
+<rect width="1700" height="1200" fill="#ffffff"/>
+<text x="40" y="32" font-size="22" font-weight="bold" fill="#1a1a1a" text-anchor="start" >C6 Patch &amp; Vulnerability Management lab: architecture and data flows</text>
+<text x="1660" y="32" font-size="13" font-weight="normal" fill="#555" text-anchor="end" >Spencer Smith &amp; Ryan Rushton · Dec 2026</text>
+<rect x="40" y="55" width="500" height="190" rx="12" fill="#fdf3e7" stroke="#d9730d" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="56" y="80" font-size="15" font-weight="bold" fill="#d9730d" text-anchor="start" >ZONE: Internet (untrusted)</text>
+<text x="56" y="108" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Ubuntu archive / security mirrors (apt, HTTP/HTTPS)</text>
+<text x="56" y="127" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Microsoft Update, vendor downloads,</text>
+<text x="56" y="146" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Chocolatey (win-dc01 app patches)</text>
+<text x="56" y="165" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" ></text>
+<text x="56" y="184" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Reached only through lab-gw01:</text>
+<text x="56" y="203" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="start" >TCP 80/443 + DNS 53 out, nothing in</text>
+<rect x="570" y="55" width="1090" height="240" rx="12" fill="#eef3fb" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="586" y="80" font-size="15" font-weight="bold" fill="#1f5fbf" text-anchor="start" >ZONE: Campus / cluster network 10.2.126.0/24 (semi-trusted, shared with other users)</text>
+<rect x="590" y="95" width="300" height="180" rx="8" fill="#fff" stroke="#7a3db8" stroke-width="2"/>
+<text x="602" y="119" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >proxmox</text>
+<text x="602" y="138" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >Proxmox VE host · 10.2.126.19</text>
+<text x="602" y="158" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Hypervisor for all lab VMs</text>
+<text x="602" y="175" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >pool c6-lab, ZFS snapshots</text>
+<text x="602" y="192" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >API :8006, token</text>
+<text x="602" y="209" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >svc-ansible@pve!snapshots</text>
+<text x="602" y="226" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >(snapshot/rollback, pool only)</text>
+<rect x="915" y="95" width="330" height="180" rx="8" fill="#fff" stroke="#1b8a3a" stroke-width="2"/>
+<text x="927" y="119" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >Wazuh manager</text>
+<text x="927" y="138" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >VM 140 · 10.2.126.24 · v4.14.9</text>
+<text x="927" y="158" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Vulnerability detection + feeds</text>
+<text x="927" y="175" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >agent port 1514/1515</text>
+<text x="927" y="192" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >indexer 9200 (HTTPS)</text>
+<text x="927" y="209" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >read-only user c6-reader,</text>
+<text x="927" y="226" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >scoped to agents 010-012</text>
+<rect x="1270" y="95" width="370" height="180" rx="8" fill="#fff" stroke="#00838f" stroke-width="2"/>
+<text x="1282" y="119" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >Admin workstations</text>
+<text x="1282" y="138" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >Spencer / Ryan (+ AI assistant)</text>
+<text x="1282" y="158" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Reach ansible-ctl01 only via Tailscale</text>
+<text x="1282" y="175" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >(tag:c6-lab ACL), SSH key auth</text>
+<text x="1282" y="192" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Campus clients also reach the web</text>
+<text x="1282" y="209" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >app on WAN 10.2.126.60:80/443</text>
+<text x="1282" y="226" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >(DNAT -&gt; lnx-web01)</text>
+<rect x="560" y="325" width="700" height="125" rx="10" fill="#fff5f5" stroke="#c62828" stroke-width="3"/>
+<text x="576" y="350" font-size="16" font-weight="bold" fill="#c62828" text-anchor="start" >lab-gw01 · VM 601 · WAN 10.2.126.60 / LAN 10.60.0.1  —  TRUST BOUNDARY</text>
+<text x="576" y="374" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >nftables: default drop; lab -&gt; private/campus nets dropped except the allow-list below;</text>
+<text x="576" y="392" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >NAT for the lab; DNAT WAN:80/443 -&gt; lnx-web01; SSH to gw only from 10.2.126.0/25 and ansible-ctl01;</text>
+<text x="576" y="410" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >dnsmasq DNS forwarder (lab + c6.lab -&gt; win-dc01), chrony NTP for 10.60.0.0/24.</text>
+<text x="576" y="428" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Firewall suite: 30/30 allow/block tests (2026-11-20); 29/30 on 2026-12-09 (upstream 403, D61).</text>
+<rect x="40" y="480" width="1620" height="680" rx="12" fill="#f3faf4" stroke="#1b8a3a" stroke-width="2" stroke-dasharray="8 5"/>
+<line x1="80" y1="535" x2="1640" y2="535" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+<text x="1640" y="527" font-size="12" font-weight="bold" fill="#555" text-anchor="end" >vmbr60 (L2)</text>
+<line x1="300" y1="535" x2="300" y2="570" stroke="#555" stroke-width="3"/>
+<line x1="880" y1="535" x2="880" y2="570" stroke="#555" stroke-width="3"/>
+<line x1="1200" y1="535" x2="1200" y2="570" stroke="#555" stroke-width="3"/>
+<line x1="1510" y1="535" x2="1510" y2="570" stroke="#555" stroke-width="3"/>
+<line x1="700" y1="450" x2="700" y2="535" stroke="#555" stroke-width="3"/>
+<rect x="80" y="570" width="600" height="560" rx="10" fill="#ffffff" stroke="#1f5fbf" stroke-width="2.5"/>
+<text x="94" y="596" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >ansible-ctl01 · VM 611 · 10.60.0.11</text>
+<text x="94" y="616" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >Ubuntu 22.04 · Ansible control node · repo /opt/c6 (git) · ansible-vault</text>
+<text x="94" y="644" font-size="13" font-weight="bold" fill="#7a3db8" text-anchor="start" >Report flow (each cycle / change)</text>
+<rect x="94" y="656" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="678" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >export_findings.py</text>
+<text x="104" y="698" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >pull findings from indexer (2)</text>
+<path d="M244,714 L244,728" fill="none" stroke="#7a3db8" stroke-width="2" marker-end="url(#ar-7a3db8)"/>
+<rect x="94" y="728" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="750" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >wait_findings_current.py</text>
+<text x="104" y="770" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >hold until inventory = dpkg manifest</text>
+<path d="M244,786 L244,800" fill="none" stroke="#7a3db8" stroke-width="2" marker-end="url(#ar-7a3db8)"/>
+<rect x="94" y="800" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="822" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >credcheck.yml + reconcile.py</text>
+<text x="104" y="842" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >auth coverage, stale, false positives</text>
+<path d="M244,858 L244,872" fill="none" stroke="#7a3db8" stroke-width="2" marker-end="url(#ar-7a3db8)"/>
+<rect x="94" y="872" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="894" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >prioritize.py</text>
+<text x="104" y="914" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >CVSS x crit x exposure + EPSS; KEV-&gt;P1</text>
+<path d="M244,930 L244,944" fill="none" stroke="#7a3db8" stroke-width="2" marker-end="url(#ar-7a3db8)"/>
+<rect x="94" y="944" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="966" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >update_ledger.py</text>
+<text x="104" y="986" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >data/ledger.csv: SLA due, status, EXC</text>
+<path d="M244,1002 L244,1016" fill="none" stroke="#7a3db8" stroke-width="2" marker-end="url(#ar-7a3db8)"/>
+<rect x="94" y="1016" width="300" height="58" rx="6" fill="#f6f0fc" stroke="#7a3db8" stroke-width="1.5"/>
+<text x="104" y="1038" font-size="13" font-weight="bold" fill="#1a1a1a" text-anchor="start" >metrics.py + before_after.py</text>
+<text x="104" y="1058" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >docs/METRICS, BEFORE-AFTER, charts</text>
+<text x="94" y="1104" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >inputs: config/policy.yml, inventory/assets.yml</text>
+<text x="94" y="1120" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >outputs: evidence/&lt;cycle&gt;/, exceptions/, docs/</text>
+<text x="410" y="644" font-size="13" font-weight="bold" fill="#1f5fbf" text-anchor="start" >Change automation</text>
+<rect x="410" y="656" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="676" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >patch-linux.yml</text>
+<text x="420" y="694" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >canary app01 -&gt; 60 min soak +</text>
+<text x="420" y="710" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >alert check -&gt; web01; health gates</text>
+<rect x="410" y="728" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="748" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >patch-windows.yml</text>
+<text x="420" y="766" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >apps, then cumulative update,</text>
+<text x="420" y="782" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >health gates</text>
+<rect x="410" y="800" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="820" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >pve-snapshot.yml (3)</text>
+<text x="420" y="838" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >pre-patch-cycle&lt;N&gt; before</text>
+<text x="420" y="854" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >every change</text>
+<rect x="410" y="872" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="892" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >rollback-linux / -windows</text>
+<text x="420" y="910" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >package or snapshot rollback</text>
+<text x="420" y="926" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >(tested; demo 2026-12-09)</text>
+<rect x="410" y="944" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="964" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >apply_exception.py</text>
+<text x="420" y="982" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >EXC-NNN -&gt; ledger;</text>
+<text x="420" y="998" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >approver = other teammate</text>
+<rect x="410" y="1016" width="256" height="64" rx="6" fill="#eef3fb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="420" y="1036" font-size="12.5" font-weight="bold" fill="#1a1a1a" text-anchor="start" >sla_watch.sh (cron 06:30)</text>
+<text x="420" y="1054" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" >daily overdue / KEV report</text>
+<text x="420" y="1070" font-size="11.5" font-weight="normal" fill="#444" text-anchor="start" ></text>
+<rect x="740" y="570" width="280" height="200" rx="8" fill="#fff" stroke="#1b8a3a" stroke-width="2"/>
+<text x="752" y="594" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >lnx-app01</text>
+<text x="752" y="613" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >VM 621 · 10.60.0.21</text>
+<text x="752" y="633" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Ubuntu 22.04 (outdated baseline)</text>
+<text x="752" y="650" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >MariaDB + Samba</text>
+<text x="752" y="667" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >PATCH CANARY (patched first)</text>
+<text x="752" y="684" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >criticality High, internal</text>
+<text x="752" y="701" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Wazuh agent 4.14.9</text>
+<rect x="1060" y="570" width="280" height="200" rx="8" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="1072" y="594" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >lnx-web01</text>
+<text x="1072" y="613" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >VM 622 · 10.60.0.22</text>
+<text x="1072" y="633" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Ubuntu 22.04 (outdated baseline)</text>
+<text x="1072" y="650" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Apache + PHP</text>
+<text x="1072" y="667" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >EXPOSED: DNAT 80/443 from WAN</text>
+<text x="1072" y="684" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >exposure multiplier 1.3</text>
+<text x="1072" y="701" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Wazuh agent 4.14.9</text>
+<rect x="1380" y="570" width="260" height="200" rx="8" fill="#fff" stroke="#1b8a3a" stroke-width="2"/>
+<text x="1392" y="594" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" >win-dc01</text>
+<text x="1392" y="613" font-size="13" font-weight="bold" fill="#444" text-anchor="start" >VM 631 · 10.60.0.31</text>
+<text x="1392" y="633" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Windows Server 2022 (outdated)</text>
+<text x="1392" y="650" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >AD DS + DNS c6.lab, file share</text>
+<text x="1392" y="667" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >7-Zip, PuTTY, Firefox ESR, WinRAR</text>
+<text x="1392" y="684" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >WinRM HTTPS 5986 from ctl01 only</text>
+<text x="1392" y="701" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="start" >Wazuh agent 4.14.9</text>
+<path d="M680,860 L880,860 L880,772" fill="none" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar-1f5fbf)"/>
+<path d="M880,860 L1200,860 L1200,772" fill="none" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar-1f5fbf)"/>
+<path d="M1200,860 L1510,860 L1510,772" fill="none" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar-1f5fbf)"/>
+<circle cx="790" cy="860" r="11" fill="#1f5fbf"/>
+<text x="790" y="864.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >6</text>
+<circle cx="1355" cy="860" r="11" fill="#1f5fbf"/>
+<text x="1355" y="864.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >7</text>
+<text x="720" y="884" font-size="12" font-weight="normal" fill="#1f5fbf" text-anchor="start" >SSH 22 as svc-ansible (key from=10.60.0.11 only)</text>
+<text x="1230" y="884" font-size="12" font-weight="normal" fill="#1f5fbf" text-anchor="start" >WinRM HTTPS 5986, pinned cert</text>
+<path d="M600,535 L600,450" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<path d="M600,325 L600,265 L290,265 L290,247" fill="none" stroke="#d9730d" stroke-width="2.5" marker-end="url(#ar-d9730d)"/>
+<circle cx="600" cy="300" r="11" fill="#d9730d"/>
+<text x="600" y="304.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >4</text>
+<path d="M760,535 L760,450" fill="none" stroke="#7a3db8" stroke-width="2.5"/>
+<path d="M760,325 L760,277" fill="none" stroke="#7a3db8" stroke-width="2.5" marker-end="url(#ar-7a3db8)"/>
+<circle cx="760" cy="300" r="11" fill="#7a3db8"/>
+<text x="760" y="304.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >3</text>
+<path d="M1000,535 L1000,450" fill="none" stroke="#1f5fbf" stroke-width="2.5"/>
+<path d="M1000,325 L1000,277" fill="none" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar-1f5fbf)"/>
+<circle cx="1000" cy="300" r="11" fill="#1f5fbf"/>
+<text x="1000" y="304.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >2</text>
+<path d="M1120,535 L1120,450" fill="none" stroke="#1b8a3a" stroke-width="2.5"/>
+<path d="M1120,325 L1120,277" fill="none" stroke="#1b8a3a" stroke-width="2.5" marker-end="url(#ar-1b8a3a)"/>
+<circle cx="1120" cy="300" r="11" fill="#1b8a3a"/>
+<text x="1120" y="304.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >1</text>
+<path d="M1300,277 L1300,310 L1235,310 L1235,325" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#ar-c62828)"/>
+<path d="M1235,450 L1235,520 L1250,520 L1250,570" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#ar-c62828)"/>
+<circle cx="1290" cy="300" r="11" fill="#c62828"/>
+<text x="1290" y="304.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >5</text>
+<path d="M1640,200 L1680,200 L1680,1180 L380,1180 L380,1132" fill="none" stroke="#00838f" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#ar-00838f)"/>
+<circle cx="1680" cy="700" r="11" fill="#00838f"/>
+<text x="1680" y="704.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >8</text>
+<rect x="740" y="910" width="900" height="225" rx="8" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text x="754" y="934" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="start" >Data flows (arrow = direction the connection is opened)</text>
+<circle cx="766" cy="954" r="11" fill="#1b8a3a"/>
+<text x="766" y="958.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >1</text>
+<text x="786" y="958" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >3 fleet agents -&gt; Wazuh manager 10.2.126.24, TCP 1514/1515 (enrollment, package inventory, vuln events)</text>
+<circle cx="766" cy="976" r="11" fill="#1f5fbf"/>
+<text x="766" y="980.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >2</text>
+<text x="786" y="980" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >ansible-ctl01 -&gt; Wazuh indexer 10.2.126.24:9200 HTTPS, user c6-reader (read-only findings export)</text>
+<circle cx="766" cy="998" r="11" fill="#7a3db8"/>
+<text x="766" y="1002.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >3</text>
+<text x="786" y="1002" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >ansible-ctl01 -&gt; Proxmox API 10.2.126.19:8006 HTTPS, scoped token: snapshot/rollback in pool c6-lab only</text>
+<circle cx="766" cy="1020" r="11" fill="#d9730d"/>
+<text x="766" y="1024.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >4</text>
+<text x="786" y="1024" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >lab -&gt; Internet TCP 80/443 + DNS 53 only (apt mirrors, Windows/app updates); other private nets dropped</text>
+<circle cx="766" cy="1042" r="11" fill="#c62828"/>
+<text x="766" y="1046.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >5</text>
+<text x="786" y="1046" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >campus clients -&gt; 10.2.126.60:80/443, DNAT to lnx-web01 (the exposed asset)</text>
+<circle cx="766" cy="1064" r="11" fill="#1f5fbf"/>
+<text x="766" y="1068.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >6</text>
+<text x="786" y="1068" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >ansible-ctl01 -&gt; Linux hosts SSH 22 (patching, health checks, dpkg manifests)</text>
+<circle cx="766" cy="1086" r="11" fill="#1f5fbf"/>
+<text x="766" y="1090.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >7</text>
+<text x="786" y="1090" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >ansible-ctl01 -&gt; win-dc01 WinRM HTTPS 5986 (patching, health checks)</text>
+<circle cx="766" cy="1108" r="11" fill="#00838f"/>
+<text x="766" y="1112.5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle" >8</text>
+<text x="786" y="1112" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" >admins -&gt; ansible-ctl01 over Tailscale (dashed), SSH; the lab has no other inbound path</text>
+<rect x="50" y="489" width="1040" height="22" fill="#f3faf4"/>
+<text x="56" y="505" font-size="15" font-weight="bold" fill="#1b8a3a" text-anchor="start" >ZONE: C6 lab 10.60.0.0/24 · bridge vmbr60 · PVE pool c6-lab (isolated; only path out is lab-gw01)</text>
+</svg>

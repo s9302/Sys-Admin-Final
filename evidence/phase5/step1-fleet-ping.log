@@ -1,0 +1,14 @@
+# Phase 5 step 1 - fleet reachability 2026-11-03 21:03 UTC
+lnx-app01 | SUCCESS => 
+    ansible_facts:
+        discovered_interpreter_python: /usr/bin/python3.10
+    changed: false
+    ping: pong
+lnx-web01 | SUCCESS => 
+    ansible_facts:
+        discovered_interpreter_python: /usr/bin/python3.10
+    changed: false
+    ping: pong
+win-dc01 | SUCCESS => 
+    changed: false
+    ping: pong

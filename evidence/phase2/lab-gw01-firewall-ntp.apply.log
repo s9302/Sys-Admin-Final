@@ -1,0 +1,77 @@
+
+PLAY [Configure lab-gw01] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-gw01]
+
+TASK [Install chrony (NTP server for the lab)] *********************************
+The following additional packages will be installed:
+  tzdata-legacy
+The following packages will be REMOVED:
+  systemd-timesyncd
+The following NEW packages will be installed:
+  chrony tzdata-legacy
+0 upgraded, 2 newly installed, 1 to remove and 1 not upgraded.
+changed: [lab-gw01]
+
+TASK [chrony - serve time to 10.60.0.0/24] *************************************
+--- before
++++ after: /opt/c6/build/cloud-init/lab-gw01/chrony-c6-lab.conf
+@@ -0,0 +1,2 @@
++# lab-gw01 serves time to the C6 lab (lab hosts cannot reach internet NTP)
++allow 10.60.0.0/24
+
+changed: [lab-gw01]
+
+TASK [dnsmasq - lab DNS forwarder] *********************************************
+ok: [lab-gw01]
+
+TASK [sysctl - IPv4 forwarding] ************************************************
+ok: [lab-gw01]
+
+TASK [nftables ruleset (validated with nft -c before install)] *****************
+--- before: /etc/nftables.conf
++++ after: /opt/c6/build/cloud-init/lab-gw01/nftables.conf
+@@ -10,6 +10,7 @@
+ define ANSIBLE   = 10.60.0.11
+ define WEB01     = 10.60.0.22
+ define WAZUH_MGR = 10.2.126.24
++define PVE_HOST  = 10.2.126.19
+ 
+ table inet c6 {
+ 	# Everything the lab must never reach directly
+@@ -27,6 +28,8 @@
+ 		meta l4proto ipv6-icmp accept
+ 		# DNS forwarder for the lab
+ 		iifname $LAN ip saddr $LAB_NET meta l4proto { tcp, udp } th dport 53 accept
++		# NTP server (chrony) for the lab
++		iifname $LAN ip saddr $LAB_NET udp dport 123 accept
+ 		# SSH: home LAN on WAN; ansible-ctl01 only on LAN
+ 		iifname $WAN ip saddr $HOME_NET tcp dport 22 accept
+ 		iifname $LAN ip saddr $ANSIBLE tcp dport 22 log prefix "c6-ssh-from-lab: " level info accept
+@@ -41,6 +44,8 @@
+ 		iifname $WAN oifname $LAN ip daddr $WEB01 tcp dport { 80, 443 } ct status dnat accept
+ 		# Lab -> Wazuh manager (agent events + enrollment)
+ 		iifname $LAN oifname $WAN ip saddr $LAB_NET ip daddr $WAZUH_MGR tcp dport { 1514, 1515 } accept
++		# ansible-ctl01 -> Proxmox API (snapshot token, /pool/c6-lab only) - approved Phase 2
++		iifname $LAN oifname $WAN ip saddr $ANSIBLE ip daddr $PVE_HOST tcp dport 8006 accept
+ 		# Lab -> anything private/home: blocked
+ 		iifname $LAN ip daddr @blocked_nets limit rate 10/minute log prefix "c6-lab-to-private: " level info
+ 		iifname $LAN ip daddr @blocked_nets drop
+
+changed: [lab-gw01]
+
+TASK [Services enabled] ********************************************************
+ok: [lab-gw01] => (item=nftables)
+ok: [lab-gw01] => (item=dnsmasq)
+ok: [lab-gw01] => (item=chrony)
+
+RUNNING HANDLER [Restart chrony] ***********************************************
+changed: [lab-gw01]
+
+RUNNING HANDLER [Load nftables] ************************************************
+changed: [lab-gw01]
+
+PLAY RECAP *********************************************************************
+lab-gw01                   : ok=9    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

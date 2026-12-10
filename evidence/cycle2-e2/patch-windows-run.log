@@ -1,0 +1,213 @@
+
+PLAY [Windows patch plan] ******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths and run id] ********************************************************
+ok: [localhost]
+
+TASK [Scope - Wazuh packages with findings in scope on win-dc01] ***************
+ok: [localhost]
+
+TASK [Scope - apps and OS] *****************************************************
+ok: [localhost]
+
+TASK [Scope - keep only apps with a finding in scope] **************************
+skipping: [localhost] => (item=7zip) 
+skipping: [localhost] => (item=putty) 
+skipping: [localhost] => (item=firefox) 
+ok: [localhost] => (item=winrar)
+
+TASK [Scope - OS updates decision] *********************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [Change record (appended per platform)] ***********************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => 
+    msg: 'win-dc01: 4 findings in scope; apps [''winrar'']; OS updates False'
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Offline - Windows shuts itself down (shutdown /s)] ***********************
+ok: [win-dc01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+changed: [win-dc01 -> localhost]
+
+TASK [Snapshot present: pre-patch-cycle2-e2] ***********************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+ok: [win-dc01]
+
+PLAY [Patch win-dc01] **********************************************************
+
+TASK [Step log helper] *********************************************************
+ok: [win-dc01]
+
+TASK [Pre-flight - Windows Update policy must still be NoAutoUpdate=1] *********
+ok: [win-dc01]
+
+TASK [Pre-flight - DISM package list and build] ********************************
+ok: [win-dc01]
+
+TASK [Pre-flight - save DISM list] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Health before patching] **************************************************
+included: /opt/c6/playbooks/tasks/windows-dc-health.yml for win-dc01
+
+TASK [DC health - services, dcdiag, DNS, share, Wazuh] *************************
+ok: [win-dc01]
+
+TASK [DC health - \\win-dc01\Dept reachable as C6\svc-ansible] *****************
+ok: [win-dc01]
+
+TASK [DC health - result] ******************************************************
+ok: [win-dc01]
+
+TASK [DC health - verdict] *****************************************************
+ok: [win-dc01]
+
+TASK [DC health - report] ******************************************************
+ok: [win-dc01] => 
+    msg: HEALTHY | build 20348.5870
+
+TASK [Health before patching - must be green] **********************************
+ok: [win-dc01]
+
+TASK [Step - health before] ****************************************************
+ok: [win-dc01]
+
+TASK [Apps - stage folder] *****************************************************
+ok: [win-dc01]
+
+TASK [Apps - copy verified installers] *****************************************
+changed: [win-dc01] => (item=winrar)
+
+TASK [Apps - Authenticode check on the target] *********************************
+ok: [win-dc01] => (item=winrar)
+
+TASK [Apps - installed version before] *****************************************
+ok: [win-dc01] => (item=winrar)
+
+TASK [Apps - install (upgrade over the old version)] ***************************
+skipping: [win-dc01]
+
+TASK [Apps - install as SYSTEM through a one-time task (EXE setups that need it, e.g. WinRAR)] ***
+changed: [win-dc01] => (item=winrar -> 7.23)
+
+TASK [Apps - Firefox distribution folder (an upgrade removes it)] **************
+skipping: [win-dc01]
+
+TASK [Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance service] ***
+skipping: [win-dc01]
+
+TASK [Apps - installed version after (exactly one entry, at the target version)] ***
+ok: [win-dc01] => (item=winrar)
+
+TASK [Step - apps] *************************************************************
+ok: [win-dc01]
+
+TASK [Health after apps] *******************************************************
+included: /opt/c6/playbooks/tasks/windows-dc-health.yml for win-dc01
+
+TASK [DC health - services, dcdiag, DNS, share, Wazuh] *************************
+ok: [win-dc01]
+
+TASK [DC health - \\win-dc01\Dept reachable as C6\svc-ansible] *****************
+ok: [win-dc01]
+
+TASK [DC health - result] ******************************************************
+ok: [win-dc01]
+
+TASK [DC health - verdict] *****************************************************
+ok: [win-dc01]
+
+TASK [DC health - report] ******************************************************
+ok: [win-dc01] => 
+    msg: HEALTHY | build 20348.5870
+
+TASK [Health after apps - must be green] ***************************************
+ok: [win-dc01]
+
+TASK [OS - Windows Update (security, critical, rollups), reboot as needed] *****
+skipping: [win-dc01]
+
+TASK [OS - search again (must find nothing left in these categories)] **********
+skipping: [win-dc01]
+
+TASK [Step - OS updates] *******************************************************
+skipping: [win-dc01]
+
+TASK [Health after OS updates] *************************************************
+skipping: [win-dc01]
+
+TASK [Health after OS updates - must be green] *********************************
+ok: [win-dc01]
+
+TASK [Step - final health] *****************************************************
+ok: [win-dc01]
+
+TASK [Post - DISM package list and build] **************************************
+ok: [win-dc01]
+
+TASK [Post - save DISM list] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Run log - write host result] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Fail (the run log says where)] *******************************************
+skipping: [win-dc01]
+
+PLAY [Credcheck - resolve output dir] ******************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths] *******************************************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+[WARNING]: Could not match supplied host pattern, ignoring: none
+ok: [localhost]
+
+PLAY [Credcheck - Linux] *******************************************************
+skipping: no hosts matched
+
+PLAY [Credcheck - Windows] *****************************************************
+
+TASK [Hotfixes, OS build and installed programs] *******************************
+ok: [win-dc01]
+
+TASK [Write credcheck JSON] ****************************************************
+changed: [win-dc01 -> localhost]
+
+PLAY [Patch run complete] ******************************************************
+
+TASK [Run log - completed (only if the host part finished ok)] *****************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=15   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+win-dc01                   : ok=39   changed=9    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+

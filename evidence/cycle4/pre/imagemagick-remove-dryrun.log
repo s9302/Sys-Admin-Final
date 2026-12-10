@@ -1,0 +1,32 @@
+
+PLAY [Approved apt package removal] ********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-app01] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Run start time] **********************************************************
+ok: [lnx-app01 -> localhost]
+
+TASK [Installed packages from the list] ****************************************
+ok: [lnx-app01]
+
+TASK [Simulate the purge] ******************************************************
+ok: [lnx-app01]
+
+TASK [Packages apt would remove] ***********************************************
+ok: [lnx-app01]
+
+TASK [Stop if apt would remove anything else, or a package to keep] ************
+ok: [lnx-app01] => 
+    changed: false
+    msg: will purge ['imagemagick', 'imagemagick-6.q16', 'hicolor-icon-theme', 'libmagickwand-6.q16-6',
+        'libmagickcore-6.q16-6', 'imagemagick-6-common', 'libfftw3-double3', 'libheif1',
+        'liblqr-1-0', 'libltdl7', 'libx265-199']
+
+TASK [End here on a dry run] ***************************************************
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

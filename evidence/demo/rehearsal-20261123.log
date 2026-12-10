@@ -1,0 +1,57 @@
+=== C6 demo rehearsal 2026-11-24T03:00:19Z (read-only / --check; before Cycle 4, so ranked file = evidence/injections)
+=== 1. reader scope
+PASS  _cat/indices denied: HTTP 403
+PASS  write to vuln index denied: HTTP 403
+PASS  delete denied: HTTP 403
+RESULT: 13 passed, 0 failed
+=== 1. exposure
+# C6 exposure evidence for inventory/assets.yml (Phase 6)
+#
+# Source: Phase 5 step 2 WAN scan, 2026-11-03 13:47 UTC, from a temporary home-LAN netns (10.2.126.70) on vmbr0
+# against lab-gw01's WAN address 10.2.126.60 (the only lab address reachable from outside the lab).
+# Raw files on the Proxmox host: /root/c6-build/phase5/wan-scan-2026-11-03-1347-{tcp,udp}.txt (copied verbatim below).
+#
+# Reading:
+#   22/tcp  open   ttl 64 -> answered by lab-gw01 itself (its admin SSH, home LAN only). Not a target host.
+#   80/tcp  open   ttl 63 -> one routed hop: answered by lnx-web01 (10.60.0.22) through DNAT.
+#   443/tcp closed ttl 63 -> also DNATed to lnx-web01; RST because nothing listens on 443 there.
+#   every other TCP port filtered; top-100 UDP no response.
+# The only DNAT rules on lab-gw01 (build/cloud-init/lab-gw01/nftables.conf) send 80/443 to $WEB01 = 10.60.0.22:
+#     iifname $WAN tcp dport { 80, 443 } dnat ip to $WEB01
+#     iifname $WAN oifname $LAN ip daddr $WEB01 tcp dport { 80, 443 } ct status dnat accept
+# lab-gw01 firewall suite (evidence/phase5/step5b-firewall-suite-with-indexer-tests.log) confirms it end to end:
+=== 2. same CVE, different priority
+lnx-web01,CVE-2023-36664,ghostscript,7.8,High,Exposed,16.21,P1
+lnx-app01,CVE-2023-36664,ghostscript,7.8,Low,Internal,8.8,P3
+=== 3. canary patch --check
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=33   changed=5    unreachable=0    failed=0    skipped=25   rescued=0    ignored=0   
+localhost                  : ok=12   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+=== 4. rollback --check (cycle 2 manifests)
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=4    changed=0    unreachable=0    failed=1    skipped=12   rescued=0    ignored=0   
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+=== 5. exception dry-run
+EXC-001: approved until 2026-12-04: 0 row(s) set to exception, 4 covered
+EXC-002: approved until 2026-12-07: 0 row(s) set to exception, 1545 covered
+DRY RUN: 0 ledger row(s) would change
+=== 6/7. charts present
+evidence/before-after/kev_per_host.png
+evidence/before-after/open_by_severity.png
+evidence/before-after/open_per_host.png
+evidence/before-after/risk_per_host.png
+evidence/metrics/closed_this_cycle.png
+evidence/metrics/mttr_hours.png
+evidence/metrics/open_by_priority.png
+evidence/metrics/open_by_severity.png
+evidence/metrics/open_overdue.png
+evidence/metrics/total_risk.png
+evidence/metrics/within_sla_pct.png
+=== end 2026-11-24T03:00:57Z
+=== 4b. rollback --check after the check-mode fix (D49)
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=16   changed=1    unreachable=0    failed=0    skipped=13   rescued=0    ignored=0   
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

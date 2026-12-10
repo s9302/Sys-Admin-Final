@@ -1,0 +1,163 @@
+# Phase 3 baseline for the OUTDATED Linux fleet. Installs ONLY from the jammy release pocket,
+# never upgrades, holds service/ssh/sudo/kernel packages, installs the pinned Wazuh agent,
+# and saves the dpkg baseline to build/manifests/<host>-baseline.txt.
+- name: Outdated Linux fleet baseline
+  hosts: linux_fleet
+  become: true
+  tasks:
+    - name: Pre-flight - apt sources must be the jammy release pocket only
+      ansible.builtin.shell: |
+        set -e
+        grep -vE '^\s*(#|$)' /etc/apt/sources.list
+        find /etc/apt/sources.list.d -type f \( -name '*.list' -o -name '*.sources' \) | wc -l
+        systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer || true
+        dpkg-query -W -f='${Status}' unattended-upgrades 2>/dev/null || echo absent
+      register: preflight
+      changed_when: false
+
+    - name: Pre-flight - assert
+      ansible.builtin.assert:
+        that:
+          - preflight.stdout_lines[0] == 'deb http://archive.ubuntu.com/ubuntu jammy main restricted universe'
+          - preflight.stdout_lines[1] == '0'
+          - preflight.stdout_lines[2] == 'masked'
+          - preflight.stdout_lines[3] == 'masked'
+          - "'install ok installed' not in preflight.stdout_lines[4]"
+        fail_msg: "apt sources/timers/unattended-upgrades not in the outdated-baseline state - refusing to continue"
+        quiet: true
+
+    - name: Install service packages (release pocket only, no upgrade)
+      ansible.builtin.apt:
+        name: "{{ c6_packages }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 86400
+
+    # ---------- lnx-web01: Apache + PHP test page ----------
+    - name: Web - remove Ubuntu default index.html (index.html wins over index.php)
+      ansible.builtin.file:
+        path: /var/www/html/index.html
+        state: absent
+      when: inventory_hostname == 'lnx-web01'
+
+    - name: Web - test page
+      ansible.builtin.template:
+        src: templates/index.php.j2
+        dest: /var/www/html/index.php
+        mode: "0644"
+      when: inventory_hostname == 'lnx-web01'
+
+    # ---------- lnx-app01: MariaDB test DB + Samba share ----------
+    - name: DB - test database and table (idempotent SQL, unix-socket root auth)
+      ansible.builtin.shell: |
+        mysql -N -e "
+          CREATE DATABASE IF NOT EXISTS c6lab;
+          CREATE TABLE IF NOT EXISTS c6lab.assets (
+            id INT AUTO_INCREMENT PRIMARY KEY, hostname VARCHAR(64) NOT NULL UNIQUE,
+            os VARCHAR(64), role VARCHAR(128), owner VARCHAR(64));
+          INSERT IGNORE INTO c6lab.assets (hostname, os, role, owner) VALUES
+            ('lab-gw01','Ubuntu 24.04','router/NAT/firewall','Spencer Smith'),
+            ('ansible-ctl01','Ubuntu 24.04','Ansible control','Spencer Smith'),
+            ('lnx-app01','Ubuntu 22.04','MariaDB + Samba (canary)','Ryan Rushton'),
+            ('lnx-web01','Ubuntu 22.04','Apache + PHP (exposed)','Ryan Rushton'),
+            ('win-dc01','Windows Server 2022','AD DS + DNS','Spencer Smith');
+          SELECT COUNT(*) FROM c6lab.assets;"
+      register: db
+      changed_when: false
+      when: inventory_hostname == 'lnx-app01'
+
+    - name: Samba - share directory
+      ansible.builtin.file:
+        path: /srv/samba/c6share
+        state: directory
+        mode: "0755"
+      when: inventory_hostname == 'lnx-app01'
+
+    - name: Samba - test file
+      ansible.builtin.copy:
+        dest: /srv/samba/c6share/README.txt
+        content: "C6 lab test share on lnx-app01 (read-only, guest). Managed by Ansible.\n"
+        mode: "0644"
+      when: inventory_hostname == 'lnx-app01'
+
+    - name: Samba - share definition (validated with testparm)
+      ansible.builtin.blockinfile:
+        path: /etc/samba/smb.conf
+        marker: "# {mark} C6 c6share (Ansible)"
+        validate: testparm -s %s
+        block: |
+          [c6share]
+             comment = C6 lab test share
+             path = /srv/samba/c6share
+             browseable = yes
+             read only = yes
+             guest ok = yes
+      notify: Restart smbd
+      when: inventory_hostname == 'lnx-app01'
+
+    # ---------- Wazuh agent (pinned, no repo) ----------
+    - name: Wazuh - copy verified agent package
+      ansible.builtin.copy:
+        src: "{{ wazuh_agent_deb }}"
+        dest: /root/{{ wazuh_agent_deb | basename }}
+        mode: "0600"
+
+    - name: Wazuh - install agent {{ wazuh_agent_version }} and enroll as {{ inventory_hostname }}
+      ansible.builtin.apt:
+        deb: /root/{{ wazuh_agent_deb | basename }}
+      environment:
+        WAZUH_MANAGER: "{{ wazuh_manager }}"
+        WAZUH_AGENT_NAME: "{{ inventory_hostname }}"
+
+    - name: Wazuh - agent enabled and running
+      ansible.builtin.systemd_service:
+        name: wazuh-agent
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: Flush handlers before freezing packages
+      ansible.builtin.meta: flush_handlers
+
+    - name: Snap - hold automatic refreshes (second update channel; renew when < 30 days left)
+      ansible.builtin.shell: |
+        cur=$(snap get system refresh.hold 2>/dev/null || true)
+        if [ -n "$cur" ] && [ "$(date -d "$cur" +%s)" -gt "$(date -d '+30 days' +%s)" ]; then echo "kept $cur"; exit 0; fi
+        snap set system refresh.hold="$(date --date=+89days +%Y-%m-%dT%H:%M:%S%:z)"
+        echo "set $(snap get system refresh.hold)"
+      register: snaphold
+      changed_when: snaphold.stdout is search('^set')
+
+    # ---------- Freeze ----------
+    - name: Gather installed packages
+      ansible.builtin.package_facts:
+
+    - name: apt-mark hold service, ssh, sudo, kernel, wazuh-agent packages (installed ones only)
+      ansible.builtin.dpkg_selections:
+        name: "{{ item }}"
+        selection: hold
+      loop: "{{ (c6_hold + c6_hold_common) | select('in', ansible_facts.packages) | list }}"
+
+    - name: Report hold candidates that are NOT installed
+      ansible.builtin.debug:
+        msg: "not installed (not held): {{ (c6_hold + c6_hold_common) | reject('in', ansible_facts.packages) | list }}"
+
+    # ---------- Baseline manifest ----------
+    - name: Baseline - dpkg-query -W
+      ansible.builtin.command: dpkg-query -W
+      register: dpkgq
+      changed_when: false
+
+    - name: Baseline - save to build/manifests/<host>-baseline.txt on the controller
+      ansible.builtin.copy:
+        content: "{{ dpkgq.stdout }}\n"
+        dest: "{{ playbook_dir }}/../build/manifests/{{ inventory_hostname }}-baseline.txt"
+        mode: "0664"
+      delegate_to: localhost
+      become: false
+
+  handlers:
+    - name: Restart smbd
+      ansible.builtin.systemd_service:
+        name: smbd
+        state: restarted

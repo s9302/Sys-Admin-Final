@@ -1,0 +1,29 @@
+PASS ALLOW  DNS via lab-gw01 (dig @10.60.0.1 ubuntu.com)
+PASS ALLOW  Internet DNS direct (dig @1.1.1.1)
+PASS ALLOW  Internet HTTP 80 (archive.ubuntu.com)
+PASS ALLOW  Internet HTTPS 443 (packages.wazuh.com)
+PASS ALLOW  Wazuh manager 10.2.126.24:1514
+PASS ALLOW  Wazuh manager 10.2.126.24:1515
+PASS BLOCK  Wazuh dashboard 10.2.126.24:443
+PASS BLOCK  Proxmox UI 10.2.126.19:8006
+PASS BLOCK  Proxmox SSH 10.2.126.19:22
+PASS BLOCK  Home router 10.2.126.1:80
+PASS BLOCK  Home DNS direct 10.8.0.19:53
+PASS BLOCK  Claude VM 10.2.126.54:22
+PASS BLOCK  Ping home gateway 10.2.126.1
+PASS BLOCK  192.168.1.1:80 (RFC1918)
+PASS BLOCK  Tailscale 100.84.10.101:22 (CGNAT)
+PASS BLOCK  Internet SSH github.com:22 (not 80/443/53)
+PASS BLOCK  SSH to lab-gw01 from 10.60.0.250
+PASS ALLOW  SSH to lab-gw01 from real ansible-ctl01 (10.60.0.11)
+PASS ALLOW  Proxmox API 10.2.126.19:8006 from real ansible-ctl01
+PASS BLOCK  Proxmox SSH 10.2.126.19:22 from real ansible-ctl01
+PASS BLOCK  Wazuh dashboard :443 from real ansible-ctl01
+FAIL BLOCK  Wazuh indexer :9200 from real ansible-ctl01 (Phase 5; needs VM 140 proxy)
+PASS BLOCK  Wazuh indexer :9300 (transport) from real ansible-ctl01
+PASS BLOCK  Wazuh indexer :9200 from 10.60.0.250
+PASS ALLOW  NTP from lab-gw01 (10.60.0.1:123, synced server)
+PASS BLOCK  Internet NTP direct (pool.ntp.org:123)
+PASS ALLOW  DNAT home LAN -> 10.2.126.60:80 -> real lnx-web01
+PASS BLOCK  DNAT not on other ports (10.2.126.60:8080)
+RESULT: 27 passed, 1 failed

@@ -1,0 +1,165 @@
+
+PLAY [Rollback plan] ***********************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Resolve paths] ***********************************************************
+ok: [localhost]
+
+TASK [Pre-patch manifests must exist] ******************************************
+ok: [localhost] => (item=lnx-app01)
+
+PLAY [Rollback (package)] ******************************************************
+
+TASK [Start] *******************************************************************
+ok: [lnx-app01]
+
+TASK [Snapshot - Proxmox rollback to pre-patch-cyclerbtest1] *******************
+skipping: [lnx-app01]
+
+TASK [Snapshot - start the VM (no RAM state in the snapshot, so it is stopped after the rollback)] ***
+skipping: [lnx-app01]
+
+TASK [Snapshot - wait for SSH] *************************************************
+skipping: [lnx-app01]
+
+TASK [Package - current manifest] **********************************************
+ok: [lnx-app01]
+
+TASK [Package - plan] **********************************************************
+ok: [lnx-app01]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [lnx-app01] => 
+    msg: 'downgrade/reinstall 120: [''bind9-dnsutils=1:9.18.1-1ubuntu1'', ''bind9-host=1:9.18.1-1ubuntu1'',
+        ''bind9-libs=1:9.18.1-1ubuntu1'', ''busybox-initramfs=1:1.30.1-7ubuntu3'', ''busybox-static=1:1.30.1-7ubuntu3'',
+        ''curl=7.81.0-1'', ''dpkg=1.21.1ubuntu2'', ''fwupd-signed=1.44+1.2-3'', ''git=1:2.34.1-1ubuntu1'',
+        ''git-man=1:2.34.1-1ubuntu1'', ''grub-efi-amd64-bin=2.06-2ubuntu7'', ''grub-efi-amd64-signed=1.180+2.06-2ubuntu7'',
+        ''klibc-utils=2.0.10-4'', ''libarchive13=3.6.0-1ubuntu1'', ''libbrotli1=1.0.9-2build6'',
+        ''libc-bin=2.35-0ubuntu3'', ''libc6=2.35-0ubuntu3'', ''libcephfs2=17.1.0-0ubuntu3'',
+        ''libconfig-inifiles-perl=3.000003-1'', ''libcups2=2.4.1op1-1ubuntu4'', ''libcurl3-gnutls=7.81.0-1'',
+        ''libcurl4=7.81.0-1'', ''libdbi-perl=1.643-3build3'', ''libevent-core-2.1-7=2.1.12-stable-1build3'',
+        ''libexpat1=2.4.7-1'', ''libfcgi-bin=2.4.2-2build2'', ''libfcgi0ldbl=2.4.2-2build2'',
+        ''libfreetype6=2.11.1+dfsg-1build1'', ''libglib2.0-0=2.72.1-1'', ''libglib2.0-bin=2.72.1-1'',
+        ''libglib2.0-data=2.72.1-1'', ''libgssapi-krb5-2=1.19.2-2'', ''libgstreamer1.0-0=1.20.1-1'',
+        ''libjson-c5=0.15-2build4'', ''libk5crypto3=1.19.2-2'', ''libklibc=2.0.10-4'',
+        ''libkrb5-3=1.19.2-2'', ''libkrb5support0=1.19.2-2'', ''libksba8=1.6.0-2build1'',
+        ''libldap-2.5-0=2.5.11+dfsg-1~exp1ubuntu3'', ''libldap-common=2.5.11+dfsg-1~exp1ubuntu3'',
+        ''libldb2=2:2.4.2-0ubuntu1'', ''libmariadb3=1:10.6.7-2ubuntu1'', ''libncurses6=6.3-2'',
+        ''libncursesw6=6.3-2'', ''libnghttp2-14=1.43.0-1build3'', ''libnspr4=2:4.32-3build1'',
+        ''libnss3=2:3.68.2-0ubuntu1'', ''libpam-modules=1.4.0-11ubuntu2'', ''libpam-modules-bin=1.4.0-11ubuntu2'',
+        ''libpam-runtime=1.4.0-11ubuntu2'', ''libpam0g=1.4.0-11ubuntu2'', ''libpcre2-8-0=10.39-3build1'',
+        ''libperl5.34=5.34.0-3ubuntu1'', ''libpython3.10=3.10.4-3'', ''libpython3.10-minimal=3.10.4-3'',
+        ''libpython3.10-stdlib=3.10.4-3'', ''librados2=17.1.0-0ubuntu3'', ''libsqlite3-0=3.37.2-2'',
+        ''libssl3=3.0.2-0ubuntu1'', ''libtasn1-6=4.18.0-4build1'', ''libtinfo6=6.3-2'',
+        ''libwbclient0=2:4.15.5~dfsg-0ubuntu5'', ''libxml2=2.9.13+dfsg-1build1'', ''libxslt1.1=1.1.34-4build2'',
+        ''linux-headers-5.15.0-25=5.15.0-25.25'', ''linux-headers-5.15.0-25-generic=5.15.0-25.25'',
+        ''linux-headers-generic=5.15.0.25.27'', ''linux-headers-virtual=5.15.0.25.27'',
+        ''linux-image-5.15.0-25-generic=5.15.0-25.25'', ''linux-image-virtual=5.15.0.25.27'',
+        ''linux-modules-5.15.0-25-generic=5.15.0-25.25'', ''linux-virtual=5.15.0.25.27'',
+        ''locales=2.35-0ubuntu3'', ''mariadb-client-10.6=1:10.6.7-2ubuntu1'', ''mariadb-client-core-10.6=1:10.6.7-2ubuntu1'',
+        ''mariadb-common=1:10.6.7-2ubuntu1'', ''mariadb-server=1:10.6.7-2ubuntu1'', ''mariadb-server-10.6=1:10.6.7-2ubuntu1'',
+        ''mariadb-server-core-10.6=1:10.6.7-2ubuntu1'', ''ncurses-base=6.3-2'', ''ncurses-bin=6.3-2'',
+        ''ncurses-term=6.3-2'', ''needrestart=3.5-5ubuntu2'', ''open-vm-tools=2:11.3.5-1ubuntu4'',
+        ''openssh-client=1:8.9p1-3'', ''openssh-server=1:8.9p1-3'', ''openssh-sftp-server=1:8.9p1-3'',
+        ''openssl=3.0.2-0ubuntu1'', ''perl=5.34.0-3ubuntu1'', ''perl-base=5.34.0-3ubuntu1'',
+        ''perl-modules-5.34=5.34.0-3ubuntu1'', ''python3-jwt=2.3.0-1'', ''python3-ldb=2:2.4.2-0ubuntu1'',
+        ''python3-pkg-resources=59.6.0-1.2'', ''python3-samba=2:4.15.5~dfsg-0ubuntu5'',
+        ''python3-setuptools=59.6.0-1.2'', ''python3-twisted=22.1.0-2ubuntu2'', ''python3.10=3.10.4-3'',
+        ''python3.10-minimal=3.10.4-3'', ''qemu-guest-agent=1:6.2+dfsg-2ubuntu6'', ''rsync=3.2.3-8ubuntu3'',
+        ''rsyslog=8.2112.0-2ubuntu2'', ''samba=2:4.15.5~dfsg-0ubuntu5'', ''samba-common=2:4.15.5~dfsg-0ubuntu5'',
+        ''samba-common-bin=2:4.15.5~dfsg-0ubuntu5'', ''samba-dsdb-modules=2:4.15.5~dfsg-0ubuntu5'',
+        ''samba-libs=2:4.15.5~dfsg-0ubuntu5'', ''samba-vfs-modules=2:4.15.5~dfsg-0ubuntu5'',
+        ''shim-signed=1.51+15.4-0ubuntu9'', ''snapd=2.55.3+22.04'', ''sudo=1.9.9-1ubuntu2'',
+        ''ubuntu-advantage-tools=27.7~22.04.1'', ''vim=2:8.2.3995-1ubuntu2'', ''vim-common=2:8.2.3995-1ubuntu2'',
+        ''vim-runtime=2:8.2.3995-1ubuntu2'', ''vim-tiny=2:8.2.3995-1ubuntu2'', ''wget=1.21.2-2ubuntu1'',
+        ''xxd=2:8.2.3995-1ubuntu2'', ''zlib1g=1:1.2.11.dfsg-2ubuntu9'']; purge 6: [''linux-headers-5.15.0-202'',
+        ''linux-headers-5.15.0-202-generic'', ''linux-image-5.15.0-202-generic'', ''linux-modules-5.15.0-202-generic'',
+        ''ubuntu-pro-client'', ''ubuntu-pro-client-l10n'']'
+
+TASK [Package - release holds (the pre-patch holds are restored below)] ********
+changed: [lnx-app01]
+
+TASK [Package - downgrade / reinstall to the pre-patch versions] ***************
+changed: [lnx-app01]
+
+TASK [Package - allow removing the running kernel (it was added by the patch; the host reboots next)] ***
+changed: [lnx-app01]
+
+TASK [Package - purge what the patch added] ************************************
+changed: [lnx-app01]
+
+TASK [Package - reboot when the running kernel is not the pre-patch one, or a reboot is required] ***
+ok: [lnx-app01]
+
+TASK [Package - reboot] ********************************************************
+changed: [lnx-app01]
+
+TASK [Package - restore the pre-patch holds] ***********************************
+changed: [lnx-app01]
+
+TASK [Package - start the baseline services (a rollback restores service state too)] ***
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Verify - manifest after rollback] ****************************************
+ok: [lnx-app01]
+
+TASK [Verify - compare with the pre-patch manifest and holds] ******************
+ok: [lnx-app01]
+
+TASK [Verify - health checks] **************************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-app01
+
+TASK [Health (after-rollback-package) - services active] ***********************
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Health (after-rollback-package) - SQL query on c6lab.assets] *************
+ok: [lnx-app01]
+
+TASK [Health (after-rollback-package) - smbclient share list from ansible-ctl01] ***
+ok: [lnx-app01 -> localhost]
+
+TASK [Health (after-rollback-package) - HTTP via the WAN IP (published path)] ***
+skipping: [lnx-app01]
+
+TASK [Health (after-rollback-package) - collect] *******************************
+ok: [lnx-app01]
+
+TASK [Health (after-rollback-package) - result] ********************************
+ok: [lnx-app01]
+
+TASK [Health (after-rollback-package) - report] ********************************
+ok: [lnx-app01] => 
+    msg:
+    - 'service ssh: True'
+    - 'service mariadb: True'
+    - 'service smbd: True'
+    - 'service wazuh-agent: True'
+    - 'SQL SELECT COUNT(*) FROM c6lab.assets = 5: True'
+    - 'smbclient -L //10.60.0.21 lists c6share: True'
+
+TASK [Result] ******************************************************************
+ok: [lnx-app01]
+
+TASK [Result - write] **********************************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [lnx-app01] => 
+    msg: 'package rollback of lnx-app01: 319 s, manifest identical True, holds identical
+        True, health True'
+
+TASK [Fail if the host is not back to its pre-patch state] *********************
+skipping: [lnx-app01]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=24   changed=7    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

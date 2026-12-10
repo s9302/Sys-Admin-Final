@@ -1,0 +1,25 @@
+{
+    "approver": "Spencer Smith (rollback test 2026-11-20)",
+    "apps": [
+        "7zip",
+        "putty",
+        "firefox"
+    ],
+    "cycle": "rbtestw1",
+    "findings_csv": "evidence/cycle2/pre/findings-ranked.csv",
+    "findings_in_scope": 3773,
+    "os_updates": true,
+    "packages_in_scope": [
+        "7-Zip 23.01 (x64 edition)",
+        "Microsoft Windows Server 2022 Standard Evaluation 10.0.20348.587",
+        "Mozilla Firefox ESR (x64 en-US)",
+        "PuTTY release 0.80 (64-bit)"
+    ],
+    "playbook": "playbooks/patch-windows.yml",
+    "run_id": "20261120T174103Z",
+    "scope": "p1p2",
+    "snapshot": "pre-patch-cyclerbtestw1",
+    "started": "2026-11-20T17:41:06Z",
+    "status": "incomplete - the playbook stopped before the end (see steps)",
+    "steps": []
+}

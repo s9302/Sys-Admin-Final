@@ -1,0 +1,9 @@
+host: lnx-app01
+packages requested: ['ghostscript', 'imagemagick']
+changed: False
+installed:
+ghostscript	9.55.0~dfsg1-0ubuntu5
+imagemagick	8:6.9.11.60+dfsg-1.3build2
+libgs9:amd64	9.55.0~dfsg1-0ubuntu5
+libmagickcore-6.q16-6:amd64	8:6.9.11.60+dfsg-1.3build2
+health after ok=True

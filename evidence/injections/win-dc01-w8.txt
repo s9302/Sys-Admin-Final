@@ -1,0 +1,7 @@
+host: win-dc01
+installer: winrar-x64-622.exe
+signature: Valid | CN=win.rar GmbH, O=win.rar GmbH, L=Berlin, S=Berlin, C=DE | B3DF816A17A25557316D181DDB9F46254D6D8CA0 | BC6440121C023A5068C558BEE72EAE5C2B2EEA1580C95EF7FBA354780C689F7F
+changed: False
+installed: ['WinRAR 6.22 (64-bit)|6.22.0']
+new services/tasks: []
+dc health after ok=True

@@ -1,0 +1,9 @@
+<?php /* C6 lab test page - {{ inventory_hostname }} - deliberately outdated stack (managed by Ansible) */ ?>
+<!DOCTYPE html>
+<html><head><title>C6 lab - {{ inventory_hostname }}</title></head>
+<body>
+<h1>C6 lab &ndash; {{ inventory_hostname }}</h1>
+<p>Host: <?= htmlspecialchars(gethostname()) ?></p>
+<p>PHP <?= PHP_VERSION ?> on <?= htmlspecialchars($_SERVER['SERVER_SOFTWARE'] ?? 'unknown') ?></p>
+<p>Server time: <?= date('c') ?></p>
+</body></html>

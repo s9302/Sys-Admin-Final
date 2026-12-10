@@ -1,0 +1,20 @@
+{
+    "alert_check": false,
+    "cycle": "2-e1",
+    "findings_csv": "",
+    "finished": "2026-11-24T02:00:57Z",
+    "hosts": [
+        "lnx-web01"
+    ],
+    "patch_hosts": [
+        "lnx-web01"
+    ],
+    "playbook": "playbooks/emergency-snap-remove.yml",
+    "run_id": "20261124T020030Z",
+    "scope": "snap-remove lxd,core20,snapd",
+    "snapshot": "pre-emerg-snaps1",
+    "soak_minutes": 0,
+    "started": "2026-11-24T02:00:30Z",
+    "status": "completed",
+    "test_hook": ""
+}

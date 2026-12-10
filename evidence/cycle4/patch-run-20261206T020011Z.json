@@ -1,0 +1,444 @@
+{
+    "alert_check": true,
+    "cycle": "4",
+    "findings_csv": "evidence/cycle4/pre/findings-ranked-nokernel.csv",
+    "finished": "2026-12-06T03:02:42Z",
+    "hosts": {
+        "lnx-app01": {
+            "added": [],
+            "alert_check": {
+                "error": "",
+                "output": "{\n \"agent\": \"011\",\n \"min_level\": 10,\n \"since\": \"2026-12-06T02:01:18Z\",\n \"until\": \"now\",\n \"shards\": 111,\n \"alerts\": 0,\n \"first\": []\n}",
+                "rc": 0,
+                "result": "pass: no alerts"
+            },
+            "apt_targets": [
+                "git",
+                "git-man",
+                "imagemagick",
+                "imagemagick-6-common",
+                "imagemagick-6.q16",
+                "libaom3",
+                "libdbi-perl",
+                "libde265-0",
+                "libevent-core-2.1-7",
+                "libgpgme11",
+                "libheif1",
+                "libicu70",
+                "libmagickcore-6.q16-6",
+                "libmagickwand-6.q16-6",
+                "libsasl2-2",
+                "libsasl2-modules",
+                "libsasl2-modules-db",
+                "libslang2",
+                "libssl3",
+                "openssl",
+                "python3-gpg",
+                "rsync",
+                "rsyslog"
+            ],
+            "canary": true,
+            "findings_in_scope": 663,
+            "finished": "2026-12-06T03:01:31Z",
+            "health": [
+                {
+                    "at": "2026-12-06T02:01:18Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                },
+                {
+                    "at": "2026-12-06T03:01:22Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-soak",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "git",
+                "git-man",
+                "imagemagick",
+                "imagemagick-6-common",
+                "imagemagick-6.q16",
+                "libaom3",
+                "libdbi-perl",
+                "libde265-0",
+                "libevent-core-2.1-7",
+                "libgpgme11",
+                "libheif1",
+                "libicu70",
+                "libmagickcore-6.q16-6",
+                "libmagickwand-6.q16-6",
+                "libsasl2-2",
+                "libsasl2-modules",
+                "libsasl2-modules-db",
+                "libslang2",
+                "libssl3",
+                "openssl",
+                "python3-gpg",
+                "rsync",
+                "rsyslog"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 15,
+            "soak": {
+                "end": "2026-12-06T03:01:22Z",
+                "minutes": 60,
+                "start": "2026-12-06T02:01:18Z"
+            },
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-06T02:00:21Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "1:2.34.1-1ubuntu1.18",
+                    "package": "git",
+                    "to": "1:2.34.1-1ubuntu1.20"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1.18",
+                    "package": "git-man",
+                    "to": "1:2.34.1-1ubuntu1.20"
+                },
+                {
+                    "from": "1.643-3ubuntu0.4",
+                    "package": "libdbi-perl",
+                    "to": "1.643-3ubuntu0.5"
+                },
+                {
+                    "from": "2.1.12-stable-1ubuntu0.2",
+                    "package": "libevent-core-2.1-7",
+                    "to": "2.1.12-stable-1ubuntu0.3"
+                },
+                {
+                    "from": "1.16.0-1.2ubuntu4",
+                    "package": "libgpgme11",
+                    "to": "1.16.0-1.2ubuntu4.3"
+                },
+                {
+                    "from": "70.1-2",
+                    "package": "libicu70",
+                    "to": "70.1-2ubuntu1.1"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-2",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-modules",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-modules-db",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.3.2-5build4",
+                    "package": "libslang2",
+                    "to": "2.3.2-5ubuntu0.1"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1.30",
+                    "package": "libssl3",
+                    "to": "3.0.2-0ubuntu1.31"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1.30",
+                    "package": "openssl",
+                    "to": "3.0.2-0ubuntu1.31"
+                },
+                {
+                    "from": "1.16.0-1.2ubuntu4",
+                    "package": "python3-gpg",
+                    "to": "1.16.0-1.2ubuntu4.3"
+                },
+                {
+                    "from": "3.2.7-0ubuntu0.22.04.7",
+                    "package": "rsync",
+                    "to": "3.2.8-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "8.2112.0-2ubuntu2.5",
+                    "package": "rsyslog",
+                    "to": "8.2112.0-2ubuntu2.7"
+                }
+            ]
+        },
+        "lnx-web01": {
+            "added": [],
+            "apt_targets": [
+                "git",
+                "git-man",
+                "libevent-core-2.1-7",
+                "libgpgme11",
+                "libicu70",
+                "libsasl2-2",
+                "libsasl2-modules",
+                "libsasl2-modules-db",
+                "libslang2",
+                "libssl3",
+                "openssl",
+                "rsync",
+                "rsyslog"
+            ],
+            "canary": false,
+            "findings_in_scope": 60,
+            "finished": "2026-12-06T03:02:33Z",
+            "health": [
+                {
+                    "at": "2026-12-06T03:02:26Z",
+                    "checks": [
+                        {
+                            "check": "service apache2",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "GET http://10.2.126.60/ = 200 with expected page",
+                            "detail": "status 200 OK (249 bytes)",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "libapache2-mod-php",
+                "libapache2-mod-php8.1",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "php",
+                "php-common",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "git",
+                "git-man",
+                "libevent-core-2.1-7",
+                "libgpgme11",
+                "libicu70",
+                "libsasl2-2",
+                "libsasl2-modules",
+                "libsasl2-modules-db",
+                "libslang2",
+                "libssl3",
+                "openssl",
+                "rsync",
+                "rsyslog"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 13,
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-06T03:01:33Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "1:2.34.1-1ubuntu1.18",
+                    "package": "git",
+                    "to": "1:2.34.1-1ubuntu1.20"
+                },
+                {
+                    "from": "1:2.34.1-1ubuntu1.18",
+                    "package": "git-man",
+                    "to": "1:2.34.1-1ubuntu1.20"
+                },
+                {
+                    "from": "2.1.12-stable-1ubuntu0.2",
+                    "package": "libevent-core-2.1-7",
+                    "to": "2.1.12-stable-1ubuntu0.3"
+                },
+                {
+                    "from": "1.16.0-1.2ubuntu4",
+                    "package": "libgpgme11",
+                    "to": "1.16.0-1.2ubuntu4.3"
+                },
+                {
+                    "from": "70.1-2",
+                    "package": "libicu70",
+                    "to": "70.1-2ubuntu1.1"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-2",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-modules",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.1.27+dfsg2-3ubuntu1",
+                    "package": "libsasl2-modules-db",
+                    "to": "2.1.27+dfsg2-3ubuntu1.4"
+                },
+                {
+                    "from": "2.3.2-5build4",
+                    "package": "libslang2",
+                    "to": "2.3.2-5ubuntu0.1"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1.30",
+                    "package": "libssl3",
+                    "to": "3.0.2-0ubuntu1.31"
+                },
+                {
+                    "from": "3.0.2-0ubuntu1.30",
+                    "package": "openssl",
+                    "to": "3.0.2-0ubuntu1.31"
+                },
+                {
+                    "from": "3.2.7-0ubuntu0.22.04.7",
+                    "package": "rsync",
+                    "to": "3.2.8-0ubuntu0.22.04.1"
+                },
+                {
+                    "from": "8.2112.0-2ubuntu2.5",
+                    "package": "rsyslog",
+                    "to": "8.2112.0-2ubuntu2.7"
+                }
+            ]
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01",
+        "lnx-web01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261206T020011Z",
+    "scope": "all",
+    "snapshot": "pre-patch-cycle4",
+    "soak_minutes": 60,
+    "started": "2026-12-06T02:00:13Z",
+    "status": "completed",
+    "test_hook": ""
+}

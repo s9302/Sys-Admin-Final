@@ -1,0 +1,80 @@
+{
+    "host": "win-dc01",
+    "platform": "windows",
+    "collected_at": "2026-12-06T07:09:26Z",
+    "method": "winrm https C6\\svc-ansible, Get-HotFix + Uninstall registry (64-bit and WOW6432Node)",
+    "product_name": "Windows Server 2022 Standard Evaluation",
+    "edition": "ServerStandardEval",
+    "display_version": "21H2",
+    "build": "20348.5870",
+    "last_boot": "2026-11-24T03:32:16Z",
+    "wazuh_syscollector_last_scan": "",
+    "reboot_pending": false,
+    "hotfixes": [
+        {
+            "id": "KB5127687",
+            "description": "Update",
+            "installed_on": "2026-11-22"
+        },
+        {
+            "id": "KB5131089",
+            "description": "Security Update",
+            "installed_on": "2026-11-22"
+        },
+        {
+            "id": "KB5131090",
+            "description": "Security Update",
+            "installed_on": "2026-11-22"
+        }
+    ],
+    "programs": [
+        {
+            "name": "7-Zip 26.06 (x64 edition)",
+            "version": "26.06.00.0",
+            "publisher": "Igor Pavlov",
+            "install_date": "20261121",
+            "hive": "HKLM64",
+            "key": "{23170F69-40C1-2702-2606-000001000000}"
+        },
+        {
+            "name": "Microsoft Edge",
+            "version": "156.0.4314.58",
+            "publisher": "Microsoft Corporation",
+            "install_date": "20261103",
+            "hive": "HKLM32",
+            "key": "Microsoft Edge"
+        },
+        {
+            "name": "Mozilla Firefox ESR (x64 en-US)",
+            "version": "153.7.0",
+            "publisher": "Mozilla",
+            "install_date": "",
+            "hive": "HKLM64",
+            "key": "Mozilla Firefox"
+        },
+        {
+            "name": "PuTTY release 0.85 (64-bit)",
+            "version": "0.85.0.0",
+            "publisher": "Simon Tatham",
+            "install_date": "20261121",
+            "hive": "HKLM64",
+            "key": "{3B0346D3-155D-43E5-9561-B9BE51CF2EB6}"
+        },
+        {
+            "name": "Wazuh Agent",
+            "version": "4.14.9",
+            "publisher": "Wazuh, Inc.",
+            "install_date": "20261103",
+            "hive": "HKLM32",
+            "key": "{54DE045A-C29C-4C5A-83FC-DF64C81852E7}"
+        },
+        {
+            "name": "WinRAR 7.23 (64-bit)",
+            "version": "7.23.0",
+            "publisher": "win.rar GmbH",
+            "install_date": "",
+            "hive": "HKLM64",
+            "key": "WinRAR archiver"
+        }
+    ]
+}

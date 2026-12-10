@@ -1,0 +1,470 @@
+{
+    "alert_check": true,
+    "cycle": "3-e1",
+    "findings_csv": "evidence/cycle3-e1/pre/findings-ranked-3e1.csv",
+    "finished": "2026-11-30T22:06:55Z",
+    "hosts": {
+        "lnx-app01": {
+            "added": [],
+            "alert_check": {
+                "error": "",
+                "output": "{\n \"agent\": \"011\",\n \"min_level\": 10,\n \"since\": \"2026-11-30T21:50:22Z\",\n \"until\": \"now\",\n \"shards\": 93,\n \"alerts\": 0,\n \"first\": []\n}",
+                "rc": 0,
+                "result": "pass: no alerts"
+            },
+            "apt_targets": [
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "libbinutils",
+                "libctf-nobfd0",
+                "libctf0",
+                "libexpat1",
+                "libgssapi-krb5-2",
+                "libk5crypto3",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libpcap0.8",
+                "libtiff5",
+                "python3-oauthlib"
+            ],
+            "canary": true,
+            "findings_in_scope": 500,
+            "finished": "2026-11-30T22:05:35Z",
+            "health": [
+                {
+                    "at": "2026-11-30T21:50:22Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                },
+                {
+                    "at": "2026-11-30T22:05:26Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-soak",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "libbinutils",
+                "libctf-nobfd0",
+                "libctf0",
+                "libexpat1",
+                "libgssapi-krb5-2",
+                "libk5crypto3",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libpcap0.8",
+                "libtiff5",
+                "python3-oauthlib"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 14,
+            "soak": {
+                "end": "2026-11-30T22:05:26Z",
+                "minutes": 15,
+                "start": "2026-11-30T21:50:22Z"
+            },
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-11-30T21:49:34Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils-common",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "binutils-x86-64-linux-gnu",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libbinutils",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libctf-nobfd0",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-3ubuntu1",
+                    "package": "libctf0",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.4.7-1ubuntu0.9",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.10"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libgssapi-krb5-2",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libk5crypto3",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libkrb5-3",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libkrb5support0",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.10.1-4build1",
+                    "package": "libpcap0.8",
+                    "to": "1.10.1-4ubuntu1.22.04.3"
+                },
+                {
+                    "from": "4.3.0-6",
+                    "package": "libtiff5",
+                    "to": "4.3.0-6ubuntu0.14"
+                },
+                {
+                    "from": "3.2.0-1",
+                    "package": "python3-oauthlib",
+                    "to": "3.2.0-1ubuntu0.2"
+                }
+            ]
+        },
+        "lnx-web01": {
+            "added": [],
+            "apt_targets": [
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "libapache2-mod-php8.1",
+                "libbinutils",
+                "libctf-nobfd0",
+                "libctf0",
+                "libexpat1",
+                "libgssapi-krb5-2",
+                "libk5crypto3",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libpcap0.8",
+                "libtiff5",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "python3-oauthlib"
+            ],
+            "canary": false,
+            "findings_in_scope": 91,
+            "finished": "2026-11-30T22:06:46Z",
+            "health": [
+                {
+                    "at": "2026-11-30T22:06:39Z",
+                    "checks": [
+                        {
+                            "check": "service apache2",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "GET http://10.2.126.60/ = 200 with expected page",
+                            "detail": "status 200 OK (249 bytes)",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "apache2",
+                "apache2-bin",
+                "apache2-data",
+                "apache2-utils",
+                "libapache2-mod-php",
+                "libapache2-mod-php8.1",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "php",
+                "php-common",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "binutils",
+                "binutils-common",
+                "binutils-x86-64-linux-gnu",
+                "libapache2-mod-php8.1",
+                "libbinutils",
+                "libctf-nobfd0",
+                "libctf0",
+                "libexpat1",
+                "libgssapi-krb5-2",
+                "libk5crypto3",
+                "libkrb5-3",
+                "libkrb5support0",
+                "libpcap0.8",
+                "libtiff5",
+                "php8.1",
+                "php8.1-cli",
+                "php8.1-common",
+                "php8.1-opcache",
+                "php8.1-readline",
+                "python3-oauthlib"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 20,
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-11-30T22:05:36Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "binutils",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "binutils-common",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "binutils-x86-64-linux-gnu",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "libapache2-mod-php8.1",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "libbinutils",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "libctf-nobfd0",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.38-4ubuntu2.12",
+                    "package": "libctf0",
+                    "to": "2.38-4ubuntu2.14"
+                },
+                {
+                    "from": "2.4.7-1ubuntu0.9",
+                    "package": "libexpat1",
+                    "to": "2.4.7-1ubuntu0.10"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libgssapi-krb5-2",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libk5crypto3",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libkrb5-3",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.19.2-2ubuntu0.10",
+                    "package": "libkrb5support0",
+                    "to": "1.19.2-2ubuntu0.12"
+                },
+                {
+                    "from": "1.10.1-4ubuntu1.22.04.2",
+                    "package": "libpcap0.8",
+                    "to": "1.10.1-4ubuntu1.22.04.3"
+                },
+                {
+                    "from": "4.3.0-6ubuntu0.13",
+                    "package": "libtiff5",
+                    "to": "4.3.0-6ubuntu0.14"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "php8.1",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "php8.1-cli",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "php8.1-common",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "php8.1-opcache",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "8.1.2-1ubuntu2.28",
+                    "package": "php8.1-readline",
+                    "to": "8.1.2-1ubuntu2.29"
+                },
+                {
+                    "from": "3.2.0-1ubuntu0.1",
+                    "package": "python3-oauthlib",
+                    "to": "3.2.0-1ubuntu0.2"
+                }
+            ]
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01",
+        "lnx-web01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261130T214923Z",
+    "scope": "all",
+    "snapshot": "pre-patch-cycle3-e1",
+    "soak_minutes": 15,
+    "started": "2026-11-30T21:49:25Z",
+    "status": "completed",
+    "test_hook": ""
+}

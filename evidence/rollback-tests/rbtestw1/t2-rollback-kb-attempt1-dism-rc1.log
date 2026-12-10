@@ -1,0 +1,93 @@
+
+PLAY [Rollback win-dc01] *******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Start] *******************************************************************
+ok: [win-dc01]
+
+TASK [App - stage the previous installers] *************************************
+skipping: [win-dc01]
+
+TASK [App - uninstall the current version] *************************************
+skipping: [win-dc01]
+
+TASK [App - install the previous version] **************************************
+skipping: [win-dc01]
+
+TASK [App - Firefox distribution folder (a reinstall does not create it)] ******
+skipping: [win-dc01]
+
+TASK [App - Firefox update policy back in place] *******************************
+skipping: [win-dc01]
+
+TASK [App - installed version now (exactly one entry, the previous version)] ***
+skipping: [win-dc01]
+
+TASK [App - result] ************************************************************
+skipping: [win-dc01]
+
+TASK [KB - the patch run's DISM list] ******************************************
+ok: [win-dc01]
+
+TASK [KB - packages now] *******************************************************
+ok: [win-dc01]
+
+TASK [KB - plan (RollupFix packages installed by the patch run, newest first)] ***
+ok: [win-dc01]
+
+TASK [KB - nothing to remove is an error (wrong cycle, or already rolled back)] ***
+ok: [win-dc01]
+
+TASK [KB - DISM /Remove-Package (no restart yet)] ******************************
+[ERROR]: Task failed: Module failed: A 'failed_when' expression evaluated to 'True'.
+Origin: /opt/c6/playbooks/rollback-windows.yml:161:7
+
+159       when: mode == 'kb'
+160
+161     - name: KB - DISM /Remove-Package (no restart yet)
+          ^ column 7
+
+failed: [win-dc01] (item=Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5870.1.20) => 
+    ansible_loop_var: item
+    changed: true
+    cmd: dism.exe /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5870.1.20
+        /Quiet /NoRestart /English
+    delta: '0:13:52.997831'
+    end: '2026-11-20 20:03:49.732416'
+    failed_when_result: true
+    failed_when_suppressed_exception: (traceback unavailable)
+    item: Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5870.1.20
+    msg: non-zero return code
+    rc: 1
+    start: '2026-11-20 19:49:56.734585'
+    stderr: ''
+    stderr_lines: <omitted>
+    stdout: ''
+    stdout_lines: <omitted>
+failed: [win-dc01] (item=Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5622.1.23) => 
+    ansible_loop_var: item
+    changed: true
+    cmd: dism.exe /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5622.1.23
+        /Quiet /NoRestart /English
+    delta: '0:01:47.760413'
+    end: '2026-11-20 20:05:42.727823'
+    failed_when_result: true
+    failed_when_suppressed_exception: (traceback unavailable)
+    item: Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5622.1.23
+    msg: non-zero return code
+    rc: 1
+    start: '2026-11-20 20:03:54.967410'
+    stderr: ''
+    stderr_lines: <omitted>
+    stdout: |4-
+
+        Error: 1168
+
+        Element not found.
+    stdout_lines: <omitted>
+
+PLAY RECAP *********************************************************************
+win-dc01                   : ok=6    changed=0    unreachable=0    failed=1    skipped=7    rescued=0    ignored=0   
+

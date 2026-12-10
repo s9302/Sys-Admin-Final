@@ -1,0 +1,9 @@
+# ansible-ctl01 network-config (cloud-init v2) - lab only (vmbr60)
+version: 2
+ethernets:
+  eth0:
+    match: {macaddress: "bc:24:11:c6:06:11"}
+    set-name: eth0
+    addresses: [10.60.0.11/24]
+    routes: [{to: default, via: 10.60.0.1}]
+    nameservers: {addresses: [10.60.0.1], search: [c6.lab]}

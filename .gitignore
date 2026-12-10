@@ -1,0 +1,11 @@
+*.retry
+__pycache__/
+*.pyc
+.vault-pass*
+vault-pass*
+*.secret
+*.key
+id_ed25519
+!build/keys/*.pub
+.secrets/
+.pytest_cache/

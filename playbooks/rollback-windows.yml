@@ -1,0 +1,274 @@
+# W6: roll win-dc01 back after a patch run of cycle <N>.
+#
+#   ansible-playbook playbooks/rollback-windows.yml -e cycle=2 -e mode=app -e app=7zip      # or app=7zip,firefox
+#   ansible-playbook playbooks/rollback-windows.yml -e cycle=2 -e mode=kb
+#   ansible-playbook playbooks/rollback-windows.yml -e cycle=2 -e mode=snapshot
+#   ... -e evidence_dir=...     # where the patch run's DISM list is (default evidence/cycle<N>)
+#
+# mode=app     : uninstall the current version (every MSI product of the app, plus Firefox's own uninstaller if
+#                firefox.exe is still there), install the previous verified MSI (the Phase 4 baseline version),
+#                keep the self-updaters off, verify the version.
+# mode=kb      : remove the cumulative update the patch run installed. Combined SSU+LCU packages cannot be removed
+#                with wusa /uninstall: the active (state Installed) Package_for_RollupFix that is not in the patch run's
+#                win-dc01-dism-pre-*.txt is removed with DISM /Remove-Package, then the host reboots. Windows falls back
+#                to the previous cumulative update still in the store: the pre-patch one if the run installed one LCU,
+#                the intermediate one if it installed two (2026-11-20 test: 5870 removed -> 5622). Older, superseded
+#                RollupFix packages cannot be removed (DISM error 1168). The servicing stack stays (not removable).
+#                DISM's exit code is not trusted (it returned 1 for a removal it had staged): the package state is.
+#                A removal already staged (package gone, reboot pending) is finished by the reboot.
+# mode=snapshot: Proxmox rollback to pre-patch-cycle<N> (offline snapshot, no RAM), start, wait for WinRM.
+#                win-dc01 is the only DC, so there is no USN rollback risk.
+# Every mode ends with the DC health checks and writes <evidence_dir>/rollback-<mode>-win-dc01-<time>.json.
+- name: Rollback win-dc01
+  hosts: win-dc01
+  gather_facts: false
+  vars:
+    art: /opt/c6-artifacts/windows
+    stage: C:\c6\installers
+    old_apps:
+      7zip:    { match: '^7-Zip ',              file: 7z2301-x64.msi,                 version: "23.01",  args: "" }
+      putty:   { match: '^PuTTY release',       file: putty-64bit-0.80-installer.msi, version: "0.80",   args: "" }
+      firefox: { match: '^Mozilla Firefox ESR', file: "Firefox Setup 115.0esr.msi",   version: "115.0",  args: "INSTALL_MAINTENANCE_SERVICE=false TASKBAR_SHORTCUT=false" }
+    pve_api: &pve_api
+      api_host: "{{ proxmox_api_host }}"
+      api_user: "{{ proxmox_api_user }}"
+      api_token_id: "{{ proxmox_api_token_id }}"
+      api_token_secret: "{{ proxmox_api_token_secret }}"
+      validate_certs: "{{ proxmox_validate_certs }}"
+      ca_path: "{{ proxmox_ca_path }}"
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - cycle is defined and cycle | string is match('^[A-Za-z0-9_-]{1,20}$')
+          - mode is defined and mode in ['app', 'kb', 'snapshot']
+          - mode != 'app' or (app is defined and (app.split(',') | reject('in', old_apps) | list | length == 0))
+        fail_msg: "need -e cycle=<N> -e mode=app|kb|snapshot (app: -e app=7zip,putty,firefox)"
+        quiet: true
+
+    - name: Start
+      ansible.builtin.set_fact:
+        c6_root: "{{ playbook_dir | dirname }}"
+        ev_dir: "{{ evidence_dir if evidence_dir is defined else 'evidence/cycle' ~ cycle }}"
+        t_start: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+        t_start_epoch: "{{ now(utc=true).timestamp() | int }}"
+        detail: {}
+
+    # ---------------- app mode ----------------
+    - name: App - stage the previous installers
+      ansible.windows.win_copy:
+        src: "{{ art }}/{{ old_apps[item].file }}"
+        dest: "{{ stage }}\\{{ old_apps[item].file }}"
+      loop: "{{ app.split(',') }}"
+      when: mode == 'app'
+
+    - name: App - uninstall the current version
+      ansible.windows.win_powershell:
+        script: |
+          param($match)
+          $out = @()
+          $keys = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+                  Where-Object { $_.DisplayName -match $match }
+          foreach ($k in $keys) {
+            if ($k.PSChildName -match '^\{[0-9A-F-]+\}$') {
+              $p = Start-Process msiexec.exe -ArgumentList "/x $($k.PSChildName) /qn /norestart" -Wait -PassThru
+              $out += "msiexec /x $($k.PSChildName) ($($k.DisplayName) $($k.DisplayVersion)) rc=$($p.ExitCode)"
+            }
+          }
+          $helper = 'C:\Program Files\Mozilla Firefox\uninstall\helper.exe'
+          if ($match -like '*Firefox*' -and (Test-Path 'C:\Program Files\Mozilla Firefox\firefox.exe') -and (Test-Path $helper)) {
+            $p = Start-Process $helper -ArgumentList '/S' -Wait -PassThru
+            Start-Sleep 10
+            $out += "firefox helper.exe /S rc=$($p.ExitCode)"
+          }
+          $Ansible.Changed = $out.Count -gt 0
+          $out
+        parameters: { match: "{{ old_apps[item].match }}" }
+      loop: "{{ app.split(',') }}"
+      register: app_removed
+      when: mode == 'app'
+
+    - name: App - install the previous version
+      ansible.windows.win_package:
+        path: "{{ stage }}\\{{ old_apps[item].file }}"
+        arguments: "{{ old_apps[item].args }}"
+        state: present
+      loop: "{{ app.split(',') }}"
+      when: mode == 'app'
+
+    - name: App - Firefox distribution folder (a reinstall does not create it)
+      ansible.windows.win_file:
+        path: C:\Program Files\Mozilla Firefox\distribution
+        state: directory
+      when: mode == 'app' and 'firefox' in app.split(',')
+
+    - name: App - Firefox update policy back in place
+      ansible.windows.win_copy:
+        dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+        content: "{{ {'policies': {'DisableAppUpdate': true}} | to_nice_json }}"
+      when: mode == 'app' and 'firefox' in app.split(',')
+
+    - name: App - installed version now (exactly one entry, the previous version)
+      ansible.windows.win_powershell:
+        script: |
+          param($match)
+          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+            Where-Object { $_.DisplayName -match $match } | ForEach-Object { "$($_.DisplayName)|$($_.DisplayVersion)" }
+        parameters: { match: "{{ old_apps[item].match }}" }
+      loop: "{{ app.split(',') }}"
+      register: app_now
+      changed_when: false
+      failed_when: >-
+        app_now.output | length != 1
+        or not (app_now.output[0].split('|')[1] is match('^' ~ (old_apps[item].version | regex_escape) ~ '(\\.0+)*$'))
+      when: mode == 'app'
+
+    - name: App - result
+      ansible.builtin.set_fact:
+        detail: "{{ {'removed': app_removed.results | map(attribute='output') | list, 'now': app_now.results | map(attribute='output') | list} }}"
+      when: mode == 'app'
+
+    # ---------------- kb mode ----------------
+    - name: KB - the patch run's DISM list
+      ansible.builtin.set_fact:
+        dism_pre_file: "{{ lookup('ansible.builtin.fileglob', c6_root ~ '/' ~ ev_dir ~ '/win-dc01-dism-pre-*.txt', wantlist=True) | sort | last }}"
+      when: mode == 'kb'
+
+    - name: KB - packages now
+      ansible.windows.win_shell: |
+        $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        "# build $($cv.CurrentBuild).$($cv.UBR)"
+        dism.exe /Online /Get-Packages /Format:Table /English | Select-String -Pattern 'Package_for' | ForEach-Object { $_.Line.Trim() }
+      register: dism_now
+      changed_when: false
+      when: mode == 'kb'
+
+    - name: KB - plan (the active RollupFix the patch run installed; fallback build = next newest RollupFix)
+      ansible.builtin.set_fact:
+        kb_pre_build: "{{ pre_lines[0] | regex_replace('^# build ', '') | trim }}"
+        kb_remove: "{{ rollups | selectattr('state', 'equalto', 'Installed') | rejectattr('name', 'in', pre_names) | map(attribute='name') | list }}"
+        kb_staged: "{{ rollups | selectattr('state', 'equalto', 'Install Pending') | map(attribute='name') | list }}"
+        kb_expect_build: >-
+          {%- set best = namespace(v=[0, 0], s='') -%}
+          {%- for r in rollups if r.state != 'Installed' -%}
+            {%- set m = r.name | regex_search('~~(\\d+)\\.(\\d+)\\.', '\\1', '\\2') -%}
+            {%- if m and [m[0] | int, m[1] | int] > best.v -%}
+              {%- set best.v = [m[0] | int, m[1] | int] -%}{%- set best.s = m[0] ~ '.' ~ m[1] -%}
+            {%- endif -%}
+          {%- endfor -%}{{ best.s }}
+      vars:
+        pre_lines: "{{ lookup('ansible.builtin.file', dism_pre_file).split('\n') }}"
+        pre_names: "{{ pre_lines | select('match', '^Package_for') | map('regex_replace', '\\s*\\|.*$', '') | map('trim') | list }}"
+        rollups: >-
+          {%- set out = [] -%}
+          {%- for l in dism_now.stdout_lines | select('match', '^Package_for_RollupFix') -%}
+            {%- set f = l.split('|') | map('trim') | list -%}
+            {%- set _ = out.append({'name': f[0], 'state': f[1] if f | length > 1 else ''}) -%}
+          {%- endfor -%}{{ out }}
+      when: mode == 'kb'
+
+    - name: KB - nothing to remove and nothing staged is an error (wrong cycle, or already rolled back)
+      ansible.builtin.assert:
+        that: kb_remove | length > 0 or kb_staged | length > 0
+        fail_msg: "no active RollupFix newer than {{ dism_pre_file | basename }} and no staged removal"
+        quiet: true
+      when: mode == 'kb'
+
+    - name: KB - DISM /Remove-Package (no restart yet)
+      ansible.windows.win_shell: dism.exe /Online /Remove-Package /PackageName:{{ item }} /Quiet /NoRestart /English
+      register: dism_rm
+      failed_when: false
+      loop: "{{ kb_remove }}"
+      when: mode == 'kb'
+
+    - name: KB - the package must no longer be Installed (DISM exit codes are not reliable)
+      ansible.windows.win_shell: dism.exe /Online /Get-Packages /Format:Table /English | Select-String -SimpleMatch '{{ item }}' | ForEach-Object { $_.Line }
+      register: dism_chk
+      changed_when: false
+      failed_when: dism_chk.stdout is search('\\|\\s*Installed\\s*\\|')
+      loop: "{{ kb_remove }}"
+      when: mode == 'kb'
+
+    - name: KB - reboot to finish the removal
+      ansible.windows.win_reboot:
+        reboot_timeout: 3600
+        post_reboot_delay: 60
+      when: mode == 'kb'
+
+    - name: KB - build now must be the pre-patch build
+      ansible.windows.win_shell: |
+        $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        "$($cv.CurrentBuild).$($cv.UBR)"
+      register: kb_build
+      changed_when: false
+      failed_when: kb_build.stdout | trim != kb_expect_build
+      when: mode == 'kb'
+
+    - name: KB - result
+      ansible.builtin.set_fact:
+        detail: "{{ {'dism_pre': dism_pre_file | basename, 'removed': kb_remove, 'already_staged': kb_staged, 'dism_rc': dism_rm.results | default([]) | map(attribute='rc', default=None) | list, 'build_after': kb_build.stdout | trim, 'build_expected': kb_expect_build, 'pre_patch_build': kb_pre_build} }}"
+      when: mode == 'kb'
+
+    # ---------------- snapshot mode ----------------
+    - name: Snapshot - Proxmox rollback to pre-patch-cycle{{ cycle }}
+      community.proxmox.proxmox_snap:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        snapname: "pre-patch-cycle{{ cycle }}"
+        state: rollback
+        timeout: 600
+      delegate_to: localhost
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: mode == 'snapshot'
+
+    - name: Snapshot - start the VM (offline snapshot, so it is stopped after the rollback)
+      community.proxmox.proxmox_kvm:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        state: started
+        timeout: 120
+      delegate_to: localhost
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: mode == 'snapshot'
+
+    - name: Snapshot - wait for WinRM
+      ansible.builtin.wait_for_connection:
+        delay: 30
+        timeout: 900
+      when: mode == 'snapshot'
+
+    - name: Snapshot - give AD DS and DNS time to start
+      ansible.windows.win_shell: |
+        $deadline = (Get-Date).AddMinutes(10)
+        do { $ok = (Get-Service NTDS, DNS, Netlogon, Kdc | Where-Object Status -ne 'Running').Count -eq 0; if (-not $ok) { Start-Sleep 10 } } until ($ok -or (Get-Date) -gt $deadline)
+        $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        "$($cv.CurrentBuild).$($cv.UBR)"
+      register: snap_build
+      changed_when: false
+      when: mode == 'snapshot'
+
+    - name: Snapshot - result
+      ansible.builtin.set_fact:
+        detail: "{{ {'snapshot': 'pre-patch-cycle' ~ cycle, 'build_after': snap_build.stdout | trim} }}"
+      when: mode == 'snapshot'
+
+    # ---------------- every mode ----------------
+    - name: Health after rollback
+      ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+
+    - name: Rollback record
+      ansible.builtin.copy:
+        dest: "{{ c6_root }}/{{ ev_dir }}/rollback-{{ mode }}-win-dc01-{{ now(utc=true).strftime('%Y%m%dT%H%M%SZ') }}.json"
+        mode: "0664"
+        content: >-
+          {{ {'host': inventory_hostname, 'mode': mode, 'cycle': cycle | string, 'app': app | default(''),
+              'started': t_start, 'finished': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'seconds': (now(utc=true).timestamp() | int) - (t_start_epoch | int),
+              'detail': detail, 'health': dc_health, 'health_ok': dc_health_ok, 'ok': dc_health_ok} | to_nice_json }}
+      delegate_to: localhost
+
+    - name: Health must be green
+      ansible.builtin.assert:
+        that: dc_health_ok
+        fail_msg: "rolled back, but the DC is unhealthy: {{ dc_health_failed | join(', ') }}"
+        quiet: true

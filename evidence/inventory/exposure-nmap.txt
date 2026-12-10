@@ -1,0 +1,39 @@
+# C6 exposure evidence for inventory/assets.yml (Phase 6)
+#
+# Source: Phase 5 step 2 WAN scan, 2026-11-03 13:47 UTC, from a temporary home-LAN netns (10.2.126.70) on vmbr0
+# against lab-gw01's WAN address 10.2.126.60 (the only lab address reachable from outside the lab).
+# Raw files on the Proxmox host: /root/c6-build/phase5/wan-scan-2026-11-03-1347-{tcp,udp}.txt (copied verbatim below).
+#
+# Reading:
+#   22/tcp  open   ttl 64 -> answered by lab-gw01 itself (its admin SSH, home LAN only). Not a target host.
+#   80/tcp  open   ttl 63 -> one routed hop: answered by lnx-web01 (10.60.0.22) through DNAT.
+#   443/tcp closed ttl 63 -> also DNATed to lnx-web01; RST because nothing listens on 443 there.
+#   every other TCP port filtered; top-100 UDP no response.
+# The only DNAT rules on lab-gw01 (build/cloud-init/lab-gw01/nftables.conf) send 80/443 to $WEB01 = 10.60.0.22:
+#     iifname $WAN tcp dport { 80, 443 } dnat ip to $WEB01
+#     iifname $WAN oifname $LAN ip daddr $WEB01 tcp dport { 80, 443 } ct status dnat accept
+# lab-gw01 firewall suite (evidence/phase5/step5b-firewall-suite-with-indexer-tests.log) confirms it end to end:
+#     PASS ALLOW  DNAT home LAN -> 10.2.126.60:80 -> real lnx-web01
+#     PASS BLOCK  DNAT not on other ports (10.2.126.60:8080)
+#
+# Conclusion: lnx-web01 = Exposed. lnx-app01 and win-dc01 = Internal (no DNAT, no route from outside the lab).
+# --------------------------------------------------------------------------------------------------------------
+# Nmap 7.95 scan initiated Tue Nov  3 13:47:47 2026 as: nmap -Pn -n -sS -p- --reason -T4 -oN /root/c6-build/phase5/wan-scan-2026-11-03-1347-tcp.txt 10.2.126.60
+Nmap scan report for 10.2.126.60
+Host is up, received arp-response (0.00033s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT    STATE  SERVICE REASON
+22/tcp  open   ssh     syn-ack ttl 64
+80/tcp  open   http    syn-ack ttl 63
+443/tcp closed https   reset ttl 63
+MAC Address: BC:24:11:7D:EE:8B (Proxmox Server Solutions GmbH)
+
+# Nmap done at Tue Nov  3 13:49:15 2026 -- 1 IP address (1 host up) scanned in 87.65 seconds
+# Nmap 7.95 scan initiated Tue Nov  3 13:49:15 2026 as: nmap -Pn -n -sU --top-ports 100 --reason -T4 -oN /root/c6-build/phase5/wan-scan-2026-11-03-1347-udp.txt 10.2.126.60
+Nmap scan report for 10.2.126.60
+Host is up, received arp-response (0.00013s latency).
+All 100 scanned ports on 10.2.126.60 are in ignored states.
+Not shown: 100 open|filtered udp ports (no-response)
+MAC Address: BC:24:11:7D:EE:8B (Proxmox Server Solutions GmbH)
+
+# Nmap done at Tue Nov  3 13:49:18 2026 -- 1 IP address (1 host up) scanned in 3.29 seconds

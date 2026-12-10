@@ -1,0 +1,90 @@
+
+PLAY [win-dc01 domain controller and outdated baseline] ************************
+
+TASK [Pre-flight - Windows Update policy must be NoAutoUpdate=1] ***************
+ok: [win-dc01]
+
+TASK [Record the exact OS build] ***********************************************
+ok: [win-dc01]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [win-dc01] => 
+    msg:
+        Build: '20348.587'
+        DisplayVersion: 21H2
+        Edition: ServerStandardEval
+        InstallDate: '2026-11-03 19:18:50Z'
+        OSVersion: Microsoft Windows NT 10.0.20348.0
+        Product: Windows Server 2022 Standard Evaluation
+
+TASK [AD DS - new forest c6.lab (reboots)] *************************************
+changed: [win-dc01]
+
+TASK [AD DS - wait for AD Web Services (needed by microsoft.ad modules)] *******
+ok: [win-dc01]
+
+TASK [DNS - forwarder 10.60.0.1 (lab-gw01 dnsmasq), no root hints fallback] ****
+changed: [win-dc01]
+
+TASK [DNS - reverse zone 0.60.10.in-addr.arpa (lab-gw01 forwards it here; without it queries would loop)] ***
+changed: [win-dc01]
+
+TASK [DNS - A + PTR records for the non-domain lab hosts] **********************
+changed: [win-dc01] => (item=lab-gw01 10.60.0.1)
+changed: [win-dc01] => (item=ansible-ctl01 10.60.0.11)
+changed: [win-dc01] => (item=lnx-app01 10.60.0.21)
+changed: [win-dc01] => (item=lnx-web01 10.60.0.22)
+
+TASK [AD - C6\svc-ansible in Domain Admins (lab only)] *************************
+changed: [win-dc01]
+
+TASK [Share - folder C:\Shares\Dept] *******************************************
+changed: [win-dc01]
+
+TASK [Share - \\win-dc01\Dept] *************************************************
+changed: [win-dc01]
+
+TASK [Apps - stage folder] *****************************************************
+changed: [win-dc01]
+
+TASK [Apps - copy verified installers] *****************************************
+changed: [win-dc01] => (item=7z2301-x64.msi)
+changed: [win-dc01] => (item=putty-64bit-0.80-installer.msi)
+changed: [win-dc01] => (item=Firefox Setup 115.0esr.msi)
+changed: [win-dc01] => (item=wazuh-agent-4.14.9-1.msi)
+
+TASK [Apps - Authenticode check on the target (signed vendors must be Valid with the expected signer)] ***
+ok: [win-dc01] => (item=7z2301-x64.msi)
+ok: [win-dc01] => (item=putty-64bit-0.80-installer.msi)
+ok: [win-dc01] => (item=Firefox Setup 115.0esr.msi)
+ok: [win-dc01] => (item=wazuh-agent-4.14.9-1.msi)
+
+TASK [Apps - install 7-Zip 23.01, PuTTY 0.80, Firefox ESR 115.0] ***************
+changed: [win-dc01] => (item=7z2301-x64.msi)
+changed: [win-dc01] => (item=putty-64bit-0.80-installer.msi)
+changed: [win-dc01] => (item=Firefox Setup 115.0esr.msi)
+
+TASK [Firefox - policies.json (DisableAppUpdate)] ******************************
+[ERROR]: Task failed: Module failed: Destination directory 'C:\Program Files\Mozilla Firefox\distribution' does not exist
+Origin: /opt/c6/playbooks/win-dc01.yml:146:7
+
+144       loop_control: { label: "{{ item.file }}" }
+145
+146     - name: Firefox - policies.json (DisableAppUpdate)
+          ^ column 7
+
+fatal: [win-dc01]: FAILED! => 
+    changed: true
+    checksum: 34e7afa87706ce6a029d7cac65d9c78ce99cf4e9
+    dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+    msg: 'failed to copy file /home/svc-ansible/.ansible/tmp/ansible-local-2087umy7g3_8/tmpc6wl7z4t:
+        Destination directory ''C:\Program Files\Mozilla Firefox\distribution'' does not
+        exist'
+    operation: file_copy
+    original_basename: tmpc6wl7z4t
+    size: 60
+    src: null
+
+PLAY RECAP *********************************************************************
+win-dc01                   : ok=15   changed=10   unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

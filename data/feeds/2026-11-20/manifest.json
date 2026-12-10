@@ -1,0 +1,24 @@
+{
+  "day": "2026-11-20",
+  "downloads": [
+    {
+      "feed": "kev",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "sha256": "ad618e404a43d72ac6435b6e5a8d75000778b9245a6b70dbde46530152f2eef3",
+      "fetched_at": "2026-11-20T17:21:14Z"
+    },
+    {
+      "feed": "epss",
+      "url": "https://api.first.org/data/v1/epss",
+      "cves_requested": 7723,
+      "batches": 78,
+      "fetched_at": "2026-11-20T17:21:42Z"
+    }
+  ],
+  "kev_catalog_version": "2026.11.18",
+  "kev_count": 1786,
+  "epss_model_dates": [
+    "2026-11-20"
+  ],
+  "epss_cves_cached": 7723
+}

@@ -1,0 +1,148 @@
+# Approved package removal (not a patch): purge an exact list of apt packages from one host. Used in Cycle 4 to take
+# the W8-injected ImageMagick (and the libraries only it needed) off lnx-app01; their fixes are ESM-only (D57).
+# A VM snapshot must exist first (patch-linux.yml takes pre-patch-cycle<N>). The playbook simulates the purge and
+# STOPS if apt would remove anything outside remove_packages, or if a package to keep would go. dry_run=true only
+# simulates (no change, no run record). Writes a run record shaped like patch-run-*.json for update_ledger.py.
+#   ansible-playbook playbooks/remove-apt-packages.yml -e target=lnx-app01 -e cycle=4 -e snapshot=pre-patch-cycle4
+#   ansible-playbook playbooks/remove-apt-packages.yml -e target=lnx-app01 -e cycle=4 -e snapshot=none -e dry_run=true
+- name: Approved apt package removal
+  hosts: "{{ target | default('no_target_given') }}"
+  gather_facts: false
+  become: true
+  serial: 1
+  vars:
+    dry_run: false
+    remove_packages:
+      - imagemagick
+      - imagemagick-6.q16
+      - imagemagick-6-common
+      - libmagickcore-6.q16-6
+      - libmagickwand-6.q16-6
+      - libheif1
+      - liblqr-1-0
+      - libfftw3-double3
+      - libltdl7
+      - libx265-199
+      - hicolor-icon-theme
+    keep_packages: [ghostscript, libgs9, mariadb-server, samba, openssh-server, sudo, wazuh-agent, snapd]
+    evidence_dir: "{{ playbook_dir }}/../evidence/cycle{{ cycle }}"
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that: [cycle is defined, snapshot is defined, remove_packages | length > 0]
+      run_once: true
+
+    - name: Run start time
+      ansible.builtin.set_fact:
+        run_started: "{{ lookup('pipe', 'date -u +%Y-%m-%dT%H:%M:%SZ') }}"
+        run_id: "{{ lookup('pipe', 'date -u +%Y%m%dT%H%M%SZ') }}"
+      run_once: true
+      delegate_to: localhost
+      become: false
+
+    - name: Installed packages from the list
+      ansible.builtin.shell: |
+        for p in {{ remove_packages | join(' ') }}; do
+          dpkg-query -W -f='${Status}\t${Package}\n' "$p" 2>/dev/null | awk -F'\t' '$1=="install ok installed"{print $2}'
+        done
+      register: present
+      changed_when: false
+
+    - name: Simulate the purge
+      ansible.builtin.command: apt-get -s purge {{ present.stdout_lines | join(' ') }}
+      register: sim
+      changed_when: false
+      when: present.stdout_lines | length > 0
+
+    - name: Packages apt would remove
+      ansible.builtin.set_fact:
+        would_remove: "{{ (sim.stdout | default('')) | regex_findall('(?m)^Purg (\\S+)') | map('regex_replace', ':amd64$', '') | list }}"
+
+    - name: Stop if apt would remove anything else, or a package to keep
+      ansible.builtin.assert:
+        that:
+          - would_remove | difference(remove_packages) | length == 0
+          - would_remove | intersect(keep_packages) | length == 0
+          - (sim.stdout | default('')) is not search('(?m)^Inst ')
+        fail_msg: "apt would also remove {{ would_remove | difference(remove_packages) }} or install something; not removing"
+        success_msg: "will purge {{ would_remove }}"
+
+    - name: End here on a dry run
+      ansible.builtin.meta: end_play
+      when: dry_run | bool
+
+    - name: Health before
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: before }
+
+    - name: Stop on a failed health check before
+      ansible.builtin.fail:
+        msg: "health before failed: {{ health.checks | rejectattr('ok') | map(attribute='check') | list }}"
+      when: not health.ok
+
+    - name: Keep health before
+      ansible.builtin.set_fact: { health_before: "{{ health }}" }
+
+    - name: Purge (only the list; no autoremove)
+      ansible.builtin.command: apt-get -y purge {{ would_remove | join(' ') }}
+      environment: { DEBIAN_FRONTEND: noninteractive }
+      register: purge
+      when: would_remove | length > 0
+
+    - name: Verify the packages are gone and the keep list is intact
+      ansible.builtin.shell: |
+        set -e
+        for p in {{ remove_packages | join(' ') }}; do
+          ! dpkg-query -W -f='${Status}\n' "$p" 2>/dev/null | grep -q '^install ok installed'
+        done
+        dpkg --audit | (! grep -q .)
+      changed_when: false
+
+    - name: Health after
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: after }
+
+    - name: Stop on a failed health check after
+      ansible.builtin.fail:
+        msg: "health after failed: {{ health.checks | rejectattr('ok') | map(attribute='check') | list }}"
+      when: not health.ok
+
+    - name: Evidence - purge output and health
+      ansible.builtin.copy:
+        dest: "{{ evidence_dir }}/{{ inventory_hostname }}-apt-remove-{{ run_id }}.txt"
+        mode: "0664"
+        content: |
+          simulated:
+          {{ sim.stdout | default('(nothing installed from the list)') }}
+
+          purge:
+          {{ purge.stdout | default('(skipped)') }}
+
+          removed: {{ would_remove }}
+          health before ok={{ health_before.ok }}, after ok={{ health.ok }}
+      delegate_to: localhost
+      become: false
+
+    - name: Run record (patch-run shape, for update_ledger.py)
+      ansible.builtin.copy:
+        dest: "{{ evidence_dir }}/patch-run-remove-{{ run_id }}.json"
+        mode: "0664"
+        content: "{{ rec | to_nice_json }}\n"
+      vars:
+        rec:
+          run_id: "{{ run_id }}"
+          cycle: "{{ cycle }}"
+          playbook: playbooks/remove-apt-packages.yml
+          scope: "apt-remove {{ would_remove | join(',') }}"
+          snapshot: "{{ snapshot }}"
+          started: "{{ run_started }}"
+          finished: "{{ lookup('pipe', 'date -u +%Y-%m-%dT%H:%M:%SZ') }}"
+          status: completed
+          hosts: ["{{ inventory_hostname }}"]
+          patch_hosts: ["{{ inventory_hostname }}"]
+          soak_minutes: 0
+          alert_check: false
+          findings_csv: ""
+          test_hook: ""
+      delegate_to: localhost
+      become: false

@@ -1,0 +1,42 @@
+# C6 vulnerability management policy: scoring, SLAs, windows, exceptions.
+# Read by scripts/prioritize.py, update_ledger.py and metrics.py; no number here is repeated in code.
+program_start: "2026-11-03T23:47:00Z"   # Cycle 0 export (evidence/cycle0/summary.md); set once 2026-11-20, never change
+timezone: America/Denver
+
+scoring:
+  criticality_multiplier: { High: 1.5, Medium: 1.2, Low: 1.0 }
+  exposure_multiplier:    { Exposed: 1.3, Internal: 1.0 }
+  epss_bonus:             # first matching threshold wins (highest first)
+    - { min: 0.50, bonus: 3 }
+    - { min: 0.10, bonus: 2 }
+    - { min: 0.01, bonus: 1 }
+    - { min: 0.00, bonus: 0 }
+  kev_forces: P1
+  missing_cvss: { priority: P3, flag: unscored }
+
+priorities:                    # evaluated top-down on risk score
+  - { name: P1, min_risk: 13.0 }
+  - { name: P2, min_risk: 9.0 }
+  - { name: P3, min_risk: 5.0 }
+  - { name: P4, min_risk: 0.0 }
+
+sla_hours:                     # lab SLA (production-equivalent in comments)
+  P1: 48                       # prod 15 days
+  P2: 168                      # 7 days;  prod 30 days
+  P3: 336                      # 14 days; prod 90 days
+  P4: 504                      # 21 days; prod 180 days or accept risk
+
+sla_clock:
+  # Findings that existed before the program began are clocked from program_start, not from
+  # Wazuh detected_at (the agents ran for weeks before the program existed).
+  start: "max(first_detected, program_start)"
+
+windows:
+  standard: { day: Saturday, start: "19:00", end: "22:00" }
+  emergency: "Any time within the P1 SLA, with Spencer or Ryan go-ahead"
+  canary_soak_minutes: 60
+
+exceptions:
+  max_days_lab: 14
+  max_days_prod: 90
+  approver_rule: "the teammate who did not request it"

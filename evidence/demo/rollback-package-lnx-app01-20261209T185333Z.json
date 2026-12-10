@@ -1,0 +1,54 @@
+{
+    "cycle": "demo",
+    "downgraded_or_reinstalled": 3,
+    "finished": "2026-12-09T18:53:33Z",
+    "health": {
+        "at": "2026-12-09T18:53:33Z",
+        "checks": [
+            {
+                "check": "service ssh",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service mariadb",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service smbd",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service wazuh-agent",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                "detail": "5",
+                "ok": true
+            },
+            {
+                "check": "smbclient -L //10.60.0.21 lists c6share",
+                "detail": "rc=0 ",
+                "ok": true
+            }
+        ],
+        "label": "after-rollback-package",
+        "ok": true
+    },
+    "holds_identical": true,
+    "host": "lnx-app01",
+    "kernel_after": "5.15.0-204-generic",
+    "manifest_diff": [],
+    "manifest_identical": true,
+    "mode": "package",
+    "ok": true,
+    "purged": [],
+    "rebooted": false,
+    "seconds": 15,
+    "snapshot": "",
+    "started": "2026-12-09T18:53:18Z"
+}

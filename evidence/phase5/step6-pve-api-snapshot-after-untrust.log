@@ -1,0 +1,13 @@
+Wed Nov  4 02:07:46 UTC 2026
+TASK [Offline - wait until the host is manageable again] ***********************
+skipping: [lnx-web01]
+
+PLAY RECAP *********************************************************************
+lnx-web01                  : ok=2    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+TASK [Offline - wait until the host is manageable again] ***********************
+skipping: [lnx-web01]
+
+PLAY RECAP *********************************************************************
+lnx-web01                  : ok=2    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+

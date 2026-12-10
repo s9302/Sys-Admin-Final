@@ -1,0 +1,67 @@
+
+PLAY [Configure lab-gw01] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-gw01]
+
+TASK [Install chrony (NTP server for the lab)] *********************************
+ok: [lab-gw01]
+
+TASK [chrony - serve time to 10.60.0.0/24] *************************************
+ok: [lab-gw01]
+
+TASK [dnsmasq - lab DNS forwarder] *********************************************
+ok: [lab-gw01]
+
+TASK [sysctl - IPv4 forwarding] ************************************************
+ok: [lab-gw01]
+
+TASK [nftables ruleset (validated with nft -c before install)] *****************
+--- before: /etc/nftables.conf
++++ after: /opt/c6/build/cloud-init/lab-gw01/nftables.conf
+@@ -11,6 +11,7 @@
+ define WEB01     = 10.60.0.22
+ define WAZUH_MGR = 10.2.126.24
+ define PVE_HOST  = 10.2.126.19
++define WAN_IP    = 10.2.126.60
+ 
+ table inet c6 {
+ 	# Everything the lab must never reach directly
+@@ -48,6 +49,9 @@
+ 		iifname $LAN oifname $WAN ip saddr $ANSIBLE ip daddr $PVE_HOST tcp dport 8006 accept
+ 		# ansible-ctl01 -> Wazuh indexer (c6-reader, read-only vulnerability export) - approved Phase 5
+ 		iifname $LAN oifname $WAN ip saddr $ANSIBLE ip daddr $WAZUH_MGR tcp dport 9200 accept
++		# ansible-ctl01 -> published web via the WAN IP (hairpin; Phase 7 patch health check). Before the
++		# blocked_nets drop: 10.60.0.22 is inside 10.0.0.0/8
++		iifname $LAN oifname $LAN ip saddr $ANSIBLE ip daddr $WEB01 tcp dport 80 ct status dnat accept
+ 		# Lab -> anything private/home: blocked
+ 		iifname $LAN ip daddr @blocked_nets limit rate 10/minute log prefix "c6-lab-to-private: " level info
+ 		iifname $LAN ip daddr @blocked_nets drop
+@@ -64,10 +68,13 @@
+ 	chain prerouting {
+ 		type nat hook prerouting priority dstnat; policy accept;
+ 		iifname $WAN tcp dport { 80, 443 } dnat ip to $WEB01
++		iifname $LAN ip saddr $ANSIBLE ip daddr $WAN_IP tcp dport 80 dnat ip to $WEB01
+ 	}
+ 
+ 	chain postrouting {
+ 		type nat hook postrouting priority srcnat; policy accept;
+ 		oifname $WAN ip saddr $LAB_NET masquerade
++		# hairpin: lnx-web01 must answer via lab-gw01, not straight to ansible-ctl01
++		oifname $LAN ip saddr $ANSIBLE ip daddr $WEB01 tcp dport 80 ct status dnat masquerade
+ 	}
+ }
+
+changed: [lab-gw01]
+
+TASK [Services enabled] ********************************************************
+ok: [lab-gw01] => (item=nftables)
+ok: [lab-gw01] => (item=dnsmasq)
+ok: [lab-gw01] => (item=chrony)
+
+RUNNING HANDLER [Load nftables] ************************************************
+skipping: [lab-gw01]
+
+PLAY RECAP *********************************************************************
+lab-gw01                   : ok=7    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

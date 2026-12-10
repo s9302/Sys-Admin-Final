@@ -1,0 +1,41 @@
+
+PLAY [Configure lab-gw01] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-gw01]
+
+TASK [Install chrony (NTP server for the lab)] *********************************
+ok: [lab-gw01]
+
+TASK [chrony - serve time to 10.60.0.0/24] *************************************
+ok: [lab-gw01]
+
+TASK [dnsmasq - lab DNS forwarder] *********************************************
+--- before: /etc/dnsmasq.d/c6-lab.conf
++++ after: /opt/c6/build/cloud-init/lab-gw01/dnsmasq-c6-lab.conf
+@@ -12,3 +12,5 @@
+ domain-needed
+ bogus-priv
+ cache-size=1000
++# Proxmox API name for ansible-ctl01 (TLS cert is issued for proxmox.internal, not the IP)
++host-record=proxmox.internal,10.2.126.19
+
+changed: [lab-gw01]
+
+TASK [sysctl - IPv4 forwarding] ************************************************
+ok: [lab-gw01]
+
+TASK [nftables ruleset (validated with nft -c before install)] *****************
+ok: [lab-gw01]
+
+TASK [Services enabled] ********************************************************
+ok: [lab-gw01] => (item=nftables)
+ok: [lab-gw01] => (item=dnsmasq)
+ok: [lab-gw01] => (item=chrony)
+
+RUNNING HANDLER [Restart dnsmasq] **********************************************
+changed: [lab-gw01]
+
+PLAY RECAP *********************************************************************
+lab-gw01                   : ok=8    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

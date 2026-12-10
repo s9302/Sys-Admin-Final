@@ -1,0 +1,64 @@
+
+PLAY [Windows patch plan] ******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths and run id] ********************************************************
+ok: [localhost]
+
+TASK [Scope - Wazuh packages with findings in scope on win-dc01] ***************
+ok: [localhost]
+
+TASK [Scope - apps and OS] *****************************************************
+ok: [localhost]
+
+TASK [Scope - keep only apps with a finding in scope] **************************
+ok: [localhost] => (item=7zip)
+ok: [localhost] => (item=putty)
+ok: [localhost] => (item=firefox)
+
+TASK [Scope - OS updates decision] *********************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [Change record (appended per platform)] ***********************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => 
+    msg: 'win-dc01: 3773 findings in scope; apps [''7zip'', ''putty'', ''firefox'']; OS
+        updates True'
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+[ERROR]: Task failed: Module failed: Reached timeout while waiting for stopping VM. Last line in task before timeout: [{'n': 1, 't': 'TASK ERROR: VM quit/powerdown failed - got timeout'}]
+Origin: /opt/c6/playbooks/pve-snapshot.yml:39:7
+
+37         quiet: true
+38
+39     - name: Offline - graceful shutdown (fails instead of forcing power-off)
+         ^ column 7
+
+fatal: [win-dc01 -> localhost]: FAILED! => 
+    changed: false
+    msg: 'Reached timeout while waiting for stopping VM. Last line in task before timeout:
+        [{''n'': 1, ''t'': ''TASK ERROR: VM quit/powerdown failed - got timeout''}]'
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=11   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+win-dc01                   : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+rc=2

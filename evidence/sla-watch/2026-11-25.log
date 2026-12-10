@@ -1,0 +1,5 @@
+6544 rows -> /tmp/c6-sla-watch.NDj4/findings-raw.csv
+6544 findings ranked -> /tmp/c6-sla-watch.NDj4/findings-ranked.csv, ranked.md; P1=574 P2=1100 P3=3644 P4=1226; KEV=0 unscored=577
+2026-11-25T13:30:22Z cycle watch-2026-11-25 rescan 2026-11-25T13:30:01Z: new=2 still_open=4950 remediated=0 withdrawn=0 reopened=0 exception_open=1592; ledger rows 47811, open 4952 -> /opt/c6/data/ledger.csv, snapshot evidence/ledger/ledger-cyclewatch-2026-11-25.csv
+evidence/sla-watch/2026-11-25.md: open 4952, overdue 1222, due48h 0, p1_before_window 0
+secret scan: clean (15 patterns, 7 staged files)

@@ -1,0 +1,1 @@
+host,cve,package,installed_version,severity,cvss_score,kev,risk,first_detected,sla_start,priority,due,status,remediated_at,remediated_cycle,exception_id,test,first_cycle,last_seen,last_seen_cycle,closed_reason,watch

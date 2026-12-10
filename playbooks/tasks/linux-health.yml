@@ -1,0 +1,90 @@
+# Health checks for the C6 Linux fleet (included by patch-linux.yml and rollback-linux.yml).
+# Every check runs (none stops the play); the result is the fact `health` = {label, ok, checks: [{check, ok, detail}]}.
+# The caller records it and then fails the host if health.ok is false. All checks are read-only and also run in --check.
+#   lnx-app01: ssh, mariadb, smbd, wazuh-agent active; SQL query on c6lab.assets; smbclient share list (from ansible-ctl01)
+#   lnx-web01: apache2, wazuh-agent active; HTTP 200 + expected page via the WAN IP 10.2.126.60 (lab-gw01 DNAT)
+- name: "Health ({{ health_label }}) - services active"
+  ansible.builtin.command: systemctl is-active {{ item }}
+  loop: "{{ c6_health_services[inventory_hostname] }}"
+  register: hc_svc
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  # right after a reboot a unit can still be 'activating' (wazuh-agent takes ~30 s): wait up to 2 min for 'active'
+  until: hc_svc.stdout == 'active'
+  retries: 12
+  delay: 10
+
+- name: "Health ({{ health_label }}) - SQL query on c6lab.assets"
+  ansible.builtin.command: mysql -N -B -e "SELECT COUNT(*) FROM c6lab.assets"
+  register: hc_sql
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: inventory_hostname == 'lnx-app01'
+
+- name: "Health ({{ health_label }}) - smbclient share list from ansible-ctl01"
+  ansible.builtin.command: smbclient -L //{{ ansible_host }} -N -g
+  register: hc_smb
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  delegate_to: localhost
+  become: false
+  when: inventory_hostname == 'lnx-app01'
+
+- name: "Health ({{ health_label }}) - HTTP via the WAN IP (published path)"
+  ansible.builtin.uri:
+    url: "{{ c6_web_check_url }}"
+    return_content: true
+    timeout: 10
+    status_code: [200]
+  register: hc_http
+  failed_when: false
+  check_mode: false
+  delegate_to: localhost
+  become: false
+  when: inventory_hostname == 'lnx-web01'
+
+- name: "Health ({{ health_label }}) - collect"
+  vars:
+    svc_checks: >-
+      {{ hc_svc.results | map(attribute='item') | zip(hc_svc.results | map(attribute='stdout'))
+         | map('list') | list }}
+    sql_ok: "{{ hc_sql is not skipped and hc_sql.rc == 0 and hc_sql.stdout | trim == c6_expected_asset_rows | string }}"
+    smb_ok: "{{ hc_smb is not skipped and hc_smb.rc == 0 and ('Disk|c6share|' in hc_smb.stdout) }}"
+    http_ok: >-
+      {{ hc_http is not skipped and hc_http.status | default(0) == 200
+         and c6_web_expect | select('in', hc_http.content | default('')) | list | length == c6_web_expect | length }}
+  ansible.builtin.set_fact:
+    health_checks: >-
+      {%- set out = [] -%}
+      {%- for name, state in svc_checks -%}
+        {%- set _ = out.append({'check': 'service ' ~ name, 'ok': state == 'active', 'detail': state}) -%}
+      {%- endfor -%}
+      {%- if inventory_hostname == 'lnx-app01' -%}
+        {%- set _ = out.append({'check': 'SQL SELECT COUNT(*) FROM c6lab.assets = ' ~ c6_expected_asset_rows,
+                                'ok': sql_ok | bool,
+                                'detail': (hc_sql.stdout | default('') ~ ' ' ~ hc_sql.stderr | default('')) | trim}) -%}
+        {%- set _ = out.append({'check': 'smbclient -L //' ~ ansible_host ~ ' lists c6share',
+                                'ok': smb_ok | bool,
+                                'detail': 'rc=' ~ hc_smb.rc | default('?') ~ ' ' ~ (hc_smb.stderr | default('') | trim)}) -%}
+      {%- endif -%}
+      {%- if inventory_hostname == 'lnx-web01' -%}
+        {%- set _ = out.append({'check': 'GET ' ~ c6_web_check_url ~ ' = 200 with expected page',
+                                'ok': http_ok | bool,
+                                'detail': 'status ' ~ hc_http.status | default('none') ~ ' ' ~ hc_http.msg | default('')}) -%}
+      {%- endif -%}
+      {{ out }}
+
+- name: "Health ({{ health_label }}) - result"
+  ansible.builtin.set_fact:
+    health:
+      label: "{{ health_label }}"
+      at: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+      ok: "{{ health_checks | rejectattr('ok') | list | length == 0 }}"
+      checks: "{{ health_checks }}"
+
+- name: "Health ({{ health_label }}) - report"
+  ansible.builtin.debug:
+    msg: "{{ health.checks | map(attribute='check') | zip(health.checks | map(attribute='ok')) | map('join', ': ') | list }}"

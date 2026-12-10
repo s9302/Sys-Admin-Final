@@ -1,0 +1,24 @@
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Offline - Windows shuts itself down (shutdown /s)] ***********************
+skipping: [win-dc01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+skipping: [win-dc01]
+
+TASK [Snapshot absent: pre-patch-cyclerbtestw1] ********************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+skipping: [win-dc01]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+skipping: [win-dc01]
+
+PLAY RECAP *********************************************************************
+win-dc01                   : ok=2    changed=1    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+

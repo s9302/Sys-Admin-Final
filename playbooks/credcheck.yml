@@ -1,0 +1,143 @@
+# W2: authenticated cross-check of what is really installed, independent of the Wazuh agent.
+#
+#   ansible-playbook playbooks/credcheck.yml -e evidence_dir=evidence/cycle2/pre
+#   ... -e cycle=2                         # same as evidence_dir=evidence/cycle2
+#   ... -l win-dc01                        # one host
+#   ... -e cc_linux=none -e cc_windows=...  # host patterns per platform (patch playbooks credcheck only what they patched)
+#
+# Linux (SSH as svc-ansible): package_facts (dpkg), uname -r, /var/run/reboot-required (+ .pkgs).
+# Windows (WinRM HTTPS as C6\svc-ansible): Get-HotFix, OS build (CurrentBuild.UBR, DisplayVersion), installed programs
+# from both Uninstall hives (64-bit and WOW6432Node).
+# Output: <evidence_dir>/credcheck-<host>.json, read by scripts/reconcile.py. Read-only on the targets.
+- name: Credcheck - resolve output dir
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that: evidence_dir is defined or (cycle is defined and cycle | string is match('^[A-Za-z0-9_-]{1,20}$'))
+        fail_msg: "need -e evidence_dir=evidence/<dir> or -e cycle=<N>"
+        quiet: true
+
+    - name: Paths
+      ansible.builtin.set_fact:
+        c6_root: "{{ playbook_dir | dirname }}"
+        cc_dir: "{{ evidence_dir if evidence_dir is defined else 'evidence/cycle' ~ cycle }}"
+        cc_time: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+
+    - name: Evidence directory
+      ansible.builtin.file:
+        path: "{{ c6_root }}/{{ cc_dir }}"
+        state: directory
+        mode: "2775"
+
+- name: Credcheck - Linux
+  hosts: "{{ cc_linux | default('linux_fleet') }}"
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Installed packages (dpkg)
+      ansible.builtin.package_facts:
+        manager: apt
+
+    - name: Running kernel
+      ansible.builtin.command: uname -r
+      register: cc_uname
+      changed_when: false
+      check_mode: false
+
+    - name: Reboot required?
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: cc_reboot
+
+    - name: Packages asking for the reboot
+      ansible.builtin.slurp:
+        src: /var/run/reboot-required.pkgs
+      register: cc_reboot_pkgs
+      when: cc_reboot.stat.exists
+      failed_when: false
+
+    - name: Last finished Wazuh syscollector scan (agent log, converted to UTC)
+      ansible.builtin.shell: |
+        set -o pipefail
+        line=$(grep 'syscollector: INFO: Evaluation finished' /var/ossec/logs/ossec.log | tail -1 | cut -c1-19)
+        [ -n "$line" ] && date -u -d "@$(date -d "$(echo "$line" | tr / -)" +%s)" +%Y-%m-%dT%H:%M:%SZ || echo ""
+      args:
+        executable: /bin/bash
+      register: cc_scan
+      changed_when: false
+      check_mode: false
+
+    - name: Write credcheck JSON
+      ansible.builtin.copy:
+        dest: "{{ hostvars['localhost'].c6_root }}/{{ hostvars['localhost'].cc_dir }}/credcheck-{{ inventory_hostname }}.json"
+        mode: "0664"
+        content: >-
+          {{ {
+            'host': inventory_hostname,
+            'platform': 'linux',
+            'wazuh_syscollector_last_scan': cc_scan.stdout,
+            'collected_at': hostvars['localhost'].cc_time,
+            'method': 'ssh svc-ansible, ansible package_facts (dpkg)',
+            'kernel_running': cc_uname.stdout,
+            'reboot_required': cc_reboot.stat.exists,
+            'reboot_required_pkgs': ((cc_reboot_pkgs.content | default('') | b64decode).split('\n') | select | unique | list)
+                                    if cc_reboot.stat.exists and cc_reboot_pkgs.content is defined else [],
+            'packages': ansible_facts.packages | dict2items | map(attribute='value') | flatten(levels=1)
+                        | sort(attribute='name') | list
+          } | to_nice_json(sort_keys=false) }}
+      delegate_to: localhost
+      become: false
+
+- name: Credcheck - Windows
+  hosts: "{{ cc_windows | default('windows_fleet') }}"
+  gather_facts: false
+  tasks:
+    - name: Hotfixes, OS build and installed programs
+      ansible.windows.win_powershell:
+        script: |
+          $ErrorActionPreference = 'Stop'
+          $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+          $hives = @(
+            @{ hive = 'HKLM64'; path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' },
+            @{ hive = 'HKLM32'; path = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' }
+          )
+          $progs = foreach ($h in $hives) {
+            Get-ItemProperty $h.path -ErrorAction SilentlyContinue |
+              Where-Object { $_.DisplayName -and -not $_.SystemComponent -and -not $_.ParentKeyName } |
+              ForEach-Object { [ordered]@{
+                name = [string]$_.DisplayName; version = [string]$_.DisplayVersion; publisher = [string]$_.Publisher
+                install_date = [string]$_.InstallDate; hive = $h.hive; key = $_.PSChildName } }
+          }
+          $hf = Get-HotFix | Sort-Object HotFixID | ForEach-Object { [ordered]@{
+                  id = $_.HotFixID; description = $_.Description
+                  installed_on = if ($_.InstalledOn) { $_.InstalledOn.ToString('yyyy-MM-dd') } else { '' } } }
+          [ordered]@{
+            product_name = $cv.ProductName; edition = $cv.EditionID; display_version = $cv.DisplayVersion
+            build = "$($cv.CurrentBuild).$($cv.UBR)"
+            last_boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+            wazuh_syscollector_last_scan = $(
+              $l = Select-String -Path 'C:\Program Files (x86)\ossec-agent\ossec.log' -Pattern 'syscollector: INFO: Evaluation finished' |
+                   Select-Object -Last 1
+              if ($l) { [datetime]::ParseExact($l.Line.Substring(0, 19), 'yyyy/MM/dd HH:mm:ss', $null).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') } else { '' })
+            reboot_pending = [bool](Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')
+            hotfixes = @($hf)
+            programs = @($progs | Sort-Object { $_.name })
+          } | ConvertTo-Json -Depth 5 -Compress
+      register: cc_win
+      changed_when: false
+      check_mode: false
+
+    - name: Write credcheck JSON
+      ansible.builtin.copy:
+        dest: "{{ hostvars['localhost'].c6_root }}/{{ hostvars['localhost'].cc_dir }}/credcheck-{{ inventory_hostname }}.json"
+        mode: "0664"
+        content: >-
+          {{ {
+            'host': inventory_hostname,
+            'platform': 'windows',
+            'collected_at': hostvars['localhost'].cc_time,
+            'method': 'winrm https C6\svc-ansible, Get-HotFix + Uninstall registry (64-bit and WOW6432Node)'
+          } | combine(cc_win.output[0] | from_json) | to_nice_json(sort_keys=false) }}
+      delegate_to: localhost

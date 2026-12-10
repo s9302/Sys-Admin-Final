@@ -1,0 +1,2 @@
+# /opt/c6-venv (isolated since 2026-11-04; see 45-provision) - community.proxmox modules (need proxmoxer >= 2.3; Ubuntu ships 2.0.1)
+proxmoxer==2.3.0 --hash=sha256:1c03445e95cf9c53b6e50614dbaf561e0e1eb3ec878cf45ddde4bc4421c56743

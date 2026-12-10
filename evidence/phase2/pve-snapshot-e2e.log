@@ -1,0 +1,84 @@
+### ansible-playbook playbooks/pve-snapshot.yml -e target=lab_infra -e snap_name=c6-e2e-test
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lab-gw01]
+ok: [ansible-ctl01]
+
+TASK [Snapshot present: c6-e2e-test] *******************************************
+changed: [lab-gw01 -> localhost]
+changed: [ansible-ctl01 -> localhost]
+
+PLAY RECAP *********************************************************************
+ansible-ctl01              : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+lab-gw01                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+exit=0
+### ansible-playbook playbooks/pve-snapshot.yml -e target=lab_infra -e snap_name=c6-e2e-test
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lab-gw01]
+ok: [ansible-ctl01]
+
+TASK [Snapshot present: c6-e2e-test] *******************************************
+ok: [lab-gw01 -> localhost]
+ok: [ansible-ctl01 -> localhost]
+
+PLAY RECAP *********************************************************************
+ansible-ctl01              : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+lab-gw01                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+exit=0
+### ansible-playbook playbooks/pve-snapshot.yml -e target=ansible-ctl01 -e snap_name=c6-e2e-test -e snap_state=rollback
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+[ERROR]: Task failed: Action failed: Need -e target=... -e snap_name=<letter + [A-Za-z0-9_-]>; rollback of ansible-ctl01 needs -e allow_self_rollback=true
+Origin: /opt/c6/playbooks/pve-snapshot.yml:14:7
+
+12     allow_self_rollback: false
+13   tasks:
+14     - name: Validate inputs
+         ^ column 7
+
+fatal: [ansible-ctl01]: FAILED! => 
+    assertion: not (snap_state == 'rollback' and inventory_hostname == 'ansible-ctl01'
+        and not (allow_self_rollback | bool))
+    changed: false
+    evaluated_to: false
+    msg: Need -e target=... -e snap_name=<letter + [A-Za-z0-9_-]>; rollback of ansible-ctl01
+        needs -e allow_self_rollback=true
+
+PLAY RECAP *********************************************************************
+ansible-ctl01              : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+### ansible-playbook playbooks/pve-snapshot.yml -e target=lab_infra -e snap_name=c6-e2e-test -e snap_state=absent
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lab-gw01]
+ok: [ansible-ctl01]
+
+TASK [Snapshot absent: c6-e2e-test] ********************************************
+changed: [ansible-ctl01 -> localhost]
+changed: [lab-gw01 -> localhost]
+
+PLAY RECAP *********************************************************************
+ansible-ctl01              : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+lab-gw01                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+exit=0
+### ansible-playbook playbooks/pve-snapshot.yml -e snap_name=c6-e2e-test
+[WARNING]: Could not match supplied host pattern, ignoring: no_target_given
+
+PLAY [Proxmox snapshot management] *********************************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+
+exit=0

@@ -1,0 +1,403 @@
+# W6: patch win-dc01 - third-party apps first, health check, then Windows Update (SSU+LCU), health check.
+#
+#   ansible-playbook playbooks/patch-windows.yml -e cycle=2 -e findings_csv=evidence/cycle2/pre/findings-ranked.csv
+#   ... -e scope=all                 # every app/OS finding (default p1p2: P1 and P2 only)
+#   ... -e os_updates=false          # apps only (default auto: OS updates when an OS finding is in scope)
+#   ... -e apps=7zip,firefox         # limit the apps (default: every app with a finding in scope)
+#   ... -e snapshot=false            # skip the pre-flight snapshot (rollback test re-patch; recorded in the run log)
+#   ... -e approver="Ryan Rushton"   # recorded in the change record
+#
+# Pre-flight: snapshot 631 pre-patch-cycle<N> OFFLINE (graceful shutdown, consistent AD database), DISM package list,
+# credcheck (hotfixes + programs), change record. Apps: verified installers from /opt/c6-artifacts/windows, Authenticode
+# checked on the target, installed over the old version (MSI major upgrade), self-updaters stay off. OS: win_updates,
+# categories SecurityUpdates/CriticalUpdates/UpdateRollups, reboots as needed. Windows Update policy NoAutoUpdate=1
+# stays in place (win_updates drives the Windows Update Agent directly; automatic updates are never turned on).
+# Health checks after each step (tasks/windows-dc-health.yml); a failure stops the run. ALWAYS: credcheck, JSON log.
+- name: Windows patch plan
+  hosts: localhost
+  gather_facts: false
+  vars:
+    scope: p1p2
+    os_updates: auto
+    app_catalog:
+      7zip:     { match: '^7-Zip ',               file: 7z2606-x64.msi,                   version: "26.06",      signer: null,                  args: "" }
+      putty:    { match: '^PuTTY release',        file: putty-64bit-0.85-installer.msi,   version: "0.85",       signer: "Simon Tatham",        args: "" }
+      firefox:  { match: '^Mozilla Firefox ESR',  file: "Firefox Setup 153.7.0esr.msi",   version: "153.7.0",    signer: "Mozilla Corporation", args: "INSTALL_MAINTENANCE_SERVICE=false TASKBAR_SHORTCUT=false DESKTOP_SHORTCUT=false" }
+      # WinRAR (W8): EXE installer; run as SYSTEM via a one-time task, because from WinRM its /S setup writes no
+      # Uninstall entry (docs/DEVIATIONS.md D45). sha256 is checked before the task runs.
+      winrar:   { match: '^WinRAR',               file: winrar-x64-723.exe,               version: "7.23",       signer: "win.rar GmbH",        args: "/S", as_system: true, sha256: 8FF0DAF3ED564CC743C0E23FF2E253997FFC74460F9673F0B6DD037B2DB4CE7B }
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - cycle is defined and cycle | string is match('^[A-Za-z0-9_-]{1,20}$')
+          - scope in ['p1p2', 'all']
+          - os_updates | string | lower in ['auto', 'true', 'false']
+        fail_msg: "need -e cycle=<N>; scope p1p2|all; os_updates auto|true|false"
+        quiet: true
+
+    - name: Paths and run id
+      ansible.builtin.set_fact:
+        c6_root: "{{ playbook_dir | dirname }}"
+        findings_csv: "{{ findings_csv if findings_csv is defined else 'evidence/cycle' ~ ((cycle | int) - 1) ~ '/findings-ranked.csv' }}"
+        evidence_dir: "{{ evidence_dir if evidence_dir is defined else 'evidence/cycle' ~ cycle }}"
+        run_id: "{{ now(utc=true).strftime('%Y%m%dT%H%M%SZ') }}"
+
+    - name: Scope - Wazuh packages with findings in scope on win-dc01
+      ansible.builtin.command:
+        cmd: scripts/patch_scope.py --findings {{ findings_csv }} --hosts win-dc01 --scope {{ scope }}
+        chdir: "{{ c6_root }}"
+      register: scope_out
+      changed_when: false
+      check_mode: false
+
+    - name: Scope - apps and OS
+      ansible.builtin.set_fact:
+        win_plan:
+          findings: "{{ (scope_out.stdout | from_json)['win-dc01'].findings }}"
+          packages: "{{ (scope_out.stdout | from_json)['win-dc01'].packages }}"
+          apps: "{{ app_catalog | dict2items | selectattr('key', 'in', (apps.split(',') if apps is defined else app_catalog.keys() | list)) | list }}"
+          os: "{{ (scope_out.stdout | from_json)['win-dc01'].packages | select('match', '^Microsoft Windows Server') | list | length > 0 }}"
+
+    - name: Scope - keep only apps with a finding in scope
+      ansible.builtin.set_fact:
+        win_apps: "{{ win_apps | default([]) + [item] }}"
+      loop: "{{ win_plan.apps }}"
+      loop_control: { label: "{{ item.key }}" }
+      when: win_plan.packages | select('match', item.value.match) | list | length > 0
+
+    - name: Scope - OS updates decision
+      ansible.builtin.set_fact:
+        win_apps: "{{ win_apps | default([]) }}"
+        do_os: "{{ win_plan.os if (os_updates | string | lower) == 'auto' else (os_updates | bool) }}"
+
+    - name: Evidence directory
+      ansible.builtin.file:
+        path: "{{ c6_root }}/{{ evidence_dir }}"
+        state: directory
+        mode: "2775"
+
+    - name: Run log - start
+      ansible.builtin.set_fact:
+        run_log_path: "{{ c6_root }}/{{ evidence_dir }}/patch-run-windows-{{ run_id }}.json"
+        run_log:
+          run_id: "{{ run_id }}"
+          playbook: playbooks/patch-windows.yml
+          cycle: "{{ cycle | string }}"
+          scope: "{{ scope }}"
+          findings_csv: "{{ findings_csv }}"
+          findings_in_scope: "{{ win_plan.findings }}"
+          packages_in_scope: "{{ win_plan.packages }}"
+          apps: "{{ win_apps | map(attribute='key') | list }}"
+          os_updates: "{{ do_os }}"
+          snapshot: "{{ ('pre-patch-cycle' ~ cycle) if (snapshot | default(true) | bool) else 'skipped (-e snapshot=false)' }}"
+          approver: "{{ approver | default('not recorded') }}"
+          started: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+          status: "incomplete - the playbook stopped before the end (see steps)"
+          steps: []
+
+    - name: Run log - write
+      ansible.builtin.copy:
+        dest: "{{ run_log_path }}"
+        content: "{{ run_log | to_nice_json }}\n"
+        mode: "0664"
+
+    - name: Change record (appended per platform)
+      ansible.builtin.blockinfile:
+        path: "{{ c6_root }}/{{ evidence_dir }}/change-record.md"
+        create: true
+        mode: "0664"
+        marker: "<!-- {mark} windows {{ run_id }} -->"
+        block: |
+          ## win-dc01 - patch run {{ run_id }} (cycle {{ cycle }})
+
+          | Field | Value |
+          |---|---|
+          | Scope | {{ scope }}: {{ win_plan.findings }} findings, packages: {{ win_plan.packages | join('; ') }} |
+          | Apps | {{ (win_apps | map(attribute='key') | join(', ')) or 'none' }} |
+          | OS updates | {{ do_os }} (SecurityUpdates, CriticalUpdates, UpdateRollups) |
+          | Approver | {{ approver | default('not recorded') }} |
+          | Window | {{ window | default('standard: Saturday 19:00-22:00 America/Denver') }} |
+          | Start (UTC) | {{ run_log.started }} |
+          | Rollback plan | apps: `rollback-windows.yml -e mode=app`; OS: `-e mode=kb` (DISM remove LCU); everything: `-e mode=snapshot` to {{ run_log.snapshot }} |
+
+    - ansible.builtin.debug:
+        msg: "win-dc01: {{ win_plan.findings }} findings in scope; apps {{ win_apps | map(attribute='key') | list }}; OS updates {{ do_os }}"
+
+- name: Pre-flight snapshot (offline)
+  ansible.builtin.import_playbook: pve-snapshot.yml
+  vars:
+    target: "{{ 'win-dc01' if (snapshot | default(true) | bool) else 'no_target_given' }}"
+    snap_name: "pre-patch-cycle{{ cycle }}"
+    snap_offline: true
+    snap_description: "C6 pre-patch snapshot, cycle {{ cycle }} ({{ now(utc=true).strftime('%Y-%m-%dT%H:%MZ') }}, offline)"
+
+- name: Patch win-dc01
+  hosts: win-dc01
+  gather_facts: false
+  vars:
+    art: /opt/c6-artifacts/windows
+    stage: C:\c6\installers
+    L: "{{ hostvars['localhost'] }}"
+  tasks:
+    - name: Step log helper
+      ansible.builtin.set_fact:
+        steps: []
+        patch_failed: false
+
+    - block:
+        - name: Pre-flight - Windows Update policy must still be NoAutoUpdate=1
+          ansible.windows.win_reg_stat:
+            path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+            name: NoAutoUpdate
+          register: wu
+          failed_when: wu.value | default(0) != 1
+
+        - name: Pre-flight - DISM package list and build
+          ansible.windows.win_shell: |
+            $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+            "# build $($cv.CurrentBuild).$($cv.UBR)"
+            dism.exe /Online /Get-Packages /Format:Table /English | Select-String -Pattern 'Package_for' | ForEach-Object { $_.Line.Trim() }
+          register: dism_pre
+          changed_when: false
+          check_mode: false
+
+        - name: Pre-flight - save DISM list
+          ansible.builtin.copy:
+            dest: "{{ L.c6_root }}/{{ L.evidence_dir }}/win-dc01-dism-pre-{{ L.run_id }}.txt"
+            content: "{{ dism_pre.stdout }}"
+            mode: "0664"
+          delegate_to: localhost
+
+        - name: Health before patching
+          ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+
+        - name: Health before patching - must be green
+          ansible.builtin.assert:
+            that: dc_health_ok
+            fail_msg: "DC unhealthy BEFORE patching ({{ dc_health_failed | join(', ') }}): not patching"
+            quiet: true
+
+        - name: Step - health before
+          ansible.builtin.set_fact:
+            steps: "{{ steps + [{'step': 'health-before', 'at': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'), 'ok': true, 'health': dc_health}] }}"
+
+        # ---------- third-party apps ----------
+        - name: Apps - stage folder
+          ansible.windows.win_file:
+            path: "{{ stage }}"
+            state: directory
+          when: L.win_apps | length > 0
+
+        - name: Apps - copy verified installers
+          ansible.windows.win_copy:
+            src: "{{ art }}/{{ item.value.file }}"
+            dest: "{{ stage }}\\{{ item.value.file }}"
+          loop: "{{ L.win_apps }}"
+          loop_control: { label: "{{ item.key }}" }
+
+        - name: Apps - Authenticode check on the target
+          ansible.windows.win_shell: |
+            $s = Get-AuthenticodeSignature '{{ stage }}\{{ item.value.file }}'
+            "$($s.Status) | $($s.SignerCertificate.Subject)"
+          loop: "{{ L.win_apps }}"
+          loop_control: { label: "{{ item.key }}" }
+          register: sig
+          changed_when: false
+          check_mode: false
+          failed_when: >-
+            not ansible_check_mode and item.value.signer is not none
+            and not (sig.stdout is search('^Valid \|') and sig.stdout is search(item.value.signer))
+
+        - name: Apps - installed version before
+          ansible.windows.win_powershell:
+            script: |
+              param($match)
+              Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+                Where-Object { $_.DisplayName -match $match } | ForEach-Object { "$($_.DisplayName)|$($_.DisplayVersion)" }
+            parameters: { match: "{{ item.value.match }}" }
+          loop: "{{ L.win_apps }}"
+          loop_control: { label: "{{ item.key }}" }
+          register: app_before
+          changed_when: false
+          check_mode: false
+
+        - name: Apps - install (upgrade over the old version)
+          ansible.windows.win_package:
+            path: "{{ stage }}\\{{ item.value.file }}"
+            arguments: "{{ item.value.args }}"
+            state: present
+          loop: "{{ L.win_apps | rejectattr('value.as_system', 'defined') | list }}"
+          loop_control: { label: "{{ item.key }} -> {{ item.value.version }}" }
+          register: app_install
+
+        - name: Apps - install as SYSTEM through a one-time task (EXE setups that need it, e.g. WinRAR)
+          ansible.windows.win_powershell:
+            script: |
+              param($f, $sha, $args_, $match, $version)
+              $cur = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+                Where-Object { $_.DisplayName -match $match } | Select-Object -First 1
+              if ($cur -and [version]($cur.DisplayVersion) -ge [version]$version) { $Ansible.Changed = $false; return "already $($cur.DisplayVersion)" }
+              if ($Ansible.CheckMode) { return "would install $version over $($cur.DisplayVersion)" }
+              if ((Get-FileHash $f -Algorithm SHA256).Hash -ne $sha) { throw 'installer hash mismatch' }
+              $a = New-ScheduledTaskAction -Execute $f -Argument $args_
+              Register-ScheduledTask -TaskName 'c6-app-install' -Action $a -User 'NT AUTHORITY\SYSTEM' -RunLevel Highest -Force | Out-Null
+              Start-ScheduledTask -TaskName 'c6-app-install'
+              $t = 0; do { Start-Sleep 5; $t += 5 } while ((Get-ScheduledTask -TaskName 'c6-app-install').State -eq 'Running' -and $t -lt 600)
+              $rc = (Get-ScheduledTaskInfo -TaskName 'c6-app-install').LastTaskResult
+              Unregister-ScheduledTask -TaskName 'c6-app-install' -Confirm:$false
+              if ($rc -ne 0) { throw "setup returned $rc" }
+              "installed $version in $t s"
+            parameters:
+              f: "{{ stage }}\\{{ item.value.file }}"
+              sha: "{{ item.value.sha256 }}"
+              args_: "{{ item.value.args }}"
+              match: "{{ item.value.match }}"
+              version: "{{ item.value.version }}"
+          loop: "{{ L.win_apps | selectattr('value.as_system', 'defined') | list }}"
+          loop_control: { label: "{{ item.key }} -> {{ item.value.version }}" }
+          register: app_install_system
+
+        - name: Apps - Firefox distribution folder (an upgrade removes it)
+          ansible.windows.win_file:
+            path: C:\Program Files\Mozilla Firefox\distribution
+            state: directory
+          when: L.win_apps | selectattr('key', 'equalto', 'firefox') | list | length > 0
+
+        - name: Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance service
+          ansible.windows.win_copy:
+            dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+            content: "{{ {'policies': {'DisableAppUpdate': true}} | to_nice_json }}"
+          when: L.win_apps | selectattr('key', 'equalto', 'firefox') | list | length > 0
+
+        - name: Apps - installed version after (exactly one entry, at the target version)
+          ansible.windows.win_powershell:
+            script: |
+              param($match)
+              Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+                Where-Object { $_.DisplayName -match $match } | ForEach-Object { "$($_.DisplayName)|$($_.DisplayVersion)" }
+            parameters: { match: "{{ item.value.match }}" }
+          loop: "{{ L.win_apps }}"
+          loop_control: { label: "{{ item.key }}" }
+          register: app_after
+          changed_when: false
+          check_mode: false
+          failed_when: >-
+            not ansible_check_mode and (app_after.output | length != 1
+            or not (app_after.output[0].split('|')[1] is version(item.value.version, '>=')))
+
+        - name: Step - apps
+          ansible.builtin.set_fact:
+            steps: >-
+              {{ steps + [{'step': 'apps', 'at': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'), 'ok': true,
+                           'before': app_before.results | map(attribute='output') | list,
+                           'after': app_after.results | map(attribute='output') | list}] }}
+          when: L.win_apps | length > 0
+
+        - name: Health after apps
+          ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+          when: L.win_apps | length > 0
+
+        - name: Health after apps - must be green
+          ansible.builtin.assert:
+            that: dc_health_ok
+            fail_msg: "DC unhealthy after app updates ({{ dc_health_failed | join(', ') }}): OS updates not started"
+            quiet: true
+
+        # ---------- OS: SSU + LCU ----------
+        - name: OS - Windows Update (security, critical, rollups), reboot as needed
+          ansible.windows.win_updates:
+            category_names: [SecurityUpdates, CriticalUpdates, UpdateRollups]
+            reboot: true
+            reboot_timeout: 3600
+            log_path: C:\c6\win_updates-{{ L.run_id }}.log
+          register: wu_run
+          when: L.do_os | bool
+
+        - name: OS - search again (must find nothing left in these categories)
+          ansible.windows.win_updates:
+            category_names: [SecurityUpdates, CriticalUpdates, UpdateRollups]
+            state: searched
+          register: wu_left
+          when: L.do_os | bool
+
+        - name: Step - OS updates
+          ansible.builtin.set_fact:
+            steps: >-
+              {{ steps + [{'step': 'os-updates', 'at': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'), 'ok': true,
+                           'installed': wu_run.updates | default({}) | dict2items | map(attribute='value') | list,
+                           'failed_updates': wu_run.failed_update_count | default(0),
+                           'reboot_required': wu_run.reboot_required | default(false),
+                           'still_available': wu_left.found_update_count | default(0)}] }}
+          when: L.do_os | bool
+
+        - name: Health after OS updates
+          ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+          when: L.do_os | bool
+
+        - name: Health after OS updates - must be green
+          ansible.builtin.assert:
+            that: dc_health_ok
+            fail_msg: "DC unhealthy after OS updates ({{ dc_health_failed | join(', ') }})"
+            quiet: true
+
+        - name: Step - final health
+          ansible.builtin.set_fact:
+            steps: "{{ steps + [{'step': 'health-after', 'at': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'), 'ok': true, 'health': dc_health}] }}"
+
+      rescue:
+        - name: Record the failure
+          ansible.builtin.set_fact:
+            patch_failed: true
+            steps: "{{ steps + [{'step': 'FAILED', 'at': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'), 'task': ansible_failed_task.name, 'msg': (ansible_failed_result.msg | default('') | string | truncate(500))}] }}"
+
+      always:
+        - name: Post - DISM package list and build
+          ansible.windows.win_shell: |
+            $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+            "# build $($cv.CurrentBuild).$($cv.UBR)"
+            dism.exe /Online /Get-Packages /Format:Table /English | Select-String -Pattern 'Package_for' | ForEach-Object { $_.Line.Trim() }
+          register: dism_post
+          changed_when: false
+          check_mode: false
+          ignore_errors: true
+
+        - name: Post - save DISM list
+          ansible.builtin.copy:
+            dest: "{{ L.c6_root }}/{{ L.evidence_dir }}/win-dc01-dism-post-{{ L.run_id }}.txt"
+            content: "{{ dism_post.stdout | default('') }}"
+            mode: "0664"
+          delegate_to: localhost
+
+        - name: Run log - write host result
+          ansible.builtin.copy:
+            dest: "{{ L.run_log_path }}"
+            content: >-
+              {{ L.run_log | combine({'steps': steps, 'status': 'FAILED' if patch_failed else 'ok',
+                 'build_after': (dism_post.stdout_lines | default(['?']))[0] | regex_replace('^# build ', ''),
+                 'finished': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ')}) | to_nice_json }}
+            mode: "0664"
+          delegate_to: localhost
+
+    - name: Fail (the run log says where)
+      ansible.builtin.fail:
+        msg: "win-dc01 patch run FAILED: {{ steps | last }}"
+      when: patch_failed
+
+- name: Credcheck after patching
+  ansible.builtin.import_playbook: credcheck.yml
+  vars:
+    evidence_dir: "{{ hostvars['localhost'].evidence_dir }}"
+    cc_linux: none
+    cc_windows: win-dc01
+
+- name: Patch run complete
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Run log - completed (only if the host part finished ok)
+      ansible.builtin.copy:
+        dest: "{{ run_log_path }}"
+        content: "{{ (lookup('file', run_log_path) | from_json) | combine({'status': 'completed'}) | to_nice_json }}\n"
+        mode: "0664"
+      when: not ansible_check_mode and (lookup('file', run_log_path) | from_json).status == 'ok'

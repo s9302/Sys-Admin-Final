@@ -1,0 +1,114 @@
+
+PLAY [Emergency snap removal] **************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-app01] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Run start time] **********************************************************
+ok: [lnx-app01 -> localhost]
+
+TASK [Health before] ***********************************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-app01
+
+TASK [Health (before) - services active] ***************************************
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Health (before) - SQL query on c6lab.assets] *****************************
+ok: [lnx-app01]
+
+TASK [Health (before) - smbclient share list from ansible-ctl01] ***************
+ok: [lnx-app01 -> localhost]
+
+TASK [Health (before) - HTTP via the WAN IP (published path)] ******************
+skipping: [lnx-app01]
+
+TASK [Health (before) - collect] ***********************************************
+ok: [lnx-app01]
+
+TASK [Health (before) - result] ************************************************
+ok: [lnx-app01]
+
+TASK [Health (before) - report] ************************************************
+ok: [lnx-app01] => 
+    msg:
+    - 'service ssh: True'
+    - 'service mariadb: True'
+    - 'service smbd: True'
+    - 'service wazuh-agent: True'
+    - 'SQL SELECT COUNT(*) FROM c6lab.assets = 5: True'
+    - 'smbclient -L //10.60.0.21 lists c6share: True'
+
+TASK [Stop on a failed health check before] ************************************
+skipping: [lnx-app01]
+
+TASK [Keep health before] ******************************************************
+ok: [lnx-app01]
+
+TASK [lxd must be unused (no instances, daemon not active)] ********************
+ok: [lnx-app01]
+
+TASK [snap list before] ********************************************************
+ok: [lnx-app01]
+
+TASK [Remove snaps in order (no data snapshot; the VM snapshot is the backup)] ***
+changed: [lnx-app01] => (item=lxd)
+changed: [lnx-app01] => (item=core20)
+changed: [lnx-app01] => (item=snapd)
+
+TASK [snap list after] *********************************************************
+ok: [lnx-app01]
+
+TASK [Verify the snaps are gone and deb snapd still works] *********************
+ok: [lnx-app01]
+
+TASK [Health after] ************************************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-app01
+
+TASK [Health (after) - services active] ****************************************
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Health (after) - SQL query on c6lab.assets] ******************************
+ok: [lnx-app01]
+
+TASK [Health (after) - smbclient share list from ansible-ctl01] ****************
+ok: [lnx-app01 -> localhost]
+
+TASK [Health (after) - HTTP via the WAN IP (published path)] *******************
+skipping: [lnx-app01]
+
+TASK [Health (after) - collect] ************************************************
+ok: [lnx-app01]
+
+TASK [Health (after) - result] *************************************************
+ok: [lnx-app01]
+
+TASK [Health (after) - report] *************************************************
+ok: [lnx-app01] => 
+    msg:
+    - 'service ssh: True'
+    - 'service mariadb: True'
+    - 'service smbd: True'
+    - 'service wazuh-agent: True'
+    - 'SQL SELECT COUNT(*) FROM c6lab.assets = 5: True'
+    - 'smbclient -L //10.60.0.21 lists c6share: True'
+
+TASK [Stop on a failed health check after] *************************************
+skipping: [lnx-app01]
+
+TASK [Evidence - snap lists and health] ****************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [Run record (patch-run shape, for update_ledger.py)] **********************
+changed: [lnx-app01 -> localhost]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=24   changed=3    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+

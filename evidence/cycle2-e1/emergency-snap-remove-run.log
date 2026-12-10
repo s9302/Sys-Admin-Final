@@ -1,0 +1,104 @@
+
+PLAY [Emergency snap removal] **************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-web01] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Run start time] **********************************************************
+ok: [lnx-web01 -> localhost]
+
+TASK [Health before] ***********************************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-web01
+
+TASK [Health (before) - services active] ***************************************
+ok: [lnx-web01] => (item=apache2)
+ok: [lnx-web01] => (item=wazuh-agent)
+
+TASK [Health (before) - SQL query on c6lab.assets] *****************************
+skipping: [lnx-web01]
+
+TASK [Health (before) - smbclient share list from ansible-ctl01] ***************
+skipping: [lnx-web01]
+
+TASK [Health (before) - HTTP via the WAN IP (published path)] ******************
+ok: [lnx-web01 -> localhost]
+
+TASK [Health (before) - collect] ***********************************************
+ok: [lnx-web01]
+
+TASK [Health (before) - result] ************************************************
+ok: [lnx-web01]
+
+TASK [Health (before) - report] ************************************************
+ok: [lnx-web01] => 
+    msg:
+    - 'service apache2: True'
+    - 'service wazuh-agent: True'
+    - 'GET http://10.2.126.60/ = 200 with expected page: True'
+
+TASK [Stop on a failed health check before] ************************************
+skipping: [lnx-web01]
+
+TASK [Keep health before] ******************************************************
+ok: [lnx-web01]
+
+TASK [lxd must be unused (no instances, daemon not active)] ********************
+ok: [lnx-web01]
+
+TASK [snap list before] ********************************************************
+ok: [lnx-web01]
+
+TASK [Remove snaps in order (no data snapshot; the VM snapshot is the backup)] ***
+changed: [lnx-web01] => (item=lxd)
+changed: [lnx-web01] => (item=core20)
+changed: [lnx-web01] => (item=snapd)
+
+TASK [snap list after] *********************************************************
+ok: [lnx-web01]
+
+TASK [Verify the snaps are gone and deb snapd still works] *********************
+ok: [lnx-web01]
+
+TASK [Health after] ************************************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-web01
+
+TASK [Health (after) - services active] ****************************************
+ok: [lnx-web01] => (item=apache2)
+ok: [lnx-web01] => (item=wazuh-agent)
+
+TASK [Health (after) - SQL query on c6lab.assets] ******************************
+skipping: [lnx-web01]
+
+TASK [Health (after) - smbclient share list from ansible-ctl01] ****************
+skipping: [lnx-web01]
+
+TASK [Health (after) - HTTP via the WAN IP (published path)] *******************
+ok: [lnx-web01 -> localhost]
+
+TASK [Health (after) - collect] ************************************************
+ok: [lnx-web01]
+
+TASK [Health (after) - result] *************************************************
+ok: [lnx-web01]
+
+TASK [Health (after) - report] *************************************************
+ok: [lnx-web01] => 
+    msg:
+    - 'service apache2: True'
+    - 'service wazuh-agent: True'
+    - 'GET http://10.2.126.60/ = 200 with expected page: True'
+
+TASK [Stop on a failed health check after] *************************************
+skipping: [lnx-web01]
+
+TASK [Evidence - snap lists and health] ****************************************
+changed: [lnx-web01 -> localhost]
+
+TASK [Run record (patch-run shape, for update_ledger.py)] **********************
+changed: [lnx-web01 -> localhost]
+
+PLAY RECAP *********************************************************************
+lnx-web01                  : ok=22   changed=3    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+

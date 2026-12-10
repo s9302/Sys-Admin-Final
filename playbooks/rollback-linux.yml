@@ -1,0 +1,229 @@
+# Phase 7: roll a patched Linux host back to its pre-patch state for cycle <N>.
+#
+#   ansible-playbook playbooks/rollback-linux.yml -e cycle=1 -e mode=package -e rollback_hosts=lnx-app01
+#   ansible-playbook playbooks/rollback-linux.yml -e cycle=1 -e mode=snapshot -e rollback_hosts=lnx-app01
+#   ... -e evidence_dir=...            # where the pre-patch manifests are (default evidence/cycle<N>)
+#
+# mode=package : back to the exact package set in <host>-dpkg-pre.txt: downgrade changed packages to their
+#                pre-patch versions, reinstall removed ones (e.g. the old kernel), purge packages the patch added
+#                (e.g. the new kernel - its running-kernel guard is answered so it can go; the host then reboots into
+#                the old kernel), restore the pre-patch holds, start the baseline services, verify the manifest is
+#                identical, run the health checks. Uses the release pocket only (that is where the old versions are).
+# mode=snapshot: Proxmox rollback to pre-patch-cycle<N> via the C6Snapshot API token, start the VM, wait for SSH,
+#                verify the manifest, run the health checks. The snapshot has no RAM state, so the VM boots fresh.
+# Each run writes evidence/<...>/rollback-<mode>-<host>-<time>.json with its timings.
+- name: Rollback plan
+  hosts: localhost
+  gather_facts: false
+  vars:
+    rollback_hosts: lnx-app01
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - cycle is defined and cycle | string is match('^[A-Za-z0-9_-]{1,20}$')
+          - mode is defined and mode in ['package', 'snapshot']
+          - rollback_hosts.split(':') | reject('in', groups['linux_fleet']) | list | length == 0
+        fail_msg: "need -e cycle=<N> -e mode=package|snapshot; rollback_hosts must be linux_fleet hosts"
+        quiet: true
+
+    - name: Resolve paths
+      ansible.builtin.set_fact:
+        c6_root: "{{ playbook_dir | dirname }}"
+        evidence_dir: "{{ evidence_dir | default('evidence/cycle' ~ cycle) }}"
+
+    - name: Pre-patch manifests must exist
+      ansible.builtin.stat:
+        path: "{{ c6_root }}/{{ evidence_dir }}/{{ item }}-dpkg-pre.txt"
+      loop: "{{ rollback_hosts.split(':') }}"
+      register: man
+      failed_when: not man.stat.exists
+
+- name: Rollback ({{ mode }})
+  hosts: "{{ rollback_hosts | default('lnx-app01') }}"
+  serial: 1
+  max_fail_percentage: 0
+  become: true
+  gather_facts: false
+  vars:
+    apt_env: { DEBIAN_FRONTEND: noninteractive, NEEDRESTART_MODE: a, NEEDRESTART_SUSPEND: "1" }
+    dpkg_opts: -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+    ev: "{{ hostvars['localhost'].c6_root }}/{{ hostvars['localhost'].evidence_dir }}"
+    dpkg_pre: "{{ dict(lookup('file', ev ~ '/' ~ inventory_hostname ~ '-dpkg-pre.txt').strip().split('\n') | map('split', '\t')) }}"
+    holds_pre: "{{ lookup('file', ev ~ '/' ~ inventory_hostname ~ '-holds-pre.txt').split() }}"
+    pve_api: &pve_api
+      api_host: "{{ proxmox_api_host }}"
+      api_user: "{{ proxmox_api_user }}"
+      api_token_id: "{{ proxmox_api_token_id }}"
+      api_token_secret: "{{ proxmox_api_token_secret }}"
+      validate_certs: "{{ proxmox_validate_certs }}"
+      ca_path: "{{ proxmox_ca_path }}"
+  tasks:
+    - name: Start
+      ansible.builtin.set_fact:
+        t_start: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+        t_start_epoch: "{{ now(utc=true).timestamp() | int }}"
+        steps: []
+
+    # ---------------- snapshot mode ----------------
+    - name: Snapshot - Proxmox rollback to pre-patch-cycle{{ cycle }}
+      community.proxmox.proxmox_snap:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        snapname: "pre-patch-cycle{{ cycle }}"
+        state: rollback
+        timeout: 600
+      delegate_to: localhost
+      become: false
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: mode == 'snapshot'
+
+    - name: Snapshot - start the VM (no RAM state in the snapshot, so it is stopped after the rollback)
+      community.proxmox.proxmox_kvm:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        state: started
+        timeout: 120
+      delegate_to: localhost
+      become: false
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: mode == 'snapshot'
+
+    - name: Snapshot - wait for SSH
+      ansible.builtin.wait_for_connection:
+        delay: 10
+        timeout: 600
+      when: mode == 'snapshot'
+
+    # ---------------- package mode ----------------
+    - name: Package - current manifest
+      ansible.builtin.shell: dpkg-query -W -f='${Package}\t${Version}\n' | sort
+      register: cur
+      changed_when: false
+      when: mode == 'package'
+
+    - name: Package - plan
+      ansible.builtin.set_fact:
+        to_install: >-
+          {%- set out = [] -%}
+          {%- for p, v in dpkg_pre.items() if p not in cur_map or cur_map[p] != v -%}
+            {%- set _ = out.append(p ~ '=' ~ v) -%}
+          {%- endfor -%}{{ out }}
+        to_purge: "{{ cur_map.keys() | reject('in', dpkg_pre) | list }}"
+      vars:
+        cur_map: "{{ dict(cur.stdout_lines | map('split', '\t')) }}"
+      when: mode == 'package'
+
+    - ansible.builtin.debug:
+        msg: "downgrade/reinstall {{ to_install | length }}: {{ to_install }}; purge {{ to_purge | length }}: {{ to_purge }}"
+      when: mode == 'package'
+
+    - name: Package - release holds (the pre-patch holds are restored below)
+      ansible.builtin.shell: h=$(apt-mark showhold); [ -z "$h" ] || apt-mark unhold $h
+      changed_when: true
+      when: mode == 'package'
+
+    - name: Package - downgrade / reinstall to the pre-patch versions
+      ansible.builtin.command: apt-get install -y -q --allow-downgrades {{ dpkg_opts }} {{ to_install | join(' ') }}
+      environment: "{{ apt_env }}"
+      register: down
+      when: mode == 'package' and to_install | length > 0
+
+    - name: Package - allow removing the running kernel (it was added by the patch; the host reboots next)
+      ansible.builtin.shell: echo "linux-base linux-base/removing-running-kernel boolean false" | debconf-set-selections
+      changed_when: true
+      when: mode == 'package' and to_purge | select('match', '^linux-(image|modules)-') | list | length > 0
+
+    - name: Package - purge what the patch added
+      ansible.builtin.command: apt-get purge -y -q {{ to_purge | join(' ') }}
+      environment: "{{ apt_env }}"
+      register: purged
+      when: mode == 'package' and to_purge | length > 0
+
+    - name: Package - reboot when the running kernel is not the pre-patch one, or a reboot is required
+      ansible.builtin.shell: |
+        k=$(uname -r)
+        if [ ! -e /lib/modules/$k ] || ! dpkg-query -W -f='${db:Status-Abbrev}' linux-image-$k 2>/dev/null | grep -q '^.i' \
+           || [ -e /var/run/reboot-required ]; then echo reboot; else echo no; fi
+      register: need_reboot
+      changed_when: false
+      when: mode == 'package'
+
+    - name: Package - reboot
+      ansible.builtin.reboot:
+        reboot_timeout: 900
+        msg: "C6 package rollback, cycle {{ cycle }}"
+      when: mode == 'package' and need_reboot.stdout == 'reboot'
+
+    - name: Package - restore the pre-patch holds
+      ansible.builtin.command: apt-mark hold {{ holds_pre | join(' ') }}
+      changed_when: true
+      when: mode == 'package' and holds_pre | length > 0
+
+    - name: Package - start the baseline services (a rollback restores service state too)
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: started
+      loop: "{{ c6_health_services[inventory_hostname] }}"
+      when: mode == 'package'
+
+    # ---------------- both modes: verify ----------------
+    - name: Verify - manifest after rollback
+      ansible.builtin.shell: dpkg-query -W -f='${Package}\t${Version}\n' | sort; echo "---"; apt-mark showhold | sort; echo "--- $(uname -r)"
+      register: after
+      changed_when: false
+      check_mode: false          # read-only; in --check it reads the current state (nothing was rolled back)
+
+    - name: Verify - compare with the pre-patch manifest and holds
+      ansible.builtin.set_fact:
+        manifest_diff: >-
+          {%- set out = [] -%}
+          {%- for p in (dpkg_pre.keys() | list + after_map.keys() | list) | unique | sort -%}
+            {%- if dpkg_pre.get(p) != after_map.get(p) -%}
+              {%- set _ = out.append(p ~ ': pre=' ~ dpkg_pre.get(p, 'absent') ~ ' now=' ~ after_map.get(p, 'absent')) -%}
+            {%- endif -%}
+          {%- endfor -%}{{ out }}
+        holds_match: "{{ (after.stdout.split('---')[1].split() | sort) == (holds_pre | sort) }}"
+        kernel_now: "{{ after.stdout.split('--- ')[-1] | trim }}"
+      vars:
+        after_map: "{{ dict(after.stdout.split('---')[0].strip().split('\n') | map('split', '\t')) }}"
+
+    - name: Verify - health checks
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: "after-rollback-{{ mode }}" }
+
+    - name: Result
+      ansible.builtin.set_fact:
+        result:
+          host: "{{ inventory_hostname }}"
+          mode: "{{ mode }}"
+          cycle: "{{ cycle | string }}"
+          snapshot: "{{ 'pre-patch-cycle' ~ cycle if mode == 'snapshot' else '' }}"
+          started: "{{ t_start }}"
+          finished: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+          seconds: "{{ (now(utc=true).timestamp() | int) - (t_start_epoch | int) }}"
+          downgraded_or_reinstalled: "{{ to_install | default([]) | length }}"
+          purged: "{{ to_purge | default([]) }}"
+          rebooted: "{{ (need_reboot.stdout | default('')) == 'reboot' or mode == 'snapshot' }}"
+          kernel_after: "{{ kernel_now }}"
+          manifest_identical: "{{ manifest_diff | length == 0 }}"
+          manifest_diff: "{{ manifest_diff[:50] }}"
+          holds_identical: "{{ holds_match }}"
+          health: "{{ health }}"
+          ok: "{{ manifest_diff | length == 0 and holds_match and health.ok | bool }}"
+
+    - name: Result - write
+      ansible.builtin.copy:
+        dest: "{{ ev }}/rollback-{{ mode }}-{{ inventory_hostname }}-{{ now(utc=true).strftime('%Y%m%dT%H%M%SZ') }}.json"
+        content: "{{ result | to_nice_json }}\n"
+        mode: "0664"
+      delegate_to: localhost
+      become: false
+
+    - ansible.builtin.debug:
+        msg: "{{ mode }} rollback of {{ inventory_hostname }}: {{ result.seconds }} s, manifest identical {{ result.manifest_identical }}, holds identical {{ holds_match }}, health {{ health.ok }}"
+
+    - name: Fail if the host is not back to its pre-patch state
+      ansible.builtin.fail:
+        msg: "rollback incomplete: {{ manifest_diff[:20] }} holds_match={{ holds_match }} health={{ health.ok }}"
+      when: not result.ok | bool and not ansible_check_mode   # --check rolls nothing back, so the diff is expected

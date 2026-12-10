@@ -1,0 +1,218 @@
+# Phase 4: win-dc01 - new forest c6.lab, DNS, C6\svc-ansible, \\win-dc01\Dept, OLD 3rd-party apps, Wazuh agent, baseline.
+# First run (before C6\svc-ansible exists) as the local Administrator:
+#   ansible-playbook playbooks/win-dc01.yml -e c6_win_bootstrap=true
+# Never runs Windows Update. Installers come from /opt/c6-artifacts/windows (verified - see build/SOURCES.md).
+- name: win-dc01 domain controller and outdated baseline
+  hosts: win-dc01
+  gather_facts: false
+  vars:
+    art: /opt/c6-artifacts/windows
+    stage: C:\c6\installers
+    c6_dns_records:
+      lab-gw01: 10.60.0.1
+      ansible-ctl01: 10.60.0.11
+      lnx-app01: 10.60.0.21
+      lnx-web01: 10.60.0.22
+    c6_apps:   # file, expected Authenticode signer (null = vendor does not sign), extra msiexec args,
+               # creates = installed-check path for MSIs win_package cannot detect (Firefox MSI wraps the EXE installer)
+      - { file: 7z2301-x64.msi, signer: null, args: "" }
+      - { file: putty-64bit-0.80-installer.msi, signer: "Simon Tatham", args: "" }
+      - { file: "Firefox Setup 115.0esr.msi", signer: "Mozilla Corporation", args: "INSTALL_MAINTENANCE_SERVICE=false TASKBAR_SHORTCUT=false", creates: C:\Program Files\Mozilla Firefox\firefox.exe }
+  tasks:
+    - name: Pre-flight - Windows Update policy must be NoAutoUpdate=1
+      ansible.windows.win_reg_stat:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+        name: NoAutoUpdate
+      register: wu
+      failed_when: wu.value | default(0) != 1
+
+    - name: Record the exact OS build
+      ansible.windows.win_shell: |
+        $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        [pscustomobject]@{ OSVersion = [Environment]::OSVersion.VersionString
+          Product = $cv.ProductName; Edition = $cv.EditionID; DisplayVersion = $cv.DisplayVersion
+          Build = "$($cv.CurrentBuild).$($cv.UBR)"; InstallDate = [DateTimeOffset]::FromUnixTimeSeconds($cv.InstallDate).ToString('u') } | ConvertTo-Json
+      register: osbuild
+      changed_when: false
+
+    - ansible.builtin.debug:
+        msg: "{{ osbuild.stdout | from_json }}"
+
+    - name: Power - honour ACPI shutdown at the lock screen (Server default ignores it; Proxmox/pve-snapshot.yml need it, no guest agent)
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+        name: shutdownwithoutlogon
+        data: 1
+        type: dword
+
+    # ---------- AD DS: new forest c6.lab ----------
+    - name: AD DS - new forest c6.lab (reboots)
+      microsoft.ad.domain:
+        dns_domain_name: c6.lab
+        domain_netbios_name: C6
+        safe_mode_password: "{{ vault_win_dsrm_password }}"
+        install_dns: true
+        reboot: true
+        reboot_timeout: 1800
+
+    - name: AD DS - wait for AD Web Services (needed by microsoft.ad modules)
+      ansible.windows.win_service_info:
+        name: ADWS
+      register: adws
+      until: adws.services[0].state | default('') == 'started'
+      retries: 30
+      delay: 10
+
+    - name: DNS - forwarder 10.60.0.1 (lab-gw01 dnsmasq), no root hints fallback
+      ansible.windows.win_shell: |
+        $f = (Get-DnsServerForwarder).IPAddress.IPAddressToString
+        if ((@($f) -join ',') -eq '10.60.0.1' -and -not (Get-DnsServerForwarder).UseRootHint) { 'unchanged'; exit 0 }
+        Set-DnsServerForwarder -IPAddress 10.60.0.1 -UseRootHint $false
+        'changed'
+      register: fwd
+      changed_when: fwd.stdout | trim == 'changed'
+
+    - name: DNS - reverse zone 0.60.10.in-addr.arpa (lab-gw01 forwards it here; without it queries would loop)
+      ansible.windows.win_shell: |
+        if (Get-DnsServerZone -Name 0.60.10.in-addr.arpa -ErrorAction SilentlyContinue) { 'unchanged'; exit 0 }
+        Add-DnsServerPrimaryZone -NetworkId 10.60.0.0/24 -ReplicationScope Forest
+        'changed'
+      register: rz
+      changed_when: rz.stdout | trim == 'changed'
+
+    - name: DNS - A + PTR records for the non-domain lab hosts
+      ansible.windows.win_shell: |
+        $n = '{{ item.key }}'; $ip = '{{ item.value }}'
+        $a = Get-DnsServerResourceRecord -ZoneName c6.lab -Name $n -RRType A -ErrorAction SilentlyContinue
+        if ($a -and $a.RecordData.IPv4Address.IPAddressToString -eq $ip) { 'unchanged'; exit 0 }
+        if ($a) { $a | Remove-DnsServerResourceRecord -ZoneName c6.lab -Force }
+        Add-DnsServerResourceRecordA -ZoneName c6.lab -Name $n -IPv4Address $ip -CreatePtr
+        'changed'
+      loop: "{{ c6_dns_records | dict2items }}"
+      loop_control: { label: "{{ item.key }} {{ item.value }}" }
+      register: rr
+      changed_when: rr.stdout | trim == 'changed'
+
+    # ---------- Accounts and share ----------
+    - name: AD - C6\svc-ansible in Domain Admins (lab only)
+      microsoft.ad.user:
+        name: svc-ansible
+        sam_account_name: svc-ansible
+        upn: svc-ansible@c6.lab
+        description: "C6 Ansible service account (ansible-ctl01). Lab only - Domain Admin."
+        password: "{{ vault_win_svc_ansible_password }}"
+        update_password: on_create
+        password_never_expires: true
+        groups:
+          add: [Domain Admins]
+        state: present
+
+    - name: Share - folder C:\Shares\Dept
+      ansible.windows.win_file:
+        path: C:\Shares\Dept
+        state: directory
+
+    - name: Share - \\win-dc01\Dept
+      ansible.windows.win_share:
+        name: Dept
+        path: C:\Shares\Dept
+        description: C6 department share
+        full: Administrators
+        change: C6\Domain Users
+        list: true
+
+    # ---------- OLD third-party apps ----------
+    - name: Apps - stage folder
+      ansible.windows.win_file:
+        path: "{{ stage }}"
+        state: directory
+
+    - name: Apps - copy verified installers
+      ansible.windows.win_copy:
+        src: "{{ art }}/{{ item }}"
+        dest: "{{ stage }}\\{{ item }}"
+      loop: "{{ (c6_apps | map(attribute='file') | list) + [wazuh_agent_msi] }}"
+
+    - name: Apps - Authenticode check on the target (signed vendors must be Valid with the expected signer)
+      ansible.windows.win_shell: |
+        $s = Get-AuthenticodeSignature '{{ stage }}\{{ item.file }}'
+        "$($s.Status) | $($s.SignerCertificate.Subject)"
+      loop: "{{ c6_apps + [{'file': wazuh_agent_msi, 'signer': 'Wazuh'}] }}"
+      loop_control: { label: "{{ item.file }}" }
+      register: sig
+      changed_when: false
+      failed_when: item.signer is not none and not (sig.stdout is search('^Valid \\|') and sig.stdout is search(item.signer))
+
+    - name: Apps - install 7-Zip 23.01, PuTTY 0.80, Firefox ESR 115.0
+      ansible.windows.win_package:
+        path: "{{ stage }}\\{{ item.file }}"
+        arguments: "{{ item.args }}"
+        creates_path: "{{ item.creates | default(omit) }}"
+        state: present
+      loop: "{{ c6_apps }}"
+      loop_control: { label: "{{ item.file }}" }
+
+    - name: Firefox - distribution folder (the MSI does not create it)
+      ansible.windows.win_file:
+        path: C:\Program Files\Mozilla Firefox\distribution
+        state: directory
+
+    - name: Firefox - policies.json (DisableAppUpdate)
+      ansible.windows.win_copy:
+        dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+        content: "{{ {'policies': {'DisableAppUpdate': true}} | to_nice_json }}"
+
+    # Edge has its own updater (not Windows Update). It updated Edge to 156.0 on first network contact (2026-11-03),
+    # before this policy existed. From here on Edge is patched only by the C6 program.
+    - name: Edge - EdgeUpdate policy, updates off (honoured on domain-joined machines)
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\EdgeUpdate
+        name: "{{ item.name }}"
+        data: "{{ item.data }}"
+        type: dword
+      loop:
+        - { name: UpdateDefault, data: 0 }
+        - { name: AutoUpdateCheckPeriodMinutes, data: 0 }
+
+    - name: Edge - EdgeUpdate services disabled
+      ansible.windows.win_service:
+        name: "{{ item }}"
+        start_mode: disabled
+        state: stopped
+      loop: [edgeupdate, edgeupdatem]
+
+    # ---------- Wazuh agent ----------
+    - name: Wazuh - install agent {{ wazuh_agent_version }} and enroll as {{ inventory_hostname }}
+      ansible.windows.win_package:
+        path: "{{ stage }}\\{{ wazuh_agent_msi }}"
+        arguments: WAZUH_MANAGER={{ wazuh_manager }} WAZUH_AGENT_NAME={{ inventory_hostname }}
+        state: present
+
+    - name: Wazuh - service running and automatic
+      ansible.windows.win_service:
+        name: WazuhSvc
+        start_mode: auto
+        state: started
+
+    # ---------- Baseline manifest ----------
+    - name: Baseline - hotfixes, installed programs, OS build
+      ansible.windows.win_shell: |
+        $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        "# win-dc01 baseline"
+        "# $($cv.ProductName) $($cv.EditionID) $($cv.DisplayVersion) build $($cv.CurrentBuild).$($cv.UBR) | $([Environment]::OSVersion.VersionString)"
+        ''
+        '## Get-HotFix'
+        Get-HotFix | Sort-Object HotFixID | Format-Table HotFixID, Description, InstalledOn -AutoSize | Out-String -Width 200
+        '## Installed programs (HKLM Uninstall, 64- and 32-bit)'
+        Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+          Where-Object DisplayName | Sort-Object DisplayName |
+          Format-Table DisplayName, DisplayVersion, Publisher -AutoSize | Out-String -Width 200
+      register: baseline
+      changed_when: false
+
+    - name: Baseline - save to build/manifests/win-dc01-baseline.txt
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../build/manifests/win-dc01-baseline.txt"
+        content: "{{ baseline.stdout_lines | join('\n') }}\n"
+        mode: "0664"
+      delegate_to: localhost

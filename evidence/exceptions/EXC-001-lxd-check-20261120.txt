@@ -1,0 +1,37 @@
+# EXC-001 compensating-control check, 2026-11-20T17:55:27Z, ansible linux_fleet -b (read-only)
+lnx-app01 | CHANGED | rc=0 >>
+## snap list lxd
+lxd   5.0.0-b0287c1  22923  5.0/stable/…  canonical**  -
+## snap services lxd
+Service          Startup  Current   Notes
+lxd.activate     enabled  inactive  -
+lxd.daemon       enabled  inactive  socket-activated
+lxd.user-daemon  enabled  inactive  socket-activated
+## lxd group members
+lxd:x:119:
+## lxd unix socket
+srw-rw---- 1 root lxd 0 Nov 19 13:37 /var/snap/lxd/common/lxd/unix.socket
+## lxd network listeners (tcp, expect none)
+none
+## lxd instances dir
+0
+## snap refresh hold
+hold: 2027-01-31
+lnx-web01 | CHANGED | rc=0 >>
+## snap list lxd
+lxd   5.0.0-b0287c1  22923  5.0/stable/…  canonical**  -
+## snap services lxd
+Service          Startup  Current   Notes
+lxd.activate     enabled  inactive  -
+lxd.daemon       enabled  inactive  socket-activated
+lxd.user-daemon  enabled  inactive  socket-activated
+## lxd group members
+lxd:x:119:
+## lxd unix socket
+srw-rw---- 1 root lxd 0 Nov 19 13:49 /var/snap/lxd/common/lxd/unix.socket
+## lxd network listeners (tcp, expect none)
+none
+## lxd instances dir
+0
+## snap refresh hold
+hold: 2027-01-31

@@ -1,0 +1,52 @@
+
+PLAY [Credcheck - resolve output dir] ******************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths] *******************************************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+PLAY [Credcheck - Linux] *******************************************************
+
+TASK [Installed packages (dpkg)] ***********************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Running kernel] **********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Reboot required?] ********************************************************
+ok: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Packages asking for the reboot] ******************************************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Last finished Wazuh syscollector scan (agent log, converted to UTC)] *****
+ok: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Write credcheck JSON] ****************************************************
+changed: [lnx-app01 -> localhost]
+changed: [lnx-web01 -> localhost]
+
+PLAY [Credcheck - Windows] *****************************************************
+
+TASK [Hotfixes, OS build and installed programs] *******************************
+ok: [win-dc01]
+
+TASK [Write credcheck JSON] ****************************************************
+changed: [win-dc01 -> localhost]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=5    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+lnx-web01                  : ok=5    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+localhost                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+win-dc01                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

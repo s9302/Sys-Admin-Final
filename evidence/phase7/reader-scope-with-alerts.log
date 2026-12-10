@@ -1,0 +1,14 @@
+PASS  authenticate as c6-reader: HTTP 200 roles=['own_index', 'c6-reader']
+PASS  unfiltered search sees only 010-012: HTTP 200 docs per agent={'011': 15176, '010': 14781, '012': 3898}
+PASS  explicit query for agent 000 returns nothing: HTTP 200 hits=0
+PASS  search wazuh-archives-* denied: HTTP 200 shards=0
+PASS  search wazuh-states-inventory-packages-* denied: HTTP 403
+PASS  search .opendistro_security denied: HTTP 403
+PASS  search _all denied: HTTP 403
+PASS  alerts: unfiltered search sees only 010-012: HTTP 200 docs per agent={'012': 3244, '011': 1595, '010': 598}
+PASS  alerts: explicit query for agent 000 returns nothing: HTTP 200 hits=0
+PASS  alerts: write denied: HTTP 403
+PASS  _cat/indices denied: HTTP 403
+PASS  write to vuln index denied: HTTP 403
+PASS  delete denied: HTTP 403
+RESULT: 13 passed, 0 failed

@@ -1,0 +1,54 @@
+{
+    "cycle": "rbtest1",
+    "downgraded_or_reinstalled": 0,
+    "finished": "2026-11-04T03:21:54Z",
+    "health": {
+        "at": "2026-11-04T03:21:54Z",
+        "checks": [
+            {
+                "check": "service ssh",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service mariadb",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service smbd",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "service wazuh-agent",
+                "detail": "active",
+                "ok": true
+            },
+            {
+                "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                "detail": "5",
+                "ok": true
+            },
+            {
+                "check": "smbclient -L //10.60.0.21 lists c6share",
+                "detail": "rc=0 ",
+                "ok": true
+            }
+        ],
+        "label": "after-rollback-snapshot",
+        "ok": true
+    },
+    "holds_identical": true,
+    "host": "lnx-app01",
+    "kernel_after": "5.15.0-25-generic",
+    "manifest_diff": [],
+    "manifest_identical": true,
+    "mode": "snapshot",
+    "ok": true,
+    "purged": [],
+    "rebooted": true,
+    "seconds": 54,
+    "snapshot": "pre-patch-cyclerbtest1",
+    "started": "2026-11-04T03:21:00Z"
+}

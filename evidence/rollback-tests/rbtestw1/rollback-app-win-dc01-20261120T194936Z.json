@@ -1,0 +1,77 @@
+{
+    "app": "7zip",
+    "cycle": "rbtestw1",
+    "detail": {
+        "now": [
+            [
+                "7-Zip 23.01 (x64 edition)|23.01.00.0"
+            ]
+        ],
+        "removed": [
+            [
+                "msiexec /x {23170F69-40C1-2702-2606-000001000000} (7-Zip 26.06 (x64 edition) 26.06.00.0) rc=0"
+            ]
+        ]
+    },
+    "finished": "2026-11-20T19:49:36Z",
+    "health": {
+        "dcdiag_advertising": {
+            "detail": "passed 2; failed: ",
+            "ok": true
+        },
+        "dcdiag_dns": {
+            "detail": "passed 3; failed: ",
+            "ok": true
+        },
+        "dcdiag_services": {
+            "detail": "passed 2; failed: ",
+            "ok": true
+        },
+        "dns_lnx-web01": {
+            "detail": "10.60.0.22",
+            "ok": true
+        },
+        "os_build": {
+            "detail": "20348.5870",
+            "ok": true
+        },
+        "service_DNS": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_Kdc": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_NTDS": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_Netlogon": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_W32Time": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_WazuhSvc": {
+            "detail": "Running",
+            "ok": true
+        },
+        "share_Dept": {
+            "detail": "listed, 0 entries",
+            "ok": true
+        },
+        "time_sync": {
+            "detail": "10.60.0.1",
+            "ok": true
+        }
+    },
+    "health_ok": true,
+    "host": "win-dc01",
+    "mode": "app",
+    "ok": true,
+    "seconds": 57,
+    "started": "2026-11-20T19:48:39Z"
+}

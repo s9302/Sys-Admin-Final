@@ -1,0 +1,7 @@
+host: lnx-web01
+packages requested: ['ghostscript']
+changed: False
+installed:
+ghostscript	9.55.0~dfsg1-0ubuntu5
+libgs9:amd64	9.55.0~dfsg1-0ubuntu5
+health after ok=True

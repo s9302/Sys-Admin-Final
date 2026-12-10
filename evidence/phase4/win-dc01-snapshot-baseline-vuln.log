@@ -1,0 +1,21 @@
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+ok: [win-dc01 -> localhost]
+
+TASK [Snapshot present: baseline-vuln] *****************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+ok: [win-dc01]
+
+PLAY RECAP *********************************************************************
+win-dc01                   : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

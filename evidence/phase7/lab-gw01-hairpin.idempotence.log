@@ -1,0 +1,29 @@
+
+PLAY [Configure lab-gw01] ******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lab-gw01]
+
+TASK [Install chrony (NTP server for the lab)] *********************************
+ok: [lab-gw01]
+
+TASK [chrony - serve time to 10.60.0.0/24] *************************************
+ok: [lab-gw01]
+
+TASK [dnsmasq - lab DNS forwarder] *********************************************
+ok: [lab-gw01]
+
+TASK [sysctl - IPv4 forwarding] ************************************************
+ok: [lab-gw01]
+
+TASK [nftables ruleset (validated with nft -c before install)] *****************
+ok: [lab-gw01]
+
+TASK [Services enabled] ********************************************************
+ok: [lab-gw01] => (item=nftables)
+ok: [lab-gw01] => (item=dnsmasq)
+ok: [lab-gw01] => (item=chrony)
+
+PLAY RECAP *********************************************************************
+lab-gw01                   : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

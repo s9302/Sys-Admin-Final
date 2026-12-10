@@ -1,0 +1,218 @@
+
+PLAY [Patch plan] **************************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Resolve paths and run id] ************************************************
+ok: [localhost]
+
+TASK [Scope - packages per host from evidence/cycle0/findings-ranked.csv] ******
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => (item=lnx-app01) => 
+    msg: 'lnx-app01: 686 findings in scope, 110 packages'
+ok: [localhost] => (item=lnx-web01) => 
+    msg: 'lnx-web01: 11451 findings in scope, 248 packages'
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Snapshot present: pre-patch-cyclerbtest1] ********************************
+changed: [lnx-app01 -> localhost]
+changed: [lnx-web01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+PLAY [Pre-flight manifests] ****************************************************
+
+TASK [Pre-flight - apt sources must be the release pocket only, no patch window left open] ***
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - dpkg and hold manifests] ************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - save manifests to the evidence dir] *************************
+changed: [lnx-web01 -> localhost] => (item=dpkg-pre)
+changed: [lnx-app01 -> localhost] => (item=dpkg-pre)
+changed: [lnx-web01 -> localhost] => (item=holds-pre)
+changed: [lnx-app01 -> localhost] => (item=holds-pre)
+
+TASK [Pre-flight - keep for the patch play] ************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+PLAY [Patch waves (canary first)] **********************************************
+
+TASK [Host record - start] *****************************************************
+ok: [lnx-app01]
+
+TASK [Packages - installed set] ************************************************
+ok: [lnx-app01]
+
+TASK [Plan - apt targets (kernel ABI packages -> kernel meta packages)] ********
+ok: [lnx-app01]
+
+TASK [Patch window - open jammy-updates + jammy-security] **********************
+changed: [lnx-app01]
+
+TASK [Patch window - apt update] ***********************************************
+ok: [lnx-app01]
+
+TASK [Unhold the packages being patched (and the old kernel ABI, purged after reboot)] ***
+changed: [lnx-app01]
+
+TASK [Simulate the upgrade (refuses held/broken changes before anything is installed)] ***
+ok: [lnx-app01]
+
+TASK [Apply the upgrade] *******************************************************
+changed: [lnx-app01]
+
+TASK [Reboot needed?] **********************************************************
+ok: [lnx-app01]
+
+TASK [Reboot (/var/run/reboot-required exists)] ********************************
+changed: [lnx-app01]
+
+TASK [Running kernel after patching] *******************************************
+ok: [lnx-app01]
+
+TASK [Purge the old kernel ABI (only when a newer kernel is running)] **********
+changed: [lnx-app01] => (item=5.15.0-25)
+
+TASK [TEST HOOK - stop smbd on the canary (deliberate health-check failure)] ***
+changed: [lnx-app01]
+
+TASK [Health checks after patching] ********************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-app01
+
+TASK [Health (after-patch) - services active] **********************************
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Health (after-patch) - SQL query on c6lab.assets] ************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - smbclient share list from ansible-ctl01] **********
+ok: [lnx-app01 -> localhost]
+
+TASK [Health (after-patch) - HTTP via the WAN IP (published path)] *************
+skipping: [lnx-app01]
+
+TASK [Health (after-patch) - collect] ******************************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - result] *******************************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - report] *******************************************
+ok: [lnx-app01] => 
+    msg:
+    - 'service ssh: True'
+    - 'service mariadb: True'
+    - 'service smbd: False'
+    - 'service wazuh-agent: True'
+    - 'SQL SELECT COUNT(*) FROM c6lab.assets = 5: True'
+    - 'smbclient -L //10.60.0.21 lists c6share: False'
+
+TASK [Host record - health after patching] *************************************
+ok: [lnx-app01]
+
+TASK [Stop on a failed health check] *******************************************
+[ERROR]: Task failed: Action failed: health check failed on lnx-app01: ['service smbd', 'smbclient -L //10.60.0.21 lists c6share']
+Origin: /opt/c6/playbooks/patch-linux.yml:249:11
+
+247             rec: "{{ rec | combine({'health': [health]}) }}"
+248
+249         - name: Stop on a failed health check
+              ^ column 11
+
+fatal: [lnx-app01]: FAILED! => 
+    changed: false
+    msg: 'health check failed on lnx-app01: [''service smbd'', ''smbclient -L //10.60.0.21
+        lists c6share'']'
+
+TASK [Record the failure (the always section still runs, then the host is failed)] ***
+ok: [lnx-app01]
+
+TASK [Patch window - close (release pocket only again)] ************************
+changed: [lnx-app01]
+
+TASK [Patch window - apt update (release pocket only)] *************************
+ok: [lnx-app01]
+
+TASK [Re-hold (baseline holds still installed + the new kernel ABI if the old one was held)] ***
+ok: [lnx-app01]
+
+TASK [Post manifest] ***********************************************************
+ok: [lnx-app01]
+
+TASK [Post manifest - save] ****************************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [Sources check (must be release pocket only again)] ***********************
+ok: [lnx-app01]
+
+TASK [Host record - finish] ****************************************************
+ok: [lnx-app01]
+
+TASK [Host record - package version changes] ***********************************
+ok: [lnx-app01]
+
+TASK [Run log - add this host and write] ***************************************
+ok: [lnx-app01 -> localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [Fail this host (stops the run; later waves do not start)] ****************
+[ERROR]: Task failed: Action failed: lnx-app01: Stop on a failed health check - health check failed on lnx-app01: ['service smbd', 'smbclient -L //10.60.0.21 lists c6share']
+Origin: /opt/c6/playbooks/patch-linux.yml:404:7
+
+402           become: false
+403
+404     - name: Fail this host (stops the run; later waves do not start)
+          ^ column 7
+
+fatal: [lnx-app01]: FAILED! => 
+    changed: false
+    msg: 'lnx-app01: Stop on a failed health check - health check failed on lnx-app01:
+        [''service smbd'', ''smbclient -L //10.60.0.21 lists c6share'']'
+
+NO MORE HOSTS LEFT *************************************************************
+
+NO MORE HOSTS LEFT *************************************************************
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=38   changed=11   unreachable=0    failed=1    skipped=4    rescued=1    ignored=0   
+lnx-web01                  : ok=6    changed=2    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+localhost                  : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+EXIT=2

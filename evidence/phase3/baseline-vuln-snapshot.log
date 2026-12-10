@@ -1,0 +1,27 @@
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+changed: [lnx-app01 -> localhost]
+changed: [lnx-web01 -> localhost]
+
+TASK [Snapshot present: baseline-vuln] *****************************************
+changed: [lnx-web01 -> localhost]
+changed: [lnx-app01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+changed: [lnx-app01 -> localhost]
+changed: [lnx-web01 -> localhost]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+lnx-web01                  : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

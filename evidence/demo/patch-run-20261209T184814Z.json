@@ -1,0 +1,177 @@
+{
+    "alert_check": true,
+    "cycle": "demo",
+    "findings_csv": "evidence/demo/findings-demo-patch.csv",
+    "finished": "2026-12-09T18:50:26Z",
+    "hosts": {
+        "lnx-app01": {
+            "added": [],
+            "alert_check": {
+                "error": "",
+                "output": "{\n \"agent\": \"011\",\n \"min_level\": 10,\n \"since\": \"2026-12-09T18:49:06Z\",\n \"until\": \"now\",\n \"shards\": 120,\n \"alerts\": 0,\n \"first\": []\n}",
+                "rc": 0,
+                "result": "pass: no alerts"
+            },
+            "apt_targets": [
+                "jq",
+                "libjq1",
+                "unzip"
+            ],
+            "canary": true,
+            "findings_in_scope": 31,
+            "finished": "2026-12-09T18:50:19Z",
+            "health": [
+                {
+                    "at": "2026-12-09T18:49:06Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": true
+                },
+                {
+                    "at": "2026-12-09T18:50:10Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=0 ",
+                            "ok": true
+                        }
+                    ],
+                    "label": "after-soak",
+                    "ok": true
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "jq",
+                "libjq1",
+                "unzip"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 3,
+            "soak": {
+                "end": "2026-12-09T18:50:10Z",
+                "minutes": 1,
+                "start": "2026-12-09T18:49:06Z"
+            },
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-09T18:48:23Z",
+            "status": "ok",
+            "test_hook": "",
+            "upgraded": [
+                {
+                    "from": "1.6-2.1ubuntu3",
+                    "package": "jq",
+                    "to": "1.6-2.1ubuntu3.3"
+                },
+                {
+                    "from": "1.6-2.1ubuntu3",
+                    "package": "libjq1",
+                    "to": "1.6-2.1ubuntu3.3"
+                },
+                {
+                    "from": "6.0-26ubuntu3",
+                    "package": "unzip",
+                    "to": "6.0-26ubuntu3.2"
+                }
+            ]
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261209T184814Z",
+    "scope": "all",
+    "snapshot": "pre-patch-cycledemo",
+    "soak_minutes": 1,
+    "started": "2026-12-09T18:48:16Z",
+    "status": "completed",
+    "test_hook": ""
+}

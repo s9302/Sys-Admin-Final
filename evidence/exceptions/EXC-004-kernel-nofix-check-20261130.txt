@@ -1,0 +1,11 @@
+EXC-004 evidence: no-fix kernel CVEs on linux-image-5.15.0-204-generic (re-check of the EXC-002 control)
+Collected 2026-11-30T22:15Z (Mon 15:15 MST) by Claude for Spencer Smith, after emergency change 3-e1. Read-only.
+
+1. No newer kernel: newest linux-image-5.15.0-*-generic in jammy-updates main amd64 is 5.15.0-204 (archive.ubuntu.com,
+   2026-11-30; also checked 2026-11-28 for jammy-updates + jammy-security). Both hosts run 5.15.0-204-generic.
+2. Exposure (ansible -b):
+   lnx-web01 listening: *:80, 0.0.0.0:22, [::]:22, 127.0.0.53:53 (unchanged since 2026-11-23)
+   lnx-app01 listening: 139/445 (smbd), 22, 127.0.0.1:3306, 127.0.0.53:53 (unchanged)
+   group sudo: c6admin only (both). sshd: passwordauthentication no, pubkeyauthentication yes, permitrootlogin without-password.
+   sysctl unprivileged_bpf_disabled=2, kptr_restrict=1, dmesg_restrict=1, unprivileged_userns_clone=1 (known gap, POAM-002).
+3. ksmbd module absent on both hosts. 0 of the EXC-004 rows are on CISA KEV.

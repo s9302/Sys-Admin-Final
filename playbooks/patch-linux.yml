@@ -1,0 +1,451 @@
+# Phase 7: patch the outdated Linux fleet in waves - canary (lnx-app01) first, then lnx-web01.
+#
+#   ansible-playbook playbooks/patch-linux.yml -e cycle=1                       # P1/P2 packages from cycle 0's ranking
+#   ... -e scope=all                     # every package with an open finding (default p1p2)
+#   ... -e findings_csv=evidence/cycle0/findings-ranked.csv   # default: evidence/cycle<N-1>/findings-ranked.csv
+#   ... -e soak_minutes=60               # soak after the canary (default: config/policy.yml windows.canary_soak_minutes)
+#   ... -e approver="Ryan Rushton"       # recorded in evidence/cycle<N>/change-record.md
+#   ... -e alert_check=false             # skip the alert check (recorded as skipped in the run log)
+#   ... -e test_hook=stop_smbd           # TEST ONLY: stop smbd on the canary after patching, so its health check fails
+#   ... -e patch_hosts=lnx-app01         # default lnx-app01:lnx-web01 (canary must come first)
+#
+# Pre-flight: snapshot every target as pre-patch-cycle<N> (pve-snapshot.yml), dpkg + hold manifests to the evidence dir.
+# Per host (serial: 1, max_fail_percentage: 0 - any failure stops the run, later waves never start):
+#   open jammy-updates + jammy-security (patch window only) -> unhold the packages in scope -> simulate -> apply
+#   -> reboot if /var/run/reboot-required -> purge the old kernel ABI if a new kernel booted -> health checks
+#   -> canary only: soak, health checks again, no Wazuh alerts of level >= 10 from it during the soak
+#   ALWAYS (also on failure): close the patch window (release pocket only), re-hold, post manifest, JSON run log.
+# Old kernels: Wazuh reports the installed linux-image-5.15.0-25-generic package, so the finding only closes when
+# that package is gone. The scope maps it to the kernel meta packages; the old ABI is purged after the new one boots.
+- name: Patch plan
+  hosts: localhost
+  gather_facts: false
+  vars:
+    scope: p1p2
+    patch_hosts: lnx-app01:lnx-web01
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - cycle is defined and cycle | string is match('^[A-Za-z0-9_-]{1,20}$')
+          - scope in ['p1p2', 'all']
+          - (patch_hosts.split(':') | first) in groups['canary']
+          - patch_hosts.split(':') | reject('in', groups['linux_fleet']) | list | length == 0
+          - test_hook | default('') in ['', 'stop_smbd']
+        fail_msg: "need -e cycle=<N>; scope p1p2|all; patch_hosts = linux_fleet hosts, canary first; test_hook '' or stop_smbd"
+        quiet: true
+
+    - name: Resolve paths and run id
+      ansible.builtin.set_fact:
+        policy_soak: "{{ (lookup('ansible.builtin.file', playbook_dir ~ '/../config/policy.yml') | from_yaml).windows.canary_soak_minutes | int }}"
+        c6_root: "{{ playbook_dir | dirname }}"
+        findings_csv: "{{ findings_csv | default('evidence/cycle' ~ ((cycle | int) - 1) ~ '/findings-ranked.csv') }}"
+        evidence_dir: "{{ evidence_dir | default('evidence/cycle' ~ cycle) }}"
+        run_id: "{{ now(utc=true).strftime('%Y%m%dT%H%M%SZ') }}"
+
+    - name: Scope - packages per host from {{ findings_csv }}
+      ansible.builtin.command:
+        cmd: scripts/patch_scope.py --findings {{ findings_csv }} --hosts {{ patch_hosts.split(':') | join(',') }} --scope {{ scope }}
+        chdir: "{{ c6_root }}"
+      register: scope_out
+      changed_when: false
+      check_mode: false
+
+    - name: Evidence directory
+      ansible.builtin.file:
+        path: "{{ c6_root }}/{{ evidence_dir }}"
+        state: directory
+        mode: "2775"
+
+    - name: Run log - start
+      ansible.builtin.set_fact:
+        patch_scope: "{{ scope_out.stdout | from_json }}"
+        run_log_path: "{{ c6_root }}/{{ evidence_dir }}/patch-run-{{ run_id }}.json"
+        run_log:
+          run_id: "{{ run_id }}"
+          playbook: playbooks/patch-linux.yml
+          cycle: "{{ cycle | string }}"
+          scope: "{{ scope }}"
+          findings_csv: "{{ findings_csv }}"
+          patch_hosts: "{{ patch_hosts.split(':') }}"
+          snapshot: "pre-patch-cycle{{ cycle }}"
+          soak_minutes: "{{ soak_minutes | default(hostvars['localhost'].policy_soak) | int }}"
+          alert_check: "{{ alert_check | default(true) | bool }}"
+          test_hook: "{{ test_hook | default('') }}"
+          started: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+          status: "incomplete - the playbook stopped before the end (see hosts)"
+          hosts: {}
+
+    - name: Run log - write
+      ansible.builtin.copy:
+        dest: "{{ run_log_path }}"
+        content: "{{ run_log | to_nice_json }}\n"
+        mode: "0664"
+
+    - name: Change record (appended per platform)
+      ansible.builtin.blockinfile:
+        path: "{{ c6_root }}/{{ evidence_dir }}/change-record.md"
+        create: true
+        mode: "0664"
+        marker: "<!-- {mark} linux {{ run_id }} -->"
+        block: |
+          ## Linux fleet - patch run {{ run_id }} (cycle {{ cycle }})
+
+          | Field | Value |
+          |---|---|
+          | Scope | {{ scope }} from `{{ findings_csv }}`: {% for h, v in patch_scope.items() %}{{ h }} {{ v.findings }} findings / {{ v.packages | length }} packages{{ '; ' if not loop.last }}{% endfor %} |
+          | Order | {{ patch_hosts.split(':') | join(' -> ') }} (canary first, serial 1, max_fail_percentage 0) |
+          | Canary soak | {{ soak_minutes | default(policy_soak) }} min, then no Wazuh level >= 10 alerts from the canary |
+          | Approver | {{ approver | default('not recorded') }} |
+          | Window | {{ window | default('standard: Saturday 19:00-22:00 America/Denver') }} |
+          | Start (UTC) | {{ run_log.started }} |
+          | Rollback plan | `rollback-linux.yml -e mode=package` (pre-patch manifest) or `-e mode=snapshot` to pre-patch-cycle{{ cycle }} |
+
+    - ansible.builtin.debug:
+        msg: "{{ item.key }}: {{ item.value.findings }} findings in scope, {{ item.value.packages | length }} packages"
+      loop: "{{ patch_scope | dict2items }}"
+      loop_control: { label: "{{ item.key }}" }
+
+- name: Pre-flight snapshots
+  ansible.builtin.import_playbook: pve-snapshot.yml
+  vars:
+    target: "{{ patch_hosts | default('lnx-app01:lnx-web01') }}"
+    snap_name: "pre-patch-cycle{{ cycle }}"
+    snap_description: "C6 pre-patch snapshot, cycle {{ cycle }} ({{ now(utc=true).strftime('%Y-%m-%dT%H:%MZ') }}, online, no RAM)"
+
+- name: Pre-flight manifests
+  hosts: "{{ patch_hosts | default('lnx-app01:lnx-web01') }}"
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Pre-flight - apt sources must be the release pocket only, no patch window left open
+      ansible.builtin.shell: |
+        grep -vE '^\s*(#|$)' /etc/apt/sources.list
+        find /etc/apt/sources.list.d -type f \( -name '*.list' -o -name '*.sources' \) | wc -l
+      register: src
+      changed_when: false
+      check_mode: false
+      failed_when: >-
+        src.stdout_lines != ['deb http://archive.ubuntu.com/ubuntu jammy main restricted universe', '0']
+
+    - name: Pre-flight - dpkg and hold manifests
+      ansible.builtin.shell: |
+        dpkg-query -W -f='${Package}\t${Version}\n' | sort
+        echo '---HOLDS---'
+        apt-mark showhold | sort
+        echo "---KERNEL--- $(uname -r)"
+      register: pre
+      changed_when: false
+      check_mode: false
+
+    - name: Pre-flight - save manifests to the evidence dir
+      ansible.builtin.copy:
+        dest: "{{ hostvars['localhost'].c6_root }}/{{ hostvars['localhost'].evidence_dir }}/{{ inventory_hostname }}-{{ item.name }}.txt"
+        content: "{{ item.lines | join('\n') }}\n"
+        mode: "0664"
+      loop:
+        - { name: dpkg-pre, lines: "{{ pre.stdout.split('---HOLDS---')[0].strip().split('\n') }}" }
+        - { name: holds-pre, lines: "{{ pre.stdout.split('---HOLDS---')[1].split('---KERNEL---')[0].strip().split('\n') }}" }
+      loop_control: { label: "{{ item.name }}" }
+      delegate_to: localhost
+      become: false
+
+    - name: Pre-flight - keep for the patch play
+      ansible.builtin.set_fact:
+        dpkg_pre: "{{ dict(pre.stdout.split('---HOLDS---')[0].strip().split('\n') | map('split', '\t')) }}"
+        holds_pre: "{{ pre.stdout.split('---HOLDS---')[1].split('---KERNEL---')[0].split() }}"
+        kernel_pre: "{{ pre.stdout.split('---KERNEL---')[1] | trim }}"
+
+- name: Patch waves (canary first)
+  hosts: "{{ patch_hosts | default('lnx-app01:lnx-web01') }}"
+  order: inventory
+  serial: 1
+  max_fail_percentage: 0
+  become: true
+  gather_facts: false
+  vars:
+    apt_env: { DEBIAN_FRONTEND: noninteractive, NEEDRESTART_MODE: a, NEEDRESTART_SUSPEND: "1" }
+    dpkg_opts: -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+    kernel_abi_re: '^linux-(image|modules|modules-extra|headers)-([0-9]+\.[0-9]+\.[0-9]+-[0-9]+)(-generic)?$'
+    kernel_metas: [linux-virtual, linux-image-virtual, linux-headers-virtual, linux-generic, linux-image-generic, linux-headers-generic]
+    plan: "{{ hostvars['localhost'].patch_scope[inventory_hostname] }}"
+    is_canary: "{{ inventory_hostname in groups['canary'] }}"
+  tasks:
+    - name: Host record - start
+      ansible.builtin.set_fact:
+        rec:
+          started: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+          canary: "{{ is_canary }}"
+          findings_in_scope: "{{ plan.findings }}"
+          packages_in_scope: "{{ plan.packages }}"
+          kernel_before: "{{ kernel_pre }}"
+        patch_failed: false
+
+    - block:
+        - name: Packages - installed set
+          ansible.builtin.package_facts:
+
+        - name: Plan - apt targets (kernel ABI packages -> kernel meta packages)
+          ansible.builtin.set_fact:
+            old_kernel_abis: "{{ plan.packages | select('match', kernel_abi_re) | map('regex_replace', kernel_abi_re, '\\2') | unique }}"
+            apt_targets: >-
+              {{ (plan.packages | reject('match', kernel_abi_re) | select('in', ansible_facts.packages) | list)
+                 + ((kernel_metas | select('in', ansible_facts.packages) | list)
+                    if (plan.packages | select('match', kernel_abi_re) | list) else []) }}
+
+        - name: Patch window - open jammy-updates + jammy-security
+          ansible.builtin.copy:
+            dest: /etc/apt/sources.list.d/c6-patch-window.list
+            content: |
+              # C6 patch window (patch-linux.yml run {{ hostvars['localhost'].run_id }}). Removed when the run ends.
+              deb http://archive.ubuntu.com/ubuntu jammy-updates main restricted universe
+              deb http://security.ubuntu.com/ubuntu jammy-security main restricted universe
+            mode: "0644"
+
+        - name: Patch window - apt update
+          ansible.builtin.command: apt-get update -q
+          changed_when: false
+
+        - name: Unhold the packages being patched (and the old kernel ABI, purged after reboot)
+          ansible.builtin.command: apt-mark unhold {{ to_unhold | join(' ') }}
+          vars:
+            to_unhold: >-
+              {{ holds_pre | select('in', apt_targets
+                 + (holds_pre | select('match', kernel_abi_re) | list if old_kernel_abis else [])) | list }}
+          when: to_unhold | length > 0
+          register: unhold
+
+        - name: Simulate the upgrade (refuses held/broken changes before anything is installed)
+          ansible.builtin.command: apt-get -s install --only-upgrade {{ dpkg_opts }} {{ apt_targets | join(' ') }}
+          environment: "{{ apt_env }}"
+          register: sim
+          changed_when: false
+
+        - name: Apply the upgrade
+          ansible.builtin.command: apt-get install -y -q --only-upgrade {{ dpkg_opts }} {{ apt_targets | join(' ') }}
+          environment: "{{ apt_env }}"
+          register: apply
+          when: apt_targets | length > 0
+
+        - name: Reboot needed?
+          ansible.builtin.stat:
+            path: /var/run/reboot-required
+          register: rr
+
+        - name: Reboot (/var/run/reboot-required exists)
+          ansible.builtin.reboot:
+            reboot_timeout: 900
+            msg: "C6 patch cycle {{ cycle }} reboot"
+          when: rr.stat.exists
+
+        - name: Running kernel after patching
+          ansible.builtin.command: uname -r
+          register: kernel_after
+          changed_when: false
+          check_mode: false
+
+        - name: Purge the old kernel ABI (only when a newer kernel is running)
+          ansible.builtin.shell: |
+            set -e
+            pkgs=$(dpkg-query -W -f='${Package} ${db:Status-Abbrev}\n' | awk '$2 ~ /^.i/ {print $1}' \
+                   | grep -E '^linux-(image|modules|modules-extra|headers)-{{ item | regex_escape }}(-generic)?$' || true)
+            [ -n "$pkgs" ] || { echo "none installed"; exit 0; }
+            apt-get purge -y -q $pkgs
+            echo "purged: $(echo $pkgs)"
+          environment: "{{ apt_env }}"
+          loop: "{{ old_kernel_abis }}"
+          register: purge
+          when: not kernel_after.stdout.startswith(item ~ '-')
+
+        - name: TEST HOOK - stop smbd on the canary (deliberate health-check failure)
+          ansible.builtin.systemd:
+            name: smbd
+            state: stopped
+          when: test_hook | default('') == 'stop_smbd' and is_canary
+
+        - name: Health checks after patching
+          ansible.builtin.include_tasks: tasks/linux-health.yml
+          vars: { health_label: after-patch }
+
+        - name: Host record - health after patching
+          ansible.builtin.set_fact:
+            rec: "{{ rec | combine({'health': [health]}) }}"
+
+        - name: Stop on a failed health check
+          ansible.builtin.fail:
+            msg: "health check failed on {{ inventory_hostname }}: {{ health.checks | rejectattr('ok') | map(attribute='check') | list }}"
+          when: not health.ok | bool
+
+        - name: Canary soak
+          when: is_canary and (soak_minutes | default(hostvars['localhost'].policy_soak) | int) > 0
+          block:
+            - name: Soak - start
+              ansible.builtin.set_fact:
+                soak_start: "{{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}"
+
+            - name: Soak - wait {{ soak_minutes | default(hostvars['localhost'].policy_soak) }} minutes
+              ansible.builtin.pause:
+                minutes: "{{ soak_minutes | default(hostvars['localhost'].policy_soak) | int }}"
+
+            - name: Soak - health checks again
+              ansible.builtin.include_tasks: tasks/linux-health.yml
+              vars: { health_label: after-soak }
+
+            - name: Host record - health after soak
+              ansible.builtin.set_fact:
+                rec: "{{ rec | combine({'health': rec.health + [health],
+                                        'soak': {'minutes': soak_minutes | default(hostvars['localhost'].policy_soak) | int, 'start': soak_start,
+                                                 'end': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ')}}) }}"
+
+            - name: Stop on a failed health check after the soak
+              ansible.builtin.fail:
+                msg: "health check failed after soak on {{ inventory_hostname }}"
+              when: not health.ok | bool
+
+            - name: Soak - no Wazuh alerts of level >= 10 from the canary
+              ansible.builtin.command:
+                cmd: scripts/check_alerts.py --agent {{ wazuh_agent_id }} --since {{ soak_start }} --min-level 10
+                chdir: "{{ hostvars['localhost'].c6_root }}"
+              register: alerts
+              changed_when: false
+              failed_when: false
+              delegate_to: localhost
+              become: false
+              when: alert_check | default(true) | bool
+
+            - name: Host record - alert check
+              ansible.builtin.set_fact:
+                rec: "{{ rec | combine({'alert_check': alert_result}) }}"
+              vars:
+                alert_result: >-
+                  {{ {'result': 'skipped (-e alert_check=false)'} if alerts is skipped else
+                     {'result': {0: 'pass: no alerts', 1: 'FAIL: alerts found', 3: 'FAIL: query failed'}[alerts.rc]
+                                | default('FAIL: rc ' ~ alerts.rc),
+                      'rc': alerts.rc, 'output': alerts.stdout | default(''), 'error': alerts.stderr | default('')} }}
+
+            - name: Stop if the canary raised alerts (or the check could not run)
+              ansible.builtin.fail:
+                msg: "alert check on {{ inventory_hostname }}: {{ rec.alert_check.result }} {{ alerts.stderr | default('') }}"
+              when: alerts is not skipped and alerts.rc != 0
+
+      rescue:
+        - name: Record the failure (the always section still runs, then the host is failed)
+          ansible.builtin.set_fact:
+            patch_failed: true
+            rec: "{{ rec | combine({'failed_task': ansible_failed_task.name | default('?'),
+                                    'failed_msg': (ansible_failed_result.msg | default(ansible_failed_result.stderr | default('')))
+                                                  | string | truncate(2000)}) }}"
+
+      always:
+        - name: Patch window - close (release pocket only again)
+          ansible.builtin.file:
+            path: /etc/apt/sources.list.d/c6-patch-window.list
+            state: absent
+
+        - name: Patch window - apt update (release pocket only)
+          ansible.builtin.command: apt-get update -q
+          changed_when: false
+          failed_when: false
+
+        - name: Re-hold (baseline holds still installed + the new kernel ABI if the old one was held)
+          ansible.builtin.shell: |
+            want=""
+            for p in {{ holds_pre | join(' ') }}; do
+              dpkg-query -W -f='${db:Status-Abbrev}' "$p" 2>/dev/null | grep -q '^.i' && want="$want $p"
+            done
+            if echo " {{ holds_pre | join(' ') }} " | grep -qE ' linux-image-[0-9]'; then
+              k=$(uname -r)
+              for p in linux-image-$k linux-modules-$k; do
+                dpkg-query -W -f='${db:Status-Abbrev}' "$p" 2>/dev/null | grep -q '^.i' && want="$want $p"
+              done
+            fi
+            apt-mark hold $want >/dev/null
+            apt-mark showhold | sort
+          register: rehold
+          changed_when: false
+
+        - name: Post manifest
+          ansible.builtin.shell: dpkg-query -W -f='${Package}\t${Version}\n' | sort; echo "---KERNEL--- $(uname -r)"
+          register: post
+          changed_when: false
+          check_mode: false
+
+        - name: Post manifest - save
+          ansible.builtin.copy:
+            dest: "{{ hostvars['localhost'].c6_root }}/{{ hostvars['localhost'].evidence_dir }}/{{ inventory_hostname }}-dpkg-post.txt"
+            content: "{{ post.stdout.split('---KERNEL---')[0] }}"
+            mode: "0664"
+          delegate_to: localhost
+          become: false
+
+        - name: Sources check (must be release pocket only again)
+          ansible.builtin.shell: grep -vE '^\s*(#|$)' /etc/apt/sources.list; ls /etc/apt/sources.list.d | wc -l
+          register: src_after
+          changed_when: false
+          check_mode: false
+
+        - name: Host record - finish
+          ansible.builtin.set_fact:
+            rec: >-
+              {{ rec | combine({
+                   'finished': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                   'status': 'FAILED' if patch_failed else 'ok',
+                   'apt_targets': apt_targets | default([]),
+                   'simulated_changes': (sim.stdout_lines | default([]) | select('match', '^Inst ') | list | length),
+                   'rebooted': (rr.stat.exists if (rr is defined and rr.stat is defined) else false),
+                   'kernel_after': post.stdout.split('---KERNEL---')[1] | trim,
+                   'old_kernel_purged': purge.results | default([]) | rejectattr('skipped', 'defined')
+                                        | map(attribute='stdout_lines') | map('last') | list,
+                   'test_hook': test_hook | default(''),
+                   'holds_after': rehold.stdout_lines | default([]),
+                   'sources_after': src_after.stdout_lines
+                 }) }}
+
+        - name: Host record - package version changes
+          ansible.builtin.set_fact:
+            rec: "{{ rec | combine({'upgraded': upgraded, 'added': added, 'removed': removed}) }}"
+          vars:
+            dpkg_post: "{{ dict(post.stdout.split('---KERNEL---')[0].strip().split('\n') | map('split', '\t')) }}"
+            upgraded: >-
+              {%- set out = [] -%}
+              {%- for p, v in dpkg_post.items() if p in dpkg_pre and dpkg_pre[p] != v -%}
+                {%- set _ = out.append({'package': p, 'from': dpkg_pre[p], 'to': v}) -%}
+              {%- endfor -%}{{ out }}
+            added: "{{ dpkg_post.keys() | reject('in', dpkg_pre) | list }}"
+            removed: "{{ dpkg_pre.keys() | reject('in', dpkg_post) | list }}"
+
+        - name: Run log - add this host and write
+          ansible.builtin.set_fact:
+            run_log: "{{ hostvars['localhost'].run_log | combine({'hosts': {inventory_hostname: rec}}, recursive=true) }}"
+          delegate_to: localhost
+          delegate_facts: true
+
+        - name: Run log - write
+          ansible.builtin.copy:
+            dest: "{{ hostvars['localhost'].run_log_path }}"
+            content: "{{ hostvars['localhost'].run_log | to_nice_json }}\n"
+            mode: "0664"
+          delegate_to: localhost
+          become: false
+
+    - name: Fail this host (stops the run; later waves do not start)
+      ansible.builtin.fail:
+        msg: "{{ inventory_hostname }}: {{ rec.failed_task | default('') }} - {{ rec.failed_msg | default('') | truncate(400) }}"
+      when: patch_failed
+
+- name: Credcheck after patching
+  ansible.builtin.import_playbook: credcheck.yml
+  vars:
+    evidence_dir: "{{ hostvars['localhost'].evidence_dir }}"
+    cc_linux: "{{ patch_hosts | default('lnx-app01:lnx-web01') }}"
+    cc_windows: none
+
+- name: Patch run complete
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Run log - completed
+      ansible.builtin.copy:
+        dest: "{{ run_log_path }}"
+        content: "{{ run_log | combine({'status': 'completed', 'finished': now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ')}) | to_nice_json }}\n"
+        mode: "0664"

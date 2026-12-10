@@ -1,0 +1,14 @@
+# lab-gw01 network-config (cloud-init v2). DNS servers on WAN only - the lab NIC must not
+# carry home-LAN resolvers (systemd-resolved would try to reach them via eth1).
+version: 2
+ethernets:
+  eth0:
+    match: {macaddress: "bc:24:11:7d:ee:8b"}
+    set-name: eth0
+    addresses: [10.2.126.60/25]
+    routes: [{to: default, via: 10.2.126.1}]
+    nameservers: {addresses: [10.8.0.19, 10.8.0.26]}
+  eth1:
+    match: {macaddress: "bc:24:11:f0:f5:87"}
+    set-name: eth1
+    addresses: [10.60.0.1/24]

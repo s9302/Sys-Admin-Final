@@ -1,0 +1,11 @@
+before:
+Name    Version        Rev    Tracking       Publisher    Notes
+core20  20220318       1405   latest/stable  canonical**  base
+lxd     5.0.0-b0287c1  22923  5.0/stable/…   canonical**  -
+snapd   2.54.4         15177  latest/stable  canonical**  snapd
+
+after:
+No snaps are installed yet. Try 'snap install hello-world'.
+
+removed: ['lxd', 'core20', 'snapd']
+health before ok=True, after ok=True

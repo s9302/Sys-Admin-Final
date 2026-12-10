@@ -1,0 +1,147 @@
+#cloud-config
+hostname: lab-gw01
+fqdn: lab-gw01.c6.lab
+manage_etc_hosts: true
+timezone: America/Denver
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: c6admin
+    gecos: C6 lab admin
+    groups: [adm, sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDMzJuiZTDYiuP9ObXbl9uLWLYfsM07PPGmtj44Qq6OV c6-lab-admin@claude-vm
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIySSkz8gKmyY4BJMo+x6jV5Yr55+TOtAdATHagTif82 spencersmith@Spencers-MacBook-Air-1985.local
+  - name: svc-ansible
+    gecos: C6 Ansible service account (managed from ansible-ctl01 only)
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - from="10.60.0.11" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEO13rRJRkq2KszkQhzmALX5udQcwvqynVP5APoP+8G0 svc-ansible@ansible-ctl01
+# keep host keys if cloud-init sees a new instance-id (e.g. after a user-data change)
+ssh_deletekeys: false
+package_update: true
+package_upgrade: true
+package_reboot_if_required: true
+packages:
+  - qemu-guest-agent
+  - nftables
+  - dnsmasq
+  - dnsutils
+  - tcpdump
+  - chrony
+write_files:
+  - path: /etc/sysctl.d/99-c6-router.conf
+    permissions: "0644"
+    content: |
+      net.ipv4.ip_forward=1
+      net.ipv6.conf.all.forwarding=0
+  - path: /etc/dnsmasq.d/c6-lab.conf
+    permissions: "0644"
+    content: |
+      # DNS forwarder for 10.60.0.0/24 - no DHCP (all lab IPs static)
+      interface=eth1
+      listen-address=10.60.0.1
+      bind-interfaces
+      no-dhcp-interface=eth1
+      no-resolv
+      server=10.8.0.19
+      server=10.8.0.26
+      # AD zone hosted on win-dc01 (from Phase 4)
+      server=/c6.lab/10.60.0.31
+      server=/0.60.10.in-addr.arpa/10.60.0.31
+      domain-needed
+      bogus-priv
+      cache-size=1000
+  - path: /etc/chrony/conf.d/c6-lab.conf
+    permissions: "0644"
+    content: |
+      # lab-gw01 serves time to the C6 lab (lab hosts cannot reach internet NTP)
+      allow 10.60.0.0/24
+  - path: /etc/nftables.conf
+    permissions: "0755"
+    defer: true
+    content: |
+      #!/usr/sbin/nft -f
+      # lab-gw01 - C6 lab router/NAT/firewall
+      # WAN = eth0 (home LAN, 10.2.126.60/25)  LAN = eth1 (vmbr60, 10.60.0.0/24)
+      flush ruleset
+      
+      define WAN       = "eth0"
+      define LAN       = "eth1"
+      define LAB_NET   = 10.60.0.0/24
+      define HOME_NET  = 10.2.126.0/25
+      define ANSIBLE   = 10.60.0.11
+      define WEB01     = 10.60.0.22
+      define WAZUH_MGR = 10.2.126.24
+      define PVE_HOST  = 10.2.126.19
+      
+      table inet c6 {
+      	# Everything the lab must never reach directly
+      	set blocked_nets {
+      		type ipv4_addr; flags interval
+      		elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16 }
+      	}
+      
+      	chain input {
+      		type filter hook input priority filter; policy drop;
+      		ct state established,related accept
+      		ct state invalid drop
+      		iif lo accept
+      		meta l4proto icmp accept
+      		meta l4proto ipv6-icmp accept
+      		# DNS forwarder for the lab
+      		iifname $LAN ip saddr $LAB_NET meta l4proto { tcp, udp } th dport 53 accept
+      		# NTP server (chrony) for the lab
+      		iifname $LAN ip saddr $LAB_NET udp dport 123 accept
+      		# SSH: home LAN on WAN; ansible-ctl01 only on LAN
+      		iifname $WAN ip saddr $HOME_NET tcp dport 22 accept
+      		iifname $LAN ip saddr $ANSIBLE tcp dport 22 log prefix "c6-ssh-from-lab: " level info accept
+      		limit rate 10/minute log prefix "c6-in-drop: " level info
+      	}
+      
+      	chain forward {
+      		type filter hook forward priority filter; policy drop;
+      		ct state established,related accept
+      		ct state invalid drop
+      		# Published web server (DNAT below)
+      		iifname $WAN oifname $LAN ip daddr $WEB01 tcp dport { 80, 443 } ct status dnat accept
+      		# Lab -> Wazuh manager (agent events + enrollment)
+      		iifname $LAN oifname $WAN ip saddr $LAB_NET ip daddr $WAZUH_MGR tcp dport { 1514, 1515 } accept
+      		# ansible-ctl01 -> Proxmox API (snapshot token, /pool/c6-lab only) - approved Phase 2
+      		iifname $LAN oifname $WAN ip saddr $ANSIBLE ip daddr $PVE_HOST tcp dport 8006 accept
+      		# Lab -> anything private/home: blocked
+      		iifname $LAN ip daddr @blocked_nets limit rate 10/minute log prefix "c6-lab-to-private: " level info
+      		iifname $LAN ip daddr @blocked_nets drop
+      		# Lab -> internet: web + DNS only
+      		iifname $LAN oifname $WAN ip saddr $LAB_NET tcp dport { 80, 443 } accept
+      		iifname $LAN oifname $WAN ip saddr $LAB_NET meta l4proto { tcp, udp } th dport 53 accept
+      		limit rate 10/minute log prefix "c6-fwd-drop: " level info
+      	}
+      
+      	chain output {
+      		type filter hook output priority filter; policy accept;
+      	}
+      
+      	chain prerouting {
+      		type nat hook prerouting priority dstnat; policy accept;
+      		iifname $WAN tcp dport { 80, 443 } dnat ip to $WEB01
+      	}
+      
+      	chain postrouting {
+      		type nat hook postrouting priority srcnat; policy accept;
+      		oifname $WAN ip saddr $LAB_NET masquerade
+      	}
+      }
+runcmd:
+  - [sysctl, --system]
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [systemctl, enable, nftables]
+  - [systemctl, restart, nftables]
+  - [systemctl, enable, dnsmasq]
+  - [systemctl, restart, dnsmasq]
+  - [systemctl, restart, chrony]

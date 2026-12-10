@@ -1,0 +1,165 @@
+
+PLAY [Windows patch plan] ******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths and run id] ********************************************************
+ok: [localhost]
+
+TASK [Scope - Wazuh packages with findings in scope on win-dc01] ***************
+ok: [localhost]
+
+TASK [Scope - apps and OS] *****************************************************
+ok: [localhost]
+
+TASK [Scope - keep only apps with a finding in scope] **************************
+ok: [localhost] => (item=7zip)
+ok: [localhost] => (item=putty)
+ok: [localhost] => (item=firefox)
+
+TASK [Scope - OS updates decision] *********************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [Change record (appended per platform)] ***********************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+[WARNING]: Could not match supplied host pattern, ignoring: no_target_given
+ok: [localhost] => 
+    msg: 'win-dc01: 3773 findings in scope; apps [''7zip'', ''putty'', ''firefox'']; OS
+        updates True'
+
+PLAY [Proxmox snapshot management] *********************************************
+skipping: no hosts matched
+
+PLAY [Patch win-dc01] **********************************************************
+
+TASK [Step log helper] *********************************************************
+ok: [win-dc01]
+
+TASK [Pre-flight - Windows Update policy must still be NoAutoUpdate=1] *********
+ok: [win-dc01]
+
+TASK [Pre-flight - DISM package list and build] ********************************
+ok: [win-dc01]
+
+TASK [Pre-flight - save DISM list] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Health before patching] **************************************************
+included: /opt/c6/playbooks/tasks/windows-dc-health.yml for win-dc01
+
+TASK [DC health - services, dcdiag, DNS, share, Wazuh] *************************
+ok: [win-dc01]
+
+TASK [DC health - \\win-dc01\Dept reachable as C6\svc-ansible] *****************
+ok: [win-dc01]
+
+TASK [DC health - result] ******************************************************
+ok: [win-dc01]
+
+TASK [DC health - verdict] *****************************************************
+ok: [win-dc01]
+
+TASK [DC health - report] ******************************************************
+ok: [win-dc01] => 
+    msg: HEALTHY | build 20348.587
+
+TASK [Health before patching - must be green] **********************************
+ok: [win-dc01]
+
+TASK [Step - health before] ****************************************************
+ok: [win-dc01]
+
+TASK [Apps - stage folder] *****************************************************
+ok: [win-dc01]
+
+TASK [Apps - copy verified installers] *****************************************
+ok: [win-dc01] => (item=7zip)
+ok: [win-dc01] => (item=putty)
+ok: [win-dc01] => (item=firefox)
+
+TASK [Apps - Authenticode check on the target] *********************************
+ok: [win-dc01] => (item=7zip)
+ok: [win-dc01] => (item=putty)
+ok: [win-dc01] => (item=firefox)
+
+TASK [Apps - installed version before] *****************************************
+ok: [win-dc01] => (item=7zip)
+ok: [win-dc01] => (item=putty)
+ok: [win-dc01] => (item=firefox)
+
+TASK [Apps - install (upgrade over the old version)] ***************************
+ok: [win-dc01] => (item=7zip -> 26.06)
+ok: [win-dc01] => (item=putty -> 0.85)
+changed: [win-dc01] => (item=firefox -> 153.7.0)
+
+TASK [Apps - Firefox distribution folder (an upgrade removes it)] **************
+[ERROR]: Task failed: A 'when' expression failed: Error while evaluating conditional: 'key' is undefined
+
+Task failed.
+Origin: /opt/c6/playbooks/patch-windows.yml:231:11
+
+229           register: app_install
+230
+231         - name: Apps - Firefox distribution folder (an upgrade removes it)
+              ^ column 11
+
+<<< caused by >>>
+
+A 'when' expression failed: Error while evaluating conditional: 'key' is undefined
+Origin: /opt/c6/playbooks/patch-windows.yml:235:17
+
+233             path: C:\Program Files\Mozilla Firefox\distribution
+234             state: directory
+235           when: L.win_apps | selectattr(key, equalto, firefox) | list | length > 0
+                    ^ column 17
+
+fatal: [win-dc01]: FAILED! => 
+    changed: false
+    msg: 'Task failed: A ''when'' expression failed: Error while evaluating conditional:
+        ''key'' is undefined'
+
+TASK [Record the failure] ******************************************************
+ok: [win-dc01]
+
+TASK [Post - DISM package list and build] **************************************
+ok: [win-dc01]
+
+TASK [Post - save DISM list] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Run log - write host result] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Fail (the run log says where)] *******************************************
+[ERROR]: Task failed: Action failed: win-dc01 patch run FAILED: {'step': 'FAILED', 'at': '2026-11-20T17:58:36Z', 'task': 'Apps - Firefox distribution folder (an upgrade removes it)', 'msg': "Task failed: A 'when' expression failed: Error while evaluating conditional: 'key' is undefined"}
+Origin: /opt/c6/playbooks/patch-windows.yml:352:7
+
+350           delegate_to: localhost
+351
+352     - name: Fail (the run log says where)
+          ^ column 7
+
+fatal: [win-dc01]: FAILED! => 
+    changed: false
+    msg: 'win-dc01 patch run FAILED: {''step'': ''FAILED'', ''at'': ''2026-11-20T17:58:36Z'',
+        ''task'': ''Apps - Firefox distribution folder (an upgrade removes it)'', ''msg'':
+        "Task failed: A ''when'' expression failed: Error while evaluating conditional:
+        ''key'' is undefined"}'
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=11   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+win-dc01                   : ok=21   changed=4    unreachable=0    failed=1    skipped=0    rescued=1    ignored=0   
+
+rc=2

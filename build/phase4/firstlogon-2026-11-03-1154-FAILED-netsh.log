@@ -1,0 +1,36 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261103120213
+Username: WIN-DC01\Administrator
+RunAs User: WIN-DC01\Administrator
+Configuration Name: 
+Machine: WIN-DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\c6-firstlogon.ps1
+Process ID: 5020
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\c6\firstlogon.log
+NoAutoUpdate = 1
+
+
+
+Configuration for interface "Ethernet"
+    DHCP enabled:                         Yes
+    Default Gateway:                      10.60.0.1
+    Gateway Metric:                       1
+    InterfaceMetric:                      5
+    Statically Configured DNS Servers:    10.60.0.1
+    Register with which suffix:           Primary only
+    WINS servers configured through DHCP: None
+C6-FIRSTLOGON-FAILED: static IP not persisted
+**********************
+Windows PowerShell transcript end
+End time: 20261103120228
+**********************

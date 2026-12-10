@@ -1,0 +1,43 @@
+# C6 asset inventory (Phase 6). Source of truth for owner, criticality, exposure and patch group.
+# scripts/prioritize.py reads this file; assets.csv is rendered from it by scripts/render_assets.py (do not edit the CSV).
+# Not an Ansible inventory source (ansible.cfg uses inventory/hosts.yml); ansible_group names the hosts.yml group.
+# os_build read live on 2026-11-04 (/etc/os-release + uname -r; HKLM CurrentVersion CurrentBuild.UBR).
+# exposure evidence: evidence/inventory/exposure-nmap.txt (WAN scan of lab-gw01 10.2.126.60; only 80/443 are
+# DNATed, and only to lnx-web01; 601.fw admits only 80 from the LAN since 2026-11-20).
+#
+# criticality: High | Medium | Low      exposure: Exposed (reachable from outside the lab) | Internal
+# patch_group: canary -> wave2 -> wave3 (patch order)
+assets:
+  - hostname: lnx-app01
+    vmid: 621
+    ip: 10.60.0.21
+    os_build: Ubuntu 22.04 LTS (GA image 20220420), kernel 5.15.0-25-generic
+    role: MariaDB + Samba
+    owner: Ryan Rushton
+    criticality: Low
+    exposure: Internal
+    patch_group: canary
+    patch_wave: 1
+    ansible_group: linux_fleet
+  - hostname: lnx-web01
+    vmid: 622
+    ip: 10.60.0.22
+    os_build: Ubuntu 22.04 LTS (GA image 20220420), kernel 5.15.0-25-generic
+    role: Apache + PHP web server, published through lab-gw01 DNAT 10.2.126.60:80 (443 not served, docs/DEVIATIONS.md D20)
+    owner: Spencer Smith
+    criticality: High
+    exposure: Exposed
+    patch_group: wave2
+    patch_wave: 2
+    ansible_group: linux_fleet
+  - hostname: win-dc01
+    vmid: 631
+    ip: 10.60.0.31
+    os_build: Windows Server 2022 Standard Evaluation, build 20348.587
+    role: AD DS + DNS (c6.lab), file share, outdated 3rd-party apps
+    owner: Ryan Rushton
+    criticality: High
+    exposure: Internal
+    patch_group: wave3
+    patch_wave: 3
+    ansible_group: windows_fleet

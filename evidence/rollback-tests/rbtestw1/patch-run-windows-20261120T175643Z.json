@@ -1,0 +1,93 @@
+{
+    "approver": "Spencer Smith (rollback test 2026-11-20)",
+    "apps": [
+        "7zip",
+        "putty",
+        "firefox"
+    ],
+    "build_after": "20348.587",
+    "cycle": "rbtestw1",
+    "findings_csv": "evidence/cycle2/pre/findings-ranked.csv",
+    "findings_in_scope": 3773,
+    "finished": "2026-11-20T17:58:43Z",
+    "os_updates": true,
+    "packages_in_scope": [
+        "7-Zip 23.01 (x64 edition)",
+        "Microsoft Windows Server 2022 Standard Evaluation 10.0.20348.587",
+        "Mozilla Firefox ESR (x64 en-US)",
+        "PuTTY release 0.80 (64-bit)"
+    ],
+    "playbook": "playbooks/patch-windows.yml",
+    "run_id": "20261120T175643Z",
+    "scope": "p1p2",
+    "snapshot": "skipped (-e snapshot=false)",
+    "started": "2026-11-20T17:56:45Z",
+    "status": "FAILED",
+    "steps": [
+        {
+            "at": "2026-11-20T17:57:11Z",
+            "health": {
+                "dcdiag_advertising": {
+                    "detail": "passed 2; failed: ",
+                    "ok": true
+                },
+                "dcdiag_dns": {
+                    "detail": "passed 3; failed: ",
+                    "ok": true
+                },
+                "dcdiag_services": {
+                    "detail": "passed 2; failed: ",
+                    "ok": true
+                },
+                "dns_lnx-web01": {
+                    "detail": "10.60.0.22",
+                    "ok": true
+                },
+                "os_build": {
+                    "detail": "20348.587",
+                    "ok": true
+                },
+                "service_DNS": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "service_Kdc": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "service_NTDS": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "service_Netlogon": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "service_W32Time": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "service_WazuhSvc": {
+                    "detail": "Running",
+                    "ok": true
+                },
+                "share_Dept": {
+                    "detail": "listed, 0 entries",
+                    "ok": true
+                },
+                "time_sync": {
+                    "detail": "10.60.0.1",
+                    "ok": true
+                }
+            },
+            "ok": true,
+            "step": "health-before"
+        },
+        {
+            "at": "2026-11-20T17:58:36Z",
+            "msg": "Task failed: A 'when' expression failed: Error while evaluating conditional: 'key' is undefined",
+            "step": "FAILED",
+            "task": "Apps - Firefox distribution folder (an upgrade removes it)"
+        }
+    ]
+}

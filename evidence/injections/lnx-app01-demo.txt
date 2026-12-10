@@ -1,0 +1,8 @@
+host: lnx-app01
+packages requested: ['jq', 'unzip']
+changed: True
+installed:
+jq	1.6-2.1ubuntu3
+libgs9:amd64	9.55.0~dfsg1-0ubuntu5.15
+unzip	6.0-26ubuntu3
+health after ok=True

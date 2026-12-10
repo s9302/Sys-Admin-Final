@@ -1,0 +1,134 @@
+
+PLAY [Outdated Linux fleet baseline] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - apt sources must be the jammy release pocket only] **********
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - assert] *****************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Install service packages (release pocket only, no upgrade)] **************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Web - remove Ubuntu default index.html (index.html wins over index.php)] ***
+skipping: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Web - test page] *********************************************************
+skipping: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [DB - test database and table (idempotent SQL, unix-socket root auth)] ****
+skipping: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Samba - share directory] *************************************************
+skipping: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Samba - test file] *******************************************************
+skipping: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Samba - share definition (validated with testparm)] **********************
+skipping: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Wazuh - copy verified agent package] *************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Wazuh - install agent 4.14.9-1 and enroll as lnx-app01] ******************
+ok: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Wazuh - agent enabled and running] ***************************************
+ok: [lnx-web01]
+ok: [lnx-app01]
+
+TASK [Flush handlers before freezing packages] *********************************
+
+TASK [Flush handlers before freezing packages] *********************************
+
+TASK [Snap - hold automatic refreshes (second update channel; renew when < 30 days left)] ***
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Gather installed packages] ***********************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [apt-mark hold service, ssh, sudo, kernel, wazuh-agent packages (installed ones only)] ***
+ok: [lnx-app01] => (item=mariadb-server)
+ok: [lnx-web01] => (item=apache2)
+ok: [lnx-app01] => (item=mariadb-server-10.6)
+ok: [lnx-web01] => (item=apache2-bin)
+ok: [lnx-app01] => (item=mariadb-server-core-10.6)
+ok: [lnx-web01] => (item=apache2-data)
+ok: [lnx-app01] => (item=mariadb-client-10.6)
+ok: [lnx-web01] => (item=apache2-utils)
+ok: [lnx-app01] => (item=mariadb-client-core-10.6)
+ok: [lnx-web01] => (item=php)
+ok: [lnx-app01] => (item=mariadb-common)
+ok: [lnx-web01] => (item=php-common)
+ok: [lnx-app01] => (item=samba)
+ok: [lnx-web01] => (item=php8.1)
+ok: [lnx-app01] => (item=samba-common)
+ok: [lnx-web01] => (item=php8.1-cli)
+ok: [lnx-app01] => (item=samba-common-bin)
+ok: [lnx-web01] => (item=php8.1-common)
+ok: [lnx-app01] => (item=samba-libs)
+ok: [lnx-web01] => (item=php8.1-opcache)
+ok: [lnx-app01] => (item=libwbclient0)
+ok: [lnx-web01] => (item=php8.1-readline)
+ok: [lnx-app01] => (item=python3-samba)
+ok: [lnx-web01] => (item=libapache2-mod-php)
+ok: [lnx-app01] => (item=openssh-server)
+ok: [lnx-web01] => (item=libapache2-mod-php8.1)
+ok: [lnx-app01] => (item=openssh-client)
+ok: [lnx-web01] => (item=openssh-server)
+ok: [lnx-app01] => (item=openssh-sftp-server)
+ok: [lnx-web01] => (item=openssh-client)
+ok: [lnx-app01] => (item=sudo)
+ok: [lnx-web01] => (item=openssh-sftp-server)
+ok: [lnx-app01] => (item=wazuh-agent)
+ok: [lnx-web01] => (item=sudo)
+ok: [lnx-app01] => (item=linux-image-5.15.0-25-generic)
+ok: [lnx-web01] => (item=wazuh-agent)
+ok: [lnx-app01] => (item=linux-modules-5.15.0-25-generic)
+ok: [lnx-web01] => (item=linux-image-5.15.0-25-generic)
+ok: [lnx-app01] => (item=linux-virtual)
+ok: [lnx-web01] => (item=linux-modules-5.15.0-25-generic)
+ok: [lnx-app01] => (item=linux-image-virtual)
+ok: [lnx-web01] => (item=linux-virtual)
+ok: [lnx-app01] => (item=linux-headers-virtual)
+ok: [lnx-web01] => (item=linux-image-virtual)
+ok: [lnx-app01] => (item=linux-headers-generic)
+ok: [lnx-web01] => (item=linux-headers-virtual)
+ok: [lnx-web01] => (item=linux-headers-generic)
+
+TASK [Report hold candidates that are NOT installed] ***************************
+ok: [lnx-app01] => 
+    msg: 'not installed (not held): []'
+ok: [lnx-web01] => 
+    msg: 'not installed (not held): []'
+
+TASK [Baseline - dpkg-query -W] ************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Baseline - save to build/manifests/<host>-baseline.txt on the controller] ***
+ok: [lnx-web01 -> localhost]
+ok: [lnx-app01 -> localhost]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=17   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+lnx-web01                  : ok=15   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+

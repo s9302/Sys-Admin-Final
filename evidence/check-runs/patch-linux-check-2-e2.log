@@ -1,0 +1,399 @@
+
+PLAY [Patch plan] **************************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Resolve paths and run id] ************************************************
+ok: [localhost]
+
+TASK [Scope - packages per host from evidence/cycle2-e2/pre/findings-ranked-p1.csv] ***
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [Change record (appended per platform)] ***********************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => (item=lnx-app01) => 
+    msg: 'lnx-app01: 3 findings in scope, 3 packages'
+ok: [localhost] => (item=lnx-web01) => 
+    msg: 'lnx-web01: 666 findings in scope, 11 packages'
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Offline - Windows shuts itself down (shutdown /s)] ***********************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Snapshot present: pre-patch-cycle2-e2] ***********************************
+ok: [lnx-app01 -> localhost]
+ok: [lnx-web01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+PLAY [Pre-flight manifests] ****************************************************
+
+TASK [Pre-flight - apt sources must be the release pocket only, no patch window left open] ***
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - dpkg and hold manifests] ************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Pre-flight - save manifests to the evidence dir] *************************
+changed: [lnx-web01 -> localhost] => (item=dpkg-pre)
+changed: [lnx-app01 -> localhost] => (item=dpkg-pre)
+changed: [lnx-web01 -> localhost] => (item=holds-pre)
+changed: [lnx-app01 -> localhost] => (item=holds-pre)
+
+TASK [Pre-flight - keep for the patch play] ************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+PLAY [Patch waves (canary first)] **********************************************
+
+TASK [Host record - start] *****************************************************
+ok: [lnx-app01]
+
+TASK [Packages - installed set] ************************************************
+ok: [lnx-app01]
+
+TASK [Plan - apt targets (kernel ABI packages -> kernel meta packages)] ********
+ok: [lnx-app01]
+
+TASK [Patch window - open jammy-updates + jammy-security] **********************
+changed: [lnx-app01]
+
+TASK [Patch window - apt update] ***********************************************
+skipping: [lnx-app01]
+
+TASK [Unhold the packages being patched (and the old kernel ABI, purged after reboot)] ***
+skipping: [lnx-app01]
+
+TASK [Simulate the upgrade (refuses held/broken changes before anything is installed)] ***
+skipping: [lnx-app01]
+
+TASK [Apply the upgrade] *******************************************************
+skipping: [lnx-app01]
+
+TASK [Reboot needed?] **********************************************************
+ok: [lnx-app01]
+
+TASK [Reboot (/var/run/reboot-required exists)] ********************************
+skipping: [lnx-app01]
+
+TASK [Running kernel after patching] *******************************************
+ok: [lnx-app01]
+
+TASK [Purge the old kernel ABI (only when a newer kernel is running)] **********
+skipping: [lnx-app01]
+
+TASK [TEST HOOK - stop smbd on the canary (deliberate health-check failure)] ***
+skipping: [lnx-app01]
+
+TASK [Health checks after patching] ********************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-app01
+
+TASK [Health (after-patch) - services active] **********************************
+ok: [lnx-app01] => (item=ssh)
+ok: [lnx-app01] => (item=mariadb)
+ok: [lnx-app01] => (item=smbd)
+ok: [lnx-app01] => (item=wazuh-agent)
+
+TASK [Health (after-patch) - SQL query on c6lab.assets] ************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - smbclient share list from ansible-ctl01] **********
+ok: [lnx-app01 -> localhost]
+
+TASK [Health (after-patch) - HTTP via the WAN IP (published path)] *************
+skipping: [lnx-app01]
+
+TASK [Health (after-patch) - collect] ******************************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - result] *******************************************
+ok: [lnx-app01]
+
+TASK [Health (after-patch) - report] *******************************************
+ok: [lnx-app01] => 
+    msg:
+    - 'service ssh: True'
+    - 'service mariadb: True'
+    - 'service smbd: True'
+    - 'service wazuh-agent: True'
+    - 'SQL SELECT COUNT(*) FROM c6lab.assets = 5: True'
+    - 'smbclient -L //10.60.0.21 lists c6share: True'
+
+TASK [Host record - health after patching] *************************************
+ok: [lnx-app01]
+
+TASK [Stop on a failed health check] *******************************************
+skipping: [lnx-app01]
+
+TASK [Soak - start] ************************************************************
+skipping: [lnx-app01]
+
+TASK [Soak - wait 0 minutes] ***************************************************
+skipping: [lnx-app01]
+
+TASK [Soak - health checks again] **********************************************
+skipping: [lnx-app01]
+
+TASK [Host record - health after soak] *****************************************
+skipping: [lnx-app01]
+
+TASK [Stop on a failed health check after the soak] ****************************
+skipping: [lnx-app01]
+
+TASK [Soak - no Wazuh alerts of level >= 10 from the canary] *******************
+skipping: [lnx-app01]
+
+TASK [Host record - alert check] ***********************************************
+skipping: [lnx-app01]
+
+TASK [Stop if the canary raised alerts (or the check could not run)] ***********
+skipping: [lnx-app01]
+
+TASK [Patch window - close (release pocket only again)] ************************
+ok: [lnx-app01]
+
+TASK [Patch window - apt update (release pocket only)] *************************
+skipping: [lnx-app01]
+
+TASK [Re-hold (baseline holds still installed + the new kernel ABI if the old one was held)] ***
+skipping: [lnx-app01]
+
+TASK [Post manifest] ***********************************************************
+ok: [lnx-app01]
+
+TASK [Post manifest - save] ****************************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [Sources check (must be release pocket only again)] ***********************
+ok: [lnx-app01]
+
+TASK [Host record - finish] ****************************************************
+ok: [lnx-app01]
+
+TASK [Host record - package version changes] ***********************************
+ok: [lnx-app01]
+
+TASK [Run log - add this host and write] ***************************************
+ok: [lnx-app01 -> localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [lnx-app01 -> localhost]
+
+TASK [Fail this host (stops the run; later waves do not start)] ****************
+skipping: [lnx-app01]
+
+PLAY [Patch waves (canary first)] **********************************************
+
+TASK [Host record - start] *****************************************************
+ok: [lnx-web01]
+
+TASK [Packages - installed set] ************************************************
+ok: [lnx-web01]
+
+TASK [Plan - apt targets (kernel ABI packages -> kernel meta packages)] ********
+ok: [lnx-web01]
+
+TASK [Patch window - open jammy-updates + jammy-security] **********************
+changed: [lnx-web01]
+
+TASK [Patch window - apt update] ***********************************************
+skipping: [lnx-web01]
+
+TASK [Unhold the packages being patched (and the old kernel ABI, purged after reboot)] ***
+skipping: [lnx-web01]
+
+TASK [Simulate the upgrade (refuses held/broken changes before anything is installed)] ***
+skipping: [lnx-web01]
+
+TASK [Apply the upgrade] *******************************************************
+skipping: [lnx-web01]
+
+TASK [Reboot needed?] **********************************************************
+ok: [lnx-web01]
+
+TASK [Reboot (/var/run/reboot-required exists)] ********************************
+skipping: [lnx-web01]
+
+TASK [Running kernel after patching] *******************************************
+ok: [lnx-web01]
+
+TASK [Purge the old kernel ABI (only when a newer kernel is running)] **********
+skipping: [lnx-web01] => (item=5.15.0-204) 
+skipping: [lnx-web01]
+
+TASK [TEST HOOK - stop smbd on the canary (deliberate health-check failure)] ***
+skipping: [lnx-web01]
+
+TASK [Health checks after patching] ********************************************
+included: /opt/c6/playbooks/tasks/linux-health.yml for lnx-web01
+
+TASK [Health (after-patch) - services active] **********************************
+ok: [lnx-web01] => (item=apache2)
+ok: [lnx-web01] => (item=wazuh-agent)
+
+TASK [Health (after-patch) - SQL query on c6lab.assets] ************************
+skipping: [lnx-web01]
+
+TASK [Health (after-patch) - smbclient share list from ansible-ctl01] **********
+skipping: [lnx-web01]
+
+TASK [Health (after-patch) - HTTP via the WAN IP (published path)] *************
+ok: [lnx-web01 -> localhost]
+
+TASK [Health (after-patch) - collect] ******************************************
+ok: [lnx-web01]
+
+TASK [Health (after-patch) - result] *******************************************
+ok: [lnx-web01]
+
+TASK [Health (after-patch) - report] *******************************************
+ok: [lnx-web01] => 
+    msg:
+    - 'service apache2: True'
+    - 'service wazuh-agent: True'
+    - 'GET http://10.2.126.60/ = 200 with expected page: True'
+
+TASK [Host record - health after patching] *************************************
+ok: [lnx-web01]
+
+TASK [Stop on a failed health check] *******************************************
+skipping: [lnx-web01]
+
+TASK [Soak - start] ************************************************************
+skipping: [lnx-web01]
+
+TASK [Soak - wait 0 minutes] ***************************************************
+skipping: [lnx-web01]
+
+TASK [Soak - health checks again] **********************************************
+skipping: [lnx-web01]
+
+TASK [Host record - health after soak] *****************************************
+skipping: [lnx-web01]
+
+TASK [Stop on a failed health check after the soak] ****************************
+skipping: [lnx-web01]
+
+TASK [Soak - no Wazuh alerts of level >= 10 from the canary] *******************
+skipping: [lnx-web01]
+
+TASK [Host record - alert check] ***********************************************
+skipping: [lnx-web01]
+
+TASK [Stop if the canary raised alerts (or the check could not run)] ***********
+skipping: [lnx-web01]
+
+TASK [Patch window - close (release pocket only again)] ************************
+ok: [lnx-web01]
+
+TASK [Patch window - apt update (release pocket only)] *************************
+skipping: [lnx-web01]
+
+TASK [Re-hold (baseline holds still installed + the new kernel ABI if the old one was held)] ***
+skipping: [lnx-web01]
+
+TASK [Post manifest] ***********************************************************
+ok: [lnx-web01]
+
+TASK [Post manifest - save] ****************************************************
+changed: [lnx-web01 -> localhost]
+
+TASK [Sources check (must be release pocket only again)] ***********************
+ok: [lnx-web01]
+
+TASK [Host record - finish] ****************************************************
+ok: [lnx-web01]
+
+TASK [Host record - package version changes] ***********************************
+ok: [lnx-web01]
+
+TASK [Run log - add this host and write] ***************************************
+ok: [lnx-web01 -> localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [lnx-web01 -> localhost]
+
+TASK [Fail this host (stops the run; later waves do not start)] ****************
+skipping: [lnx-web01]
+
+PLAY [Credcheck - resolve output dir] ******************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths] *******************************************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+PLAY [Credcheck - Linux] *******************************************************
+
+TASK [Installed packages (dpkg)] ***********************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Running kernel] **********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Reboot required?] ********************************************************
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Packages asking for the reboot] ******************************************
+skipping: [lnx-app01]
+skipping: [lnx-web01]
+
+TASK [Last finished Wazuh syscollector scan (agent log, converted to UTC)] *****
+ok: [lnx-app01]
+ok: [lnx-web01]
+
+TASK [Write credcheck JSON] ****************************************************
+[WARNING]: Could not match supplied host pattern, ignoring: none
+changed: [lnx-web01 -> localhost]
+changed: [lnx-app01 -> localhost]
+
+PLAY [Credcheck - Windows] *****************************************************
+skipping: no hosts matched
+
+PLAY [Patch run complete] ******************************************************
+
+TASK [Run log - completed] *****************************************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+lnx-app01                  : ok=33   changed=5    unreachable=0    failed=0    skipped=25   rescued=0    ignored=0   
+lnx-web01                  : ok=32   changed=5    unreachable=0    failed=0    skipped=26   rescued=0    ignored=0   
+localhost                  : ok=12   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

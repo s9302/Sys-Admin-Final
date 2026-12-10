@@ -1,0 +1,11 @@
+EXC-005 evidence: renewal review of the no-fix kernel CVEs on linux-image-5.15.0-204-generic (EXC-002/003/004)
+Collected 2026-12-02 ~18:40Z (Wed 11:40 MST) by Claude for Spencer Smith. Read-only.
+
+1. No newer kernel: newest linux-image-5.15.0-*-generic in jammy-updates main amd64 = 5.15.0-204; in jammy-security
+   main amd64 = 5.15.0-204 (Packages.gz from archive.ubuntu.com, fetched on ansible-ctl01). Both hosts run 5.15.0-204-generic.
+2. Exposure (ansible -b, 2026-12-02):
+   lnx-web01 listening: *:80, 0.0.0.0:22, [::]:22, 127.0.0.53:53 (unchanged since 2026-11-23)
+   lnx-app01 listening: 139/445 (smbd), 22, 127.0.0.1:3306, 127.0.0.53:53 (unchanged)
+   group sudo: c6admin only (both). sshd: passwordauthentication no, pubkeyauthentication yes, permitrootlogin without-password.
+   sysctl unprivileged_bpf_disabled=2, kptr_restrict=1, dmesg_restrict=1, unprivileged_userns_clone=1 (known gap, POAM-002).
+3. ksmbd module not loaded on either host. KEV count of the rows: see EXC-005.md.

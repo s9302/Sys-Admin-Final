@@ -1,0 +1,20 @@
+{
+    "alert_check": false,
+    "cycle": "4",
+    "findings_csv": "",
+    "finished": "2026-12-06T03:04:20Z",
+    "hosts": [
+        "lnx-app01"
+    ],
+    "patch_hosts": [
+        "lnx-app01"
+    ],
+    "playbook": "playbooks/remove-apt-packages.yml",
+    "run_id": "20261206T030404Z",
+    "scope": "apt-remove imagemagick,imagemagick-6.q16,hicolor-icon-theme,libmagickwand-6.q16-6,libmagickcore-6.q16-6,imagemagick-6-common,libfftw3-double3,libheif1,liblqr-1-0,libltdl7,libx265-199",
+    "snapshot": "pre-patch-cycle4",
+    "soak_minutes": 0,
+    "started": "2026-12-06T03:04:04Z",
+    "status": "completed",
+    "test_hook": ""
+}

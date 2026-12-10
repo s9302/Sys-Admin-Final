@@ -1,0 +1,177 @@
+
+PLAY [Windows patch plan] ******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [localhost]
+
+TASK [Paths and run id] ********************************************************
+ok: [localhost]
+
+TASK [Scope - Wazuh packages with findings in scope on win-dc01] ***************
+ok: [localhost]
+
+TASK [Scope - apps and OS] *****************************************************
+ok: [localhost]
+
+TASK [Scope - keep only apps with a finding in scope] **************************
+ok: [localhost] => (item=7zip)
+ok: [localhost] => (item=putty)
+ok: [localhost] => (item=firefox)
+
+TASK [Scope - OS updates decision] *********************************************
+ok: [localhost]
+
+TASK [Evidence directory] ******************************************************
+ok: [localhost]
+
+TASK [Run log - start] *********************************************************
+ok: [localhost]
+
+TASK [Run log - write] *********************************************************
+changed: [localhost]
+
+TASK [Change record (appended per platform)] ***********************************
+changed: [localhost]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => 
+    msg: 'win-dc01: 3773 findings in scope; apps [''7zip'', ''putty'', ''firefox'']; OS
+        updates True'
+
+PLAY [Proxmox snapshot management] *********************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Offline - Windows shuts itself down (shutdown /s)] ***********************
+ok: [win-dc01]
+
+TASK [Offline - graceful shutdown (fails instead of forcing power-off)] ********
+changed: [win-dc01 -> localhost]
+
+TASK [Snapshot present: pre-patch-cyclerbtestw1] *******************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - start again] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Offline - wait until the host is manageable again] ***********************
+ok: [win-dc01]
+
+PLAY [Patch win-dc01] **********************************************************
+
+TASK [Step log helper] *********************************************************
+ok: [win-dc01]
+
+TASK [Pre-flight - Windows Update policy must still be NoAutoUpdate=1] *********
+ok: [win-dc01]
+
+TASK [Pre-flight - DISM package list and build] ********************************
+ok: [win-dc01]
+
+TASK [Pre-flight - save DISM list] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Health before patching] **************************************************
+included: /opt/c6/playbooks/tasks/windows-dc-health.yml for win-dc01
+
+TASK [DC health - services, dcdiag, DNS, share, Wazuh] *************************
+ok: [win-dc01]
+
+TASK [DC health - \\win-dc01\Dept reachable as C6\svc-ansible] *****************
+ok: [win-dc01]
+
+TASK [DC health - result] ******************************************************
+ok: [win-dc01]
+
+TASK [DC health - verdict] *****************************************************
+ok: [win-dc01]
+
+TASK [DC health - report] ******************************************************
+ok: [win-dc01] => 
+    msg: HEALTHY | build 20348.587
+
+TASK [Health before patching - must be green] **********************************
+ok: [win-dc01]
+
+TASK [Step - health before] ****************************************************
+ok: [win-dc01]
+
+TASK [Apps - stage folder] *****************************************************
+ok: [win-dc01]
+
+TASK [Apps - copy verified installers] *****************************************
+changed: [win-dc01] => (item=7zip)
+changed: [win-dc01] => (item=putty)
+changed: [win-dc01] => (item=firefox)
+
+TASK [Apps - Authenticode check on the target] *********************************
+ok: [win-dc01] => (item=7zip)
+ok: [win-dc01] => (item=putty)
+ok: [win-dc01] => (item=firefox)
+
+TASK [Apps - installed version before] *****************************************
+ok: [win-dc01] => (item=7zip)
+ok: [win-dc01] => (item=putty)
+ok: [win-dc01] => (item=firefox)
+
+TASK [Apps - install (upgrade over the old version)] ***************************
+changed: [win-dc01] => (item=7zip -> 26.06)
+changed: [win-dc01] => (item=putty -> 0.85)
+changed: [win-dc01] => (item=firefox -> 153.7.0)
+
+TASK [Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance service] ***
+[ERROR]: Task failed: Module failed: Destination directory 'C:\Program Files\Mozilla Firefox\distribution' does not exist
+Origin: /opt/c6/playbooks/patch-windows.yml:231:11
+
+229           register: app_install
+230
+231         - name: Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance service
+              ^ column 11
+
+fatal: [win-dc01]: FAILED! => 
+    changed: true
+    checksum: 34e7afa87706ce6a029d7cac65d9c78ce99cf4e9
+    dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+    msg: 'failed to copy file /home/svc-ansible/.ansible/tmp/ansible-local-126101l7gacd4k/tmp35forrep:
+        Destination directory ''C:\Program Files\Mozilla Firefox\distribution'' does not
+        exist'
+    operation: file_copy
+    original_basename: tmp35forrep
+    size: 60
+    src: null
+
+TASK [Record the failure] ******************************************************
+ok: [win-dc01]
+
+TASK [Post - DISM package list and build] **************************************
+ok: [win-dc01]
+
+TASK [Post - save DISM list] ***************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Run log - write host result] *********************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Fail (the run log says where)] *******************************************
+[ERROR]: Task failed: Action failed: win-dc01 patch run FAILED: {'step': 'FAILED', 'at': '2026-11-20T17:55:47Z', 'task': 'Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance service', 'msg': "failed to copy file /home/svc-ansible/.ansible/tmp/ansible-local-126101l7gacd4k/tmp35forrep: Destination directory 'C:\\Program Files\\Mozilla Firefox\\distribution' does not exist"}
+Origin: /opt/c6/playbooks/patch-windows.yml:346:7
+
+344           delegate_to: localhost
+345
+346     - name: Fail (the run log says where)
+          ^ column 7
+
+fatal: [win-dc01]: FAILED! => 
+    changed: false
+    msg: 'win-dc01 patch run FAILED: {''step'': ''FAILED'', ''at'': ''2026-11-20T17:55:47Z'',
+        ''task'': ''Apps - Firefox keeps its update policy (DisableAppUpdate) and no maintenance
+        service'', ''msg'': "failed to copy file /home/svc-ansible/.ansible/tmp/ansible-local-126101l7gacd4k/tmp35forrep:
+        Destination directory ''C:\\Program Files\\Mozilla Firefox\\distribution'' does
+        not exist"}'
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=11   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+win-dc01                   : ok=27   changed=8    unreachable=0    failed=1    skipped=0    rescued=1    ignored=0   
+
+rc=2

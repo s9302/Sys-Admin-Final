@@ -1,0 +1,45 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261103121931
+Username: WIN-DC01\Administrator
+RunAs User: WIN-DC01\Administrator
+Configuration Name: 
+Machine: WIN-DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\c6-firstlogon.ps1
+Process ID: 5116
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\c6\firstlogon.log
+NoAutoUpdate = 1
+Registry HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{FC6EE27C-40DC-41EE-BF89-DFBA120F3B96} : EnableDHCP=0 IPAddress=10.60.0.31 SubnetMask=255.255.255.0 DefaultGateway=10.60.0.1 NameServer=10.60.0.1
+NIC Ethernet Intel(R) 82574L Gigabit Network Connection BC-24-11-C6-06-31: 10.60.0.31/24 gw/dns 10.60.0.1
+WinRM HTTPS thumbprint: 9185BD72F257EF5DB179139D0DAF89CE7E7DC92A
+Listener
+    Address = *
+    Transport = HTTPS
+    Port = 5986
+    Hostname
+    Enabled = true
+    URLPrefix = wsman
+    CertificateThumbprint = 9185BD72F257EF5DB179139D0DAF89CE7E7DC92A
+    ListeningOn = 127.0.0.1, 169.254.104.220, ::1
+OSVersion: Microsoft Windows NT 10.0.20348.0
+Build: Windows Server 2022 Standard Evaluation ServerStandardEval 21H2 20348.587
+
+Source   Description     HotFixID  InstalledBy InstalledOn         
+------   -----------     --------  ----------- -----------         
+WIN-DC01 Update          KB5008882             3/3/2022 12:00:00 AM
+WIN-DC01 Security Update KB5011497             3/3/2022 12:00:00 AM
+WIN-DC01 Update          KB5010523             3/3/2022 12:00:00 AM
+C6-FIRSTLOGON-OK
+**********************
+Windows PowerShell transcript end
+End time: 20261103122009
+**********************

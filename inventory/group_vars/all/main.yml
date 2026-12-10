@@ -1,0 +1,12 @@
+# Proxmox API (snapshot/rollback only). Token: svc-ansible@pve!snapshots, role C6Snapshot on /pool/c6-lab.
+# proxmox4 (and proxmox.internal) -> 10.2.126.22 is served by dnsmasq on lab-gw01; TLS is verified against the PVE root CA.
+proxmox_api_host: proxmox4
+proxmox_node: proxmox4
+proxmox_api_user: svc-ansible@pve
+proxmox_api_token_id: snapshots
+proxmox_api_token_secret: "{{ vault_proxmox_api_token_secret }}"
+proxmox_ca_path: "{{ inventory_dir }}/files/pve-root-ca.pem"
+proxmox_validate_certs: true
+proxmox_python: /opt/c6-venv/bin/python3   # proxmoxer 2.3.0 (community.proxmox needs >= 2.3)
+wazuh_manager: 10.2.126.24
+wazuh_manager_version: "4.14.9"   # manager is v4.14.9 rc2 - agents must be <= this

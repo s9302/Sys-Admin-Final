@@ -1,0 +1,18 @@
+visible VMs: [601, 611]
+PASS only c6-lab VMs visible
+PASS HTTP 200 (want 200) read status of 611 (in pool)
+PASS HTTP 403 (want 403) read status of 100 Kali (not in pool)
+PASS HTTP 403 (want 403) read status of 140 wazuh (not in pool)
+PASS HTTP 403 (want 403) snapshot 140 wazuh (not in pool)
+PASS HTTP 403 (want 403) stop 100 Kali (not in pool)
+PASS HTTP 403 (want 403) change config of 611 (no VM.Config)
+PASS HTTP 403 (want 403) read storage local-lvm (no Datastore)
+PASS HTTP 200 (want 200) snapshot 611 c6tokentest (disk only)
+     task: stopped OK
+PASS HTTP 200 (want 200) list snapshots 611
+     snapshot present
+PASS HTTP 200 (want 200) delete snapshot 611 c6tokentest
+     task: stopped OK
+effective privs on /vms/611: VM.Audit,VM.PowerMgmt,VM.Snapshot,VM.Snapshot.Rollback
+PASS effective privs exactly the 4 granted
+RESULT: 12 passed, 0 failed

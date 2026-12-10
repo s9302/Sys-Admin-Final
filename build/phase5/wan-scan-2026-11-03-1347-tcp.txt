@@ -1,0 +1,11 @@
+# Nmap 7.95 scan initiated Tue Nov  3 13:47:47 2026 as: nmap -Pn -n -sS -p- --reason -T4 -oN /root/c6-build/phase5/wan-scan-2026-11-03-1347-tcp.txt 10.2.126.60
+Nmap scan report for 10.2.126.60
+Host is up, received arp-response (0.00033s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT    STATE  SERVICE REASON
+22/tcp  open   ssh     syn-ack ttl 64
+80/tcp  open   http    syn-ack ttl 63
+443/tcp closed https   reset ttl 63
+MAC Address: BC:24:11:7D:EE:8B (Proxmox Server Solutions GmbH)
+
+# Nmap done at Tue Nov  3 13:49:15 2026 -- 1 IP address (1 host up) scanned in 87.65 seconds

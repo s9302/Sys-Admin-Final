@@ -1,0 +1,100 @@
+
+PLAY [Rollback win-dc01] *******************************************************
+
+TASK [Validate inputs] *********************************************************
+ok: [win-dc01]
+
+TASK [Start] *******************************************************************
+ok: [win-dc01]
+
+TASK [App - stage the previous installers] *************************************
+skipping: [win-dc01]
+
+TASK [App - uninstall the current version] *************************************
+skipping: [win-dc01]
+
+TASK [App - install the previous version] **************************************
+skipping: [win-dc01]
+
+TASK [App - Firefox distribution folder (a reinstall does not create it)] ******
+skipping: [win-dc01]
+
+TASK [App - Firefox update policy back in place] *******************************
+skipping: [win-dc01]
+
+TASK [App - installed version now (exactly one entry, the previous version)] ***
+skipping: [win-dc01]
+
+TASK [App - result] ************************************************************
+skipping: [win-dc01]
+
+TASK [KB - the patch run's DISM list] ******************************************
+ok: [win-dc01]
+
+TASK [KB - packages now] *******************************************************
+ok: [win-dc01]
+
+TASK [KB - plan (the active RollupFix the patch run installed; fallback build = next newest RollupFix)] ***
+ok: [win-dc01]
+
+TASK [KB - nothing to remove and nothing staged is an error (wrong cycle, or already rolled back)] ***
+ok: [win-dc01]
+
+TASK [KB - DISM /Remove-Package (no restart yet)] ******************************
+skipping: [win-dc01]
+
+TASK [KB - the package must no longer be Installed (DISM exit codes are not reliable)] ***
+skipping: [win-dc01]
+
+TASK [KB - reboot to finish the removal] ***************************************
+changed: [win-dc01]
+
+TASK [KB - build now must be the pre-patch build] ******************************
+ok: [win-dc01]
+
+TASK [KB - result] *************************************************************
+ok: [win-dc01]
+
+TASK [Snapshot - Proxmox rollback to pre-patch-cyclerbtestw1] ******************
+skipping: [win-dc01]
+
+TASK [Snapshot - start the VM (offline snapshot, so it is stopped after the rollback)] ***
+skipping: [win-dc01]
+
+TASK [Snapshot - wait for WinRM] ***********************************************
+skipping: [win-dc01]
+
+TASK [Snapshot - give AD DS and DNS time to start] *****************************
+skipping: [win-dc01]
+
+TASK [Snapshot - result] *******************************************************
+skipping: [win-dc01]
+
+TASK [Health after rollback] ***************************************************
+included: /opt/c6/playbooks/tasks/windows-dc-health.yml for win-dc01
+
+TASK [DC health - services, dcdiag, DNS, share, Wazuh] *************************
+ok: [win-dc01]
+
+TASK [DC health - \\win-dc01\Dept reachable as C6\svc-ansible] *****************
+ok: [win-dc01]
+
+TASK [DC health - result] ******************************************************
+ok: [win-dc01]
+
+TASK [DC health - verdict] *****************************************************
+ok: [win-dc01]
+
+TASK [DC health - report] ******************************************************
+ok: [win-dc01] => 
+    msg: HEALTHY | build 20348.5622
+
+TASK [Rollback record] *********************************************************
+changed: [win-dc01 -> localhost]
+
+TASK [Health must be green] ****************************************************
+ok: [win-dc01]
+
+PLAY RECAP *********************************************************************
+win-dc01                   : ok=17   changed=2    unreachable=0    failed=0    skipped=14   rescued=0    ignored=0   
+

@@ -1,0 +1,176 @@
+# W8: vulnerability injection (docs/INJECTIONS.md). Installs deliberately outdated software so later cycles have work.
+# Needs a go-ahead and pre-inject snapshots first (pve-snapshot.yml, snap_name=pre-inject-cycle3).
+#   ansible-playbook playbooks/inject-w8.yml [--check]
+#   Demo re-injection (D58): --limit lnx-app01 -e '{"inject_pkgs": {"lnx-app01": ["jq", "unzip"]}, "inject_tag": "demo"}'
+# Linux: packages from the jammy RELEASE pocket only (the hosts' only apt source), --no-install-recommends.
+# Windows: WinRAR 6.22 x64 from /opt/c6-artifacts/windows (build/SOURCES.md), Authenticode checked on the target.
+# Health checks before and after on every host; evidence under evidence/injections/.
+- name: W8 injection - Linux
+  hosts: lnx-app01:lnx-web01
+  gather_facts: false
+  become: true
+  vars:
+    inject_pkgs:
+      lnx-app01: [ghostscript, imagemagick]
+      lnx-web01: [ghostscript]
+    ev: "{{ playbook_dir }}/../evidence/injections"
+  tasks:
+    - name: Health before
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: before-inject }
+
+    - name: Stop if unhealthy before
+      ansible.builtin.fail: { msg: "unhealthy before injection" }
+      when: not health.ok
+
+    - name: Only the release pocket is configured (nothing newer can be pulled in)
+      ansible.builtin.shell: |
+        set -e
+        s=$(grep -hE '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null || true)
+        echo "$s"
+        ! echo "$s" | grep -qE 'jammy-(updates|security|backports)'
+      changed_when: false
+
+    - name: Install the injected packages (release pocket, no recommends)
+      ansible.builtin.apt:
+        name: "{{ inject_pkgs[inventory_hostname] }}"
+        state: present
+        install_recommends: false
+        update_cache: false
+      register: inj
+
+    - name: Installed versions
+      ansible.builtin.shell: dpkg-query -W {{ inject_pkgs[inventory_hostname] | join(' ') }} libgs9 libmagickcore-6.q16-6 2>/dev/null || true
+      register: inj_ver
+      changed_when: false
+      check_mode: false
+
+    - name: Health after
+      ansible.builtin.include_tasks: tasks/linux-health.yml
+      vars: { health_label: after-inject }
+
+    - name: Stop if unhealthy after
+      ansible.builtin.fail: { msg: "unhealthy after injection" }
+      when: not health.ok
+
+    - name: Evidence
+      ansible.builtin.copy:
+        dest: "{{ ev }}/{{ inventory_hostname }}-{{ inject_tag | default('w8') }}.txt"
+        mode: "0664"
+        content: |
+          host: {{ inventory_hostname }}
+          packages requested: {{ inject_pkgs[inventory_hostname] }}
+          changed: {{ inj.changed }}
+          installed:
+          {{ inj_ver.stdout }}
+          health after ok={{ health.ok }}
+      delegate_to: localhost
+      become: false
+      when: not ansible_check_mode
+
+- name: W8 injection - Windows
+  hosts: win-dc01
+  gather_facts: false
+  vars:
+    art: /opt/c6-artifacts/windows
+    stage: C:\c6\installers
+    rar_file: winrar-x64-622.exe
+    rar_signer: "win.rar GmbH"
+    ev: "{{ playbook_dir }}/../evidence/injections"
+  tasks:
+    - name: DC health before
+      ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+
+    - name: Stop if unhealthy before
+      ansible.builtin.assert:
+        that: dc_health_ok
+        fail_msg: "DC unhealthy before injection ({{ dc_health_failed | join(', ') }})"
+
+    - name: Stage folder
+      ansible.windows.win_file: { path: "{{ stage }}", state: directory }
+
+    - name: Copy the WinRAR installer
+      ansible.windows.win_copy:
+        src: "{{ art }}/{{ rar_file }}"
+        dest: "{{ stage }}\\{{ rar_file }}"
+
+    - name: Authenticode check on the target (must be Valid and signed by win.rar GmbH)
+      ansible.windows.win_shell: |
+        $s = Get-AuthenticodeSignature '{{ stage }}\{{ rar_file }}'
+        "$($s.Status) | $($s.SignerCertificate.Subject) | $($s.SignerCertificate.Thumbprint) | $((Get-FileHash '{{ stage }}\{{ rar_file }}' -Algorithm SHA256).Hash)"
+      register: sig
+      changed_when: false
+      check_mode: false
+      failed_when: not ansible_check_mode and not (sig.stdout is search('^Valid \|') and sig.stdout is search(rar_signer))
+
+    - name: Services and scheduled tasks before (updater check)
+      ansible.windows.win_shell: |
+        ((Get-Service).Name + (Get-ScheduledTask).TaskName) | Sort-Object -Unique
+      register: before_list
+      changed_when: false
+      check_mode: false
+
+    # Run as SYSTEM through a one-time scheduled task: started from the WinRM session, WinRAR's /S setup copies the
+    # files but writes no Uninstall entry, so neither Wazuh nor credcheck would see it (docs/DEVIATIONS.md D45).
+    - name: Install WinRAR 6.22 silently (as SYSTEM, one-time task, removed after)
+      ansible.windows.win_powershell:
+        script: |
+          param($f, $sha)
+          $b = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', [Microsoft.Win32.RegistryView]::Registry64)
+          $u = $b.OpenSubKey('SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\WinRAR archiver')
+          if ($u -and $u.GetValue('DisplayVersion') -like '6.22*') { $Ansible.Changed = $false; return 'already installed' }
+          if ($Ansible.CheckMode) { return 'would install' }
+          if ((Get-FileHash $f -Algorithm SHA256).Hash -ne $sha) { throw 'installer hash mismatch' }
+          $a = New-ScheduledTaskAction -Execute $f -Argument '/S'
+          Register-ScheduledTask -TaskName 'c6-w8-winrar' -Action $a -User 'NT AUTHORITY\SYSTEM' -RunLevel Highest -Force | Out-Null
+          Start-ScheduledTask -TaskName 'c6-w8-winrar'
+          $t = 0; do { Start-Sleep 5; $t += 5 } while ((Get-ScheduledTask -TaskName 'c6-w8-winrar').State -eq 'Running' -and $t -lt 300)
+          $rc = (Get-ScheduledTaskInfo -TaskName 'c6-w8-winrar').LastTaskResult
+          Unregister-ScheduledTask -TaskName 'c6-w8-winrar' -Confirm:$false
+          if ($rc -ne 0) { throw "WinRAR setup returned $rc" }
+          "installed in $t s"
+        parameters:
+          f: "{{ stage }}\\{{ rar_file }}"
+          sha: BC6440121C023A5068C558BEE72EAE5C2B2EEA1580C95EF7FBA354780C689F7F
+      register: rar_install
+
+    - name: Installed version (exactly one WinRAR entry, 6.22)
+      ansible.windows.win_powershell:
+        script: |
+          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+            Where-Object { $_.DisplayName -match '^WinRAR' } | ForEach-Object { "$($_.DisplayName)|$($_.DisplayVersion)" }
+      register: rar_ver
+      changed_when: false
+      check_mode: false
+      failed_when: not ansible_check_mode and (rar_ver.output | length != 1 or rar_ver.output[0].split('|')[1] is not search('^6\.22'))
+
+    - name: No updater added (no new service or scheduled task)
+      ansible.windows.win_shell: |
+        ((Get-Service).Name + (Get-ScheduledTask).TaskName) | Sort-Object -Unique
+      register: after_list
+      changed_when: false
+      check_mode: false
+      failed_when: not ansible_check_mode and (after_list.stdout_lines | difference(before_list.stdout_lines) | length > 0)
+
+    - name: DC health after
+      ansible.builtin.include_tasks: tasks/windows-dc-health.yml
+
+    - name: Stop if unhealthy after
+      ansible.builtin.assert:
+        that: dc_health_ok
+        fail_msg: "DC unhealthy after injection ({{ dc_health_failed | join(', ') }})"
+
+    - name: Evidence
+      ansible.builtin.copy:
+        dest: "{{ ev }}/win-dc01-w8.txt"
+        mode: "0664"
+        content: |
+          host: win-dc01
+          installer: {{ rar_file }}
+          signature: {{ sig.stdout | trim }}
+          changed: {{ rar_install.changed }}
+          installed: {{ rar_ver.output }}
+          new services/tasks: {{ after_list.stdout_lines | difference(before_list.stdout_lines) }}
+          dc health after ok={{ dc_health_ok }}
+      delegate_to: localhost
+      when: not ansible_check_mode

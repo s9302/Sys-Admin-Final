@@ -1,0 +1,76 @@
+{
+    "app": "",
+    "cycle": "rbtestw1",
+    "detail": {
+        "already_staged": [
+            "Package_for_RollupFix~31bf3856ad364e35~amd64~~20348.5622.1.23"
+        ],
+        "build_after": "20348.5622",
+        "build_expected": "20348.5622",
+        "dism_pre": "win-dc01-dism-pre-20261120T175907Z.txt",
+        "dism_rc": [],
+        "pre_patch_build": "20348.587\r",
+        "removed": []
+    },
+    "finished": "2026-11-20T20:14:39Z",
+    "health": {
+        "dcdiag_advertising": {
+            "detail": "passed 2; failed: ",
+            "ok": true
+        },
+        "dcdiag_dns": {
+            "detail": "passed 3; failed: ",
+            "ok": true
+        },
+        "dcdiag_services": {
+            "detail": "passed 2; failed: ",
+            "ok": true
+        },
+        "dns_lnx-web01": {
+            "detail": "10.60.0.22",
+            "ok": true
+        },
+        "os_build": {
+            "detail": "20348.5622",
+            "ok": true
+        },
+        "service_DNS": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_Kdc": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_NTDS": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_Netlogon": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_W32Time": {
+            "detail": "Running",
+            "ok": true
+        },
+        "service_WazuhSvc": {
+            "detail": "Running",
+            "ok": true
+        },
+        "share_Dept": {
+            "detail": "listed, 0 entries",
+            "ok": true
+        },
+        "time_sync": {
+            "detail": "10.60.0.1",
+            "ok": true
+        }
+    },
+    "health_ok": true,
+    "host": "win-dc01",
+    "mode": "kb",
+    "ok": true,
+    "seconds": 443,
+    "started": "2026-11-20T20:07:16Z"
+}

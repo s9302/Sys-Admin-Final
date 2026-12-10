@@ -1,0 +1,1 @@
+cycle demo-inject rescan 2026-12-07T13:48:01Z: new=31 still_open=57 remediated=0 withdrawn=0 reopened=0 exception_open=4948; ledger rows 49014, open 88 -> /opt/c6/data/ledger.csv, snapshot evidence/ledger/ledger-cycledemo-inject.csv

@@ -1,0 +1,114 @@
+{
+    "alert_check": true,
+    "cycle": "demo2",
+    "findings_csv": "evidence/demo/findings-demo-patch.csv",
+    "hosts": {
+        "lnx-app01": {
+            "added": [],
+            "apt_targets": [
+                "jq",
+                "libjq1",
+                "unzip"
+            ],
+            "canary": true,
+            "failed_msg": "health check failed on lnx-app01: ['service smbd', 'smbclient -L //10.60.0.21 lists c6share']",
+            "failed_task": "Stop on a failed health check",
+            "findings_in_scope": 31,
+            "finished": "2026-12-09T18:53:14Z",
+            "health": [
+                {
+                    "at": "2026-12-09T18:53:07Z",
+                    "checks": [
+                        {
+                            "check": "service ssh",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service mariadb",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "service smbd",
+                            "detail": "inactive",
+                            "ok": false
+                        },
+                        {
+                            "check": "service wazuh-agent",
+                            "detail": "active",
+                            "ok": true
+                        },
+                        {
+                            "check": "SQL SELECT COUNT(*) FROM c6lab.assets = 5",
+                            "detail": "5",
+                            "ok": true
+                        },
+                        {
+                            "check": "smbclient -L //10.60.0.21 lists c6share",
+                            "detail": "rc=1 do_connect: Connection to 10.60.0.21 failed (Error NT_STATUS_CONNECTION_REFUSED)",
+                            "ok": false
+                        }
+                    ],
+                    "label": "after-patch",
+                    "ok": false
+                }
+            ],
+            "holds_after": [
+                "libwbclient0",
+                "linux-headers-generic",
+                "linux-headers-virtual",
+                "linux-image-5.15.0-204-generic",
+                "linux-image-virtual",
+                "linux-modules-5.15.0-204-generic",
+                "linux-virtual",
+                "mariadb-client-10.6",
+                "mariadb-client-core-10.6",
+                "mariadb-common",
+                "mariadb-server",
+                "mariadb-server-10.6",
+                "mariadb-server-core-10.6",
+                "openssh-client",
+                "openssh-server",
+                "openssh-sftp-server",
+                "python3-samba",
+                "samba",
+                "samba-common",
+                "samba-common-bin",
+                "samba-libs",
+                "sudo",
+                "wazuh-agent"
+            ],
+            "kernel_after": "5.15.0-204-generic",
+            "kernel_before": "5.15.0-204-generic",
+            "old_kernel_purged": [],
+            "packages_in_scope": [
+                "jq",
+                "libjq1",
+                "unzip"
+            ],
+            "rebooted": false,
+            "removed": [],
+            "simulated_changes": 0,
+            "sources_after": [
+                "deb http://archive.ubuntu.com/ubuntu jammy main restricted universe",
+                "0"
+            ],
+            "started": "2026-12-09T18:50:38Z",
+            "status": "FAILED",
+            "test_hook": "stop_smbd",
+            "upgraded": []
+        }
+    },
+    "patch_hosts": [
+        "lnx-app01"
+    ],
+    "playbook": "playbooks/patch-linux.yml",
+    "run_id": "20261209T185029Z",
+    "scope": "all",
+    "snapshot": "pre-patch-cycledemo2",
+    "soak_minutes": 0,
+    "started": "2026-12-09T18:50:31Z",
+    "status": "incomplete - the playbook stopped before the end (see hosts)",
+    "test_hook": "stop_smbd"
+}

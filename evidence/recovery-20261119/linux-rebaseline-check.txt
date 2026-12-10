@@ -1,0 +1,6 @@
+# 2026-11-19 Linux rebaseline from Nov 3 vzdumps - dpkg status of the restored disk vs manifests
+lnx-app01 app01-baseline.txt: manifest 667 pkgs, disk 667 pkgs, differences 0
+lnx-app01 app01-pre.txt: manifest 667 pkgs, disk 667 pkgs, differences 0
+lnx-web01 web01-baseline.txt: manifest 617 pkgs, disk 617 pkgs, differences 0
+lnx-web01 web01-pre.txt: manifest 617 pkgs, disk 617 pkgs, differences 0
+Kernel on both restored disks: 5.15.0-25-generic. Snapshots baseline-vuln + pre-patch-cycle1 taken offline; current disks written back, cmp-identical. Script: proxmox4:/root/c6-build/c6-rebaseline-20261119.sh

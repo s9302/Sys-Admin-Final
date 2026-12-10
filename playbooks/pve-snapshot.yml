@@ -1,0 +1,84 @@
+# Proxmox snapshots of lab VMs via the C6Snapshot API token (scoped to /pool/c6-lab).
+#   ansible-playbook playbooks/pve-snapshot.yml -e target=linux_fleet -e snap_name=pre-patch-20261101
+#   ... -e snap_offline=true      graceful shutdown -> snapshot -> start -> wait for SSH/WinRM (consistent disk state)
+#   ... -e snap_state=absent      delete snapshot
+#   ... -e snap_state=rollback    roll back (VM is left STOPPED unless snapshot has vmstate; start it afterwards)
+#   ... -e snap_vmstate=true      include RAM state (online snapshots only)
+#   Values with spaces must be passed as JSON:  -e '{"snap_description": "text with spaces"}'
+- name: Proxmox snapshot management
+  hosts: "{{ target | default('no_target_given') }}"
+  gather_facts: false
+  vars:
+    snap_state: present
+    snap_vmstate: false
+    snap_offline: false
+    allow_self_rollback: false
+    pve_api: &pve_api
+      api_host: "{{ proxmox_api_host }}"
+      api_user: "{{ proxmox_api_user }}"
+      api_token_id: "{{ proxmox_api_token_id }}"
+      api_token_secret: "{{ proxmox_api_token_secret }}"
+      validate_certs: "{{ proxmox_validate_certs }}"
+      ca_path: "{{ proxmox_ca_path }}"
+  tasks:
+    - name: Validate inputs
+      ansible.builtin.assert:
+        that:
+          - snap_name is defined
+          - snap_name is match('^[A-Za-z][A-Za-z0-9_-]{1,39}$')
+          - snap_state in ['present', 'absent', 'rollback']
+          - proxmox_vmid is defined
+          - not (snap_state == 'rollback' and inventory_hostname == 'ansible-ctl01' and not (allow_self_rollback | bool))
+          - not ((snap_offline | bool) and inventory_hostname == 'ansible-ctl01')
+          - not ((snap_offline | bool) and (snap_vmstate | bool))
+        fail_msg: >-
+          Need -e target=... -e snap_name=<letter + [A-Za-z0-9_-]>. Rollback of ansible-ctl01 needs -e allow_self_rollback=true;
+          offline mode cannot target ansible-ctl01 (it runs this playbook) and cannot include vmstate.
+        quiet: true
+
+    # Windows: an ACPI power-button press from Proxmox can just wake the console session instead of shutting down
+    # (2026-11-19 and 2026-11-20, event 566 reason 7), so the guest is asked to shut itself down first; the Proxmox
+    # stop below then only waits for it to power off.
+    - name: Offline - Windows shuts itself down (shutdown /s)
+      ansible.windows.win_shell: shutdown.exe /s /t 5 /d p:4:1 /c "C6 offline snapshot {{ snap_name }}"
+      async: 60
+      poll: 0
+      when: snap_offline | bool and snap_state == 'present' and inventory_hostname in groups.get('windows_fleet', [])
+
+    - name: Offline - graceful shutdown (fails instead of forcing power-off)
+      community.proxmox.proxmox_kvm:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        state: stopped
+        timeout: 600
+      delegate_to: localhost
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: snap_offline | bool and snap_state == 'present'
+
+    - name: "Snapshot {{ snap_state }}: {{ snap_name }}"
+      community.proxmox.proxmox_snap:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        snapname: "{{ snap_name }}"
+        description: "{{ snap_description | default('C6 ' ~ snap_state ~ ' via Ansible ' ~ now(utc=true).strftime('%Y-%m-%dT%H:%MZ') ~ (' (offline)' if snap_offline | bool else '')) }}"
+        state: "{{ snap_state }}"
+        vmstate: "{{ snap_vmstate | bool }}"
+        timeout: 300
+      delegate_to: localhost
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+
+    - name: Offline - start again
+      community.proxmox.proxmox_kvm:
+        <<: *pve_api
+        vmid: "{{ proxmox_vmid }}"
+        state: started
+        timeout: 120
+      delegate_to: localhost
+      vars: {ansible_python_interpreter: "{{ proxmox_python }}"}
+      when: snap_offline | bool and snap_state == 'present'
+
+    - name: Offline - wait until the host is manageable again
+      ansible.builtin.wait_for_connection:
+        delay: 10
+        timeout: 300
+      when: snap_offline | bool and snap_state == 'present'
