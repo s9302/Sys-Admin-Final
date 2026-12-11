@@ -1,8 +1,5 @@
 # Before and after: Cycle 0 vs final (2026-12-07)
-
-Generated 2026-12-07 13:45 UTC by `scripts/before_after.py`.
-Before: `evidence/ledger/ledger-cycle0.csv`. After: `evidence/ledger/ledger-cyclefinal.csv`.
-Open = status open or reopened. Exceptions are counted separately and never as fixed. Risk = sum of the risk scores of open findings (`docs/PRIORITIZATION.md`).
+These are the reports of the pre and post for the Patch and Vulnerability Management Program. The reports were generated on December 7th, 2026 using our before_after.py. Both of the csvs can be be found: before: `evidence/ledger/ledger-cycle0.csv`. After: `evidence/ledger/ledger-cyclefinal.csv`.
 
 ## Summary per host
 
@@ -28,5 +25,3 @@ Open = status open or reopened. Exceptions are counted separately and never as f
 ![Open findings by severity](../evidence/before-after/open_by_severity.png)
 ![Open KEV findings per host](../evidence/before-after/kev_per_host.png)
 ![Total risk per host](../evidence/before-after/risk_per_host.png)
-
-Per-cycle trends (MTTR, % within SLA, overdue, risk over time) are in `evidence/metrics/` (`docs/METRICS.md`).

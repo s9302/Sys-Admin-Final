@@ -1,27 +1,25 @@
 # C6 – Patch and Vulnerability Management Program
 
-Spencer Smith & Ryan Rushton. Isolated lab on Proxmox VE (`proxmox`, 10.2.126.19), bridge `vmbr60`, 10.60.0.0/24.
-
-> OUTLINE: headings and facts are filled in; `TODO` marks prose to write.
+Spencer Smith & Ryan Rushton.
 
 ## What this project is
-For out project we designed a five week vulnerability management program. 
-- TODO (3-4 sentences): a five-week vulnerability management program for a small outdated fleet (2 Ubuntu 22.04, 1 Windows
-  Server 2022): authenticated scanning with Wazuh, risk-based prioritization (CVSS x criticality x exposure + EPSS, KEV forces P1),
-  SLAs and exceptions, Ansible patching with a canary, health gates and rollback, and metrics across 4 cycles + 4 emergency changes.
-- Headline result (from `docs/BEFORE-AFTER.md`): open 33,845 -> 31 (demo rows only), KEV 154 -> 0, risk 288,537 -> TODO (final + EXC-006).
+For out project we designed a five week vulnerability management program. This program would run on a small fleet of outdated virtual machines. It was 5 machines total one lab-gw01 which acts as teh only way in or out, kinda like the firewall. Ansible-ctl01 which acted as the control node, this ran Ansible, the scripts and the git repo. Then we had the three vulnerable machines running outdated software. One Windows machine and 2 Ubuntu machines. We chose this project because we thought that the program and design that we chose could serve as a future program for our own homelabs. We put everything on Ryan's homelab so that it could be easily transferred over to the rest of Ryan's machines once we finish. 
+We used Wazuh to scan for vulnerabilities. Wazuh had an agent on each target machine that would scan and report to the main machine. We didn't use CVSS alone to prioritize the targets we rated them on a matrix based of off CVSS, criticality, exposure, and EPSS bonus. this is because CVSS alone doesn't show how important or risky a vulnerability is. 
+For SLAs each priority has a deadline to fix it. For high priority P1 is 48 hours, P2 is 7 days, P3 is 14 days, and P4 is 21 days. Anything that couldn't be fixed in time had to have a written exception with a compensating control. These then had to be approved by the other teammate. 
+For patching Ansible snapshots each host first and then patches the canary, runs health checks, waits through the soak period, and then moves the web server and domain controller. If any of the checks fail the playbooks stops and rolls back by downgrading the package, uninstalls the updates and then reverts the snapshot. 
+After each cycle we re-scan  and track the three numbers for mean time to remediate, percent fixed within SLA, and open findings by severity. 
+We used ansible patching with canary and set up health gates and rollbacks. We had four cycles and 4 emergency changes. 
 
 ## Table of contents
+Here is the table of contents for each of the documents. 
 | Deliverable (rubric) | File |
 |---|---|
 | Vulnerability management standard | [docs/STANDARD.md](docs/STANDARD.md) (detail: [SLA-EXCEPTIONS](docs/SLA-EXCEPTIONS.md), [PRIORITIZATION](docs/PRIORITIZATION.md), [config/policy.yml](config/policy.yml)) |
 | Scan reports and metrics | [docs/BEFORE-AFTER.md](docs/BEFORE-AFTER.md), [docs/METRICS.md](docs/METRICS.md), per cycle: `evidence/cycle*/summary.md`, charts `evidence/metrics/*.png` |
 | POA&M | [docs/POAM.md](docs/POAM.md), exceptions in [exceptions/](exceptions/) |
 | Automation package | [Rebuild](#rebuild-from-scratch) below, [build/README.md](build/README.md), `playbooks/`, `scripts/`, `tests/` |
-| Architecture diagram | [docs/architecture.png](docs/architecture.png) (spec: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) |
+| Architecture diagram | [docs/architecture.png](docs/architecture.png) |
 | Lessons learned | [lessons-learned.md](lessons-learned.md) |
-| Narrative report | [docs/FINAL-REPORT.md](docs/FINAL-REPORT.md) |
-| Deviations from plan | [docs/DEVIATIONS.md](docs/DEVIATIONS.md) (D1-D61) |
 | Demo | [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md), recording `evidence/demo/demo-run-20261209.typescript` |
 
 ## Hosts
@@ -45,7 +43,7 @@ Wazuh manager (existing, outside the lab): 10.2.126.24, v4.14.9.
 - `docs/` – standard, procedures, report
 
 ## Prerequisites
-- TODO: check list.
+To be able to run this program like we did you need to have the follwing things set up. 
 - Proxmox VE 8.x host with a free bridge for 10.60.0.0/24, ZFS storage (note D28: rollback only to newest snapshot), ~X GB disk (TODO).
 - A Wazuh 4.14.x manager reachable from the lab gateway, with vulnerability detection on; read-only indexer user (`c6-reader`).
 - Downloads listed with hashes in `build/SOURCES.md` (Ubuntu 22.04 `release-20220420` cloud image, Server 2022 Eval ISO, Wazuh agents).
@@ -54,7 +52,7 @@ Wazuh manager (existing, outside the lab): 10.2.126.24, v4.14.9.
 - Secrets NOT in the repo: vault password (`/etc/c6/vault-pass`), PVE token, Windows admin password. TODO: say how a rebuilder creates their own.
 
 ## Rebuild from scratch
-TODO: verify each command, in order. Detail per step in `build/README.md`.
+To rebuild this you need to follow these steps. 
 1. **Network + gateway (PVE host, root):** `build/phase1/00-pool-storage.sh`, `10-gen-lab-gw01-userdata.sh`, `20-create-lab-gw01.sh`, `30-verify-lab-gw01.sh`
 2. **Controller:** `build/phase2/10-…`, `20-create-ansible-ctl01.sh`, `30-pve-snapshot-role.sh`, `31-pve-snapshot-token.sh | … ansible-vault encrypt`, `45-provision-ansible-ctl01.sh`
 3. **On ansible-ctl01:** clone repo to `/opt/c6`; `sudo ansible-galaxy collection install -p /usr/share/ansible/collections -r requirements.yml`; `ansible-playbook playbooks/lab-gw01.yml`
