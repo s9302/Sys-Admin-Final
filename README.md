@@ -14,13 +14,12 @@ We used ansible patching with canary and set up health gates and rollbacks. We h
 Here is the table of contents for each of the documents. 
 | Deliverable (rubric) | File |
 |---|---|
-| Vulnerability management standard | [docs/STANDARD.md](docs/STANDARD.md) (detail: [SLA-EXCEPTIONS](docs/SLA-EXCEPTIONS.md), [PRIORITIZATION](docs/PRIORITIZATION.md), [config/policy.yml](config/policy.yml)) |
+| Vulnerability management standard | [docs/STANDARD.md](docs/STANDARD.md) (detail: [SLA-EXCEPTIONS](docs/SLA-EXCEPTIONS.md), [config/policy.yml](config/policy.yml)) |
 | Scan reports and metrics | [docs/BEFORE-AFTER.md](docs/BEFORE-AFTER.md), [docs/METRICS.md](docs/METRICS.md), per cycle: `evidence/cycle*/summary.md`, charts `evidence/metrics/*.png` |
 | POA&M | [docs/POAM.md](docs/POAM.md), exceptions in [exceptions/](exceptions/) |
 | Automation package | [Rebuild](#rebuild-from-scratch) below, [build/README.md](build/README.md), `playbooks/`, `scripts/`, `tests/` |
 | Architecture diagram | [docs/architecture.png](docs/architecture.png) |
 | Lessons learned | [lessons-learned.md](lessons-learned.md) |
-| Demo | [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md), recording `evidence/demo/demo-run-20261209.typescript` |
 
 ## Hosts
 | Host | IP | VMID | Role |
