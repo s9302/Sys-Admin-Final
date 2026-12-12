@@ -11,14 +11,14 @@ The purpose of this is to set up how to find and fixes vulnerabilities on a vari
 | Role | Who | Responsibilities |
 |---|---|---|
 | Patch Operator | Spencer |Runs day to day operations, including the reports, parches, etc.  |
-| Quality Management | TODO (Ryan?) | Reviews and approves exceptions, confirms changes, and ensures quality |
+| Quality Management | Ryan | Reviews and approves exceptions, confirms changes, and ensures quality |
 ## 4. Scanning
 - We used Wazuh agents on all three hosts, meant to keep everything up-to-date
 - The program exports any findings and updates our records on these occasions:
   - Before each patch window
   - after each rescan
   - Every morning
-## ## 5. Prioritization
+## 5. Prioritization
 
 Prioritization of each of the vulnerabilities is based off the following: how vulnerable the flaw is, how much the host matters to the overall system, how reachable the host is, and how likely it is that attackers use the flaw.
 ### The scheme
@@ -39,9 +39,9 @@ Risk is then assessed as follows:
 
 | Priority | Rule | Fix within |
 |---|---|---|
-| P1 | on KEV | 2 days |
+| P1 | on KEV (whatever the risk, even unscored), or risk >= 13 | 2 days |
 | P2 | 9 <= risk < 13 | 1 week |
-| P3 | 5 <= risk < 9, or not on KEV | 2 weeks |
+| P3 | 5 <= risk < 9, or unscored (no CVSS) and not on KEV | 2 weeks |
 | P4 | risk < 5 | 3 weeks |
 
 ### Example: CVE-2025-0411 on win-dc01 
