@@ -1,8 +1,5 @@
 # C6 deviations from plan
-
-Every place the lab differs from the original plan or the master brief, why, and what was done.
-D1-D19 come from the Phase 0-4 report (claude.ai doc "C6 Lab - Phase 4 Report", 2026-11-04). D20 onward were added later.
-Never delete a row; add a new one if a deviation is reversed.
+In this document we put every single deviation from the plan that we had. We understand that deviations from the plan should be avoided, but are also necessary. These are the cases in  which something was required to change from the original plan. For each change we included what was changed, why the change was made, and what was the effect. All Deviation reports were made live so all reports were generated using Claude code. 
 
 Last updated 2026-11-23.
 

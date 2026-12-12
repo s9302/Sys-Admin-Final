@@ -119,28 +119,46 @@ See `evidence/cycle0/ranked.md`. In short: 33,845 findings, P1 6,224, P2 9,241, 
 findings (113 CVEs); 3,648 unscored.
 
 ## 6. Remediation SLAs
-| Priority | Lab SLA | Production equivalent |
-|---|---|---|
-| P1 | 48 h | 15 days |
-| P2 | 7 days | 30 days |
-| P3 | 14 days | 90 days |
-| P4 | 21 days | 180 days / accept |
-- Clock: `max(first_detected, program_start)`; reopened findings restart. Detail: `docs/SLA-EXCEPTIONS.md`.
+
+Every finding gets a priority (P1-P4) and a due date. It must be remediated by that date, or covered by an approved,
+time-limited exception with a compensating control and a POA&M entry (section 9). The numbers come from
+`config/policy.yml`, and every script reads them from there.
+
+| Priority | Lab SLA | Production equivalent | Typical cause |
+|---|---|---|---|
+| P1 | 48 hours | 15 days | On CISA KEV, or risk >= 13 (e.g. CVSS 7+ on the exposed web server) |
+| P2 | 7 days (168 h) | 30 days | Risk 9 to < 13 |
+| P3 | 14 days (336 h) | 90 days | Risk 5 to < 9, or no CVSS score yet (unscored) |
+| P4 | 21 days (504 h) | 180 days or accept the risk | Risk < 5 |
+
+The lab SLAs are compressed, so a five-week project can show several cycles meeting or missing them. How the priority is
+computed is in section 5.
 
 ### SLA clock
 
-`sla_start = max(first_detected, program_start)`, `due = sla_start + sla_hours[priority]`. `program_start` is the
-Cycle 0 export, 2026-11-03T23:47:00Z. The agents were running before the program existed, so a finding can't be late
-for time before the program began. `first_detected` is the earlier of Wazuh's `detected_at` and the ledger's value,
-because Wazuh re-stamped every `detected_at` on 2026-11-19 after the host recovery (docs/DEVIATIONS.md D31).
+`sla_start = max(first_detected, program_start)`, `due = sla_start + sla_hours[priority]`.
+
+- **program_start** is the Cycle 0 export, 2026-11-03T23:47:00Z. The Wazuh agents ran for weeks before the program
+  existed, so a finding detected before the program began starts its clock at program_start. Otherwise every finding
+  would already be overdue on day one.
+- **first_detected** is the earlier of Wazuh's `detected_at` and the ledger's value, because Wazuh re-stamped every
+  `detected_at` on 2026-11-19 after the host recovery (docs/DEVIATIONS.md D31).
+- A finding that comes back after it was remediated (`reopened`) gets a new clock from the rescan that saw it again.
+
 The inputs also include `data/findings-supplemental.csv` (credcheck findings for apps Wazuh misses), and `ranked.md`
 now lists everything overdue. The Cycle 0 files in section 5 were made before this change (due counted from first_detected)
 and are kept as they were. `data/ledger.csv` holds the due dates under the current rule.
 
 ## 7. Patch windows and change control
-- Standard: Saturday 19:00–22:00 America/Denver; scope posted in a pre-cycle report, go-ahead recorded.
-- Emergency: any time inside a P1 SLA, with a go-ahead.
-- Order: canary lnx-app01 -> 60 min soak + alert check -> lnx-web01 -> win-dc01 apps -> Windows CU. Health gates stop the run.
+
+| Window | When | Who decides |
+|---|---|---|
+| Standard | Saturday 19:00-22:00 America/Denver | Scope posted in the pre-cycle report; go-ahead from Spencer or Ryan, recorded in `evidence/cycleN/change-record.md` |
+| Emergency | Any time within a P1's 48-hour SLA | Spencer or Ryan, when a P1 (usually a new KEV entry) is due before the next Saturday |
+
+- Order inside a window: Linux canary (lnx-app01), 60-minute soak + alert check, lnx-web01, then win-dc01 apps, then the
+  Windows cumulative update. Health checks gate each step and stop the run (`playbooks/patch-linux.yml`,
+  `playbooks/patch-windows.yml`).
 - Scope rule: TODO (scope as approved; growth after a feed update needs a new go-ahead — D54).
 
 ## 8. Rollback
@@ -150,14 +168,62 @@ and are kept as they were. `data/ledger.csv` holds the due dates under the curre
 - Snapshot retention: TODO rule (kept until the next cycle is verified / owner says delete).
 
 ## 9. Exceptions and POA&M
-- Allowed reasons: TODO (no fix available, ESM-only fix, business need…).
-- Max 14 days (lab) / 90 days (prod); requires compensating controls + evidence check; approver = other teammate;
-  renewals are new exception files. Applied by `scripts/apply_exception.py`.
-- Every exception has a POA&M entry (`docs/POAM.md`).
+
+An exception lets a finding stay open past its due date for a limited time. It is used only when one of these holds:
+
+- **No fix available:** the vendor has not released one (this includes fixes that exist only in Ubuntu ESM, which the lab
+  does not have).
+- **Fix breaks function:** the fix was tested and breaks something the host must do.
+- **Canary failure:** the fix failed on the canary and needs investigation before it goes further.
+- **Outside the patch mechanism:** the component can't be patched by the program's automation without a separate
+  change. For example, snaps are deliberately held (D3) and the playbooks patch apt packages only.
+
+Rules:
+
+1. One file per exception: `exceptions/EXC-NNN.md`, copied from `exceptions/EXC-TEMPLATE.md`. The YAML front matter is
+   what `scripts/apply_exception.py` reads.
+2. **Approver is the teammate who did not request it** (`policy.yml: exceptions.approver_rule`). Claude may draft one,
+   but a human requests it and the other human approves it.
+3. **At most 14 days** in the lab (`max_days_lab`; production 90). The expiry is fixed at approval. Renewing means a new
+   exception with a new review.
+4. Every exception names a **compensating control and how it was verified**, and links a **POA&M** entry in `docs/POAM.md`
+   with dated milestones.
+5. While approved and unexpired, the ledger rows get `status=exception` and `exception_id=EXC-NNN`
+   (`scripts/apply_exception.py`). On expiry they go back to `open` with their original due date, so they show as overdue.
+6. **Metrics:** exceptions are reported separately (`exceptions_open`). They never count as remediated and are not in
+   MTTR or % within SLA. If the finding later closes through a real fix, it counts as remediated at that rescan.
+
+### Exception register
+
+| ID | Findings | Status | Requested | Approved | Expires | POA&M |
+|---|---|---|---|---|---|---|
+| EXC-001 | lxd snap 5.0.0 on lnx-web01 and lnx-app01: 8 findings (3 P1, 4 P2, 1 P3), all past due | approved (web01's 4 remediated 2026-11-23 by 2-e1; app01's 4 still covered) | 2026-11-20, Spencer Smith | 2026-11-20, Ryan Rushton | 2026-12-04 | POAM-001 |
+| EXC-002 | kernel 5.15.0-204, no fix: 1,692 findings on lnx-web01 (655 P1, 1,018 P2) and lnx-app01 (19 P2), due before Cycle 4 | approved | 2026-11-23, Ryan Rushton | 2026-11-23, Spencer Smith | 2026-12-07 | POAM-002 |
+| EXC-003 | kernel 5.15.0-204, no fix: 43 findings EXC-002 missed (re-scored or new): lnx-web01 12 P1 + 30 P2, lnx-app01 1 P2; 8 P1 already breached 2026-11-23 20:04 MST | approved (8 P1 breached before approval) | 2026-11-23, Spencer Smith | 2026-11-23, Ryan Rushton | 2026-12-07 | POAM-002 |
+| EXC-004 | kernel 5.15.0-204, no fix: all 3,372 open rows (lnx-app01 P2 6, P3 1,822, P4 631; lnx-web01 P1 89, P2 77, P3 659, P4 88), incl. 89 web01 P1 breached 2026-11-29 12:52 MST (D56) | approved (89 P1 breached before approval); applied to the ledger 2026-12-02 | 2026-11-30, Spencer Smith | 2026-12-01 12:54 MST, Ryan Rushton (CHANGELOG via rustic-claude; front matter recorded 2026-12-02, 63a3eab) | 2026-12-07 | POAM-002 |
+| EXC-005 | renewal of EXC-002/003/004: the same 4,948 no-fix kernel 5.15.0-204 rows, fresh review 2026-12-02 | approved; applied 2026-12-02 (rows moved from EXC-002/003/004) | 2026-12-02, Spencer Smith | 2026-12-02, Ryan Rushton (a521745) | 2026-12-16 | POAM-002 |
+| EXC-006 | no public fix: 1,321 open rows (kernel 5.15.0-204 1,302, libde265-0 14, libaom3 5) not listed in EXC-005, incl. kernel CVEs added as new ledger keys by `watch-2026-12-08` (lnx-web01 P1 133, P2 162, P3 325, P4 31; lnx-app01 P2 12, P3 497, P4 161) | approved; applied 2026-12-09 | 2026-12-09, Spencer Smith | 2026-12-09 12:17 MST, Ryan Rushton (851c9f4) | 2026-12-16 | POAM-002 |
 
 ## 10. Metrics and reporting
 - Per cycle: open by severity/priority, overdue, % closed within SLA, MTTR, total risk, KEV open (`docs/METRICS.md`).
 - Before/after report per cycle and final (`docs/BEFORE-AFTER.md`).
+
+### Daily SLA watch (W9)
+
+Every day the lab is up, `scripts/sla_watch.sh` runs at 06:30 America/Denver from c6admin's crontab on ansible-ctl01:
+export (Wazuh indexer, read-only) -> `prioritize.py` (that day's KEV/EPSS feeds, cached; falls back to the newest cache
+with `--offline`) -> `update_ledger.py --cycle watch-YYYY-MM-DD` -> `scripts/sla_watch_report.py`, then it commits the
+result (secret scan first).
+
+- Output: `evidence/sla-watch/YYYY-MM-DD.md` (counts, every finding due within 48 h, everything overdue, exceptions
+  coming due) plus `YYYY-MM-DD-due.csv` (full row list) and `YYYY-MM-DD.log`.
+- **Emergency flag:** any P1 due before the next standard window (Saturday 19:00) is listed under "EMERGENCY WINDOW
+  NEEDED". A person still has to give the go-ahead (`windows.emergency`).
+- The daily ledger snapshot is not kept (`ledger-cyclewatch-*.csv` is deleted), so `metrics.py` stays per cycle.
+- The watch never forces the ledger: while a patch/rollback/injection playbook runs it skips the update, and if
+  `update_ledger.py` refuses (findings vanished with no `--patch-run`), the report is built from the current ledger and
+  says why.
+- Run by hand: `cd /opt/c6 && scripts/sla_watch.sh [--no-commit]`.
 
 ## 11. Review
 - TODO: who reviews this standard and when.
