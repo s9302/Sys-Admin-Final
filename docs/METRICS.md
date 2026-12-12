@@ -1,9 +1,7 @@
 # C6 metrics and the findings ledger
+This page documents how we tracked findings and computed metrics in the Patch and Vulnerability Management project. We kept a single record of all findings in `data/ledger.csv`. This was the record across all cycles. We used `scripts/update_ledger.py` after each rescan to make the changes it alo saves a snapshot every cycle in `evidence/ledger/ledger-cycle<label>.csv`. `scripts/metrics.py` was used to score every metric using the snapshots from before. It put all of the data into `evidence/metrics/` (`metrics.csv`, `metrics.xlsx`, one PNG per metric).
 
-`data/ledger.csv` is the single record of every finding across cycles. After each rescan, `scripts/update_ledger.py`
-changes it and saves a snapshot per cycle in `evidence/ledger/ledger-cycle<label>.csv`. `scripts/metrics.py` computes
-every metric from those snapshots into `evidence/metrics/` (`metrics.csv`, `metrics.xlsx`, one PNG per metric).
-
+These are the commands that you run each each cycle in order to get all of the findings. 
 ```
 scripts/export_findings.py --csv evidence/cycleN/findings-raw.csv --summary evidence/cycleN/summary.md
 ansible-playbook playbooks/credcheck.yml -e cycle=N
@@ -15,7 +13,7 @@ scripts/metrics.py
 ```
 
 ## Ledger
-
+This is how the ledger was managed:
 Key: (host, cve, package). Columns: installed_version, severity, cvss_score, kev, risk, first_detected, sla_start,
 priority, due, status, remediated_at, remediated_cycle, exception_id, test, first_cycle, last_seen, last_seen_cycle,
 closed_reason.
